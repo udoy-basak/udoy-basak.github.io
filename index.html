@@ -1,4 +1,58 @@
 ---
-layout: home
-# Index page
+layout: none
 ---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Udoy Sankar Basak</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style> body { font-family: 'Inter', sans-serif; } </style>
+</head>
+<body class="bg-white">
+
+  <!-- Navbar -->
+  <nav class="flex items-center justify-between px-8 py-4 border-b">
+    <div class="flex items-center gap-2 font-bold text-xl">
+      <img src="https://pust.ac.bd/includes/images/teachers/IMG_9716_1.JPG" 
+           class="h-9 w-9 rounded-full object-cover" alt="avatar">
+      Udoy Sankar Basak
+    </div>
+    <ul class="flex gap-6 font-medium text-gray-800">
+      <li><a href="/" class="hover:text-teal-600">Home</a></li>
+      <li><a href="/posts/" class="hover:text-teal-600">Blog</a></li>
+      <li><a href="/tabs/about/" class="hover:text-teal-600">About</a></li>
+      <li><a href="https://github.com/udoy-basak" target="_blank" class="hover:text-teal-600">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="max-w-5xl px-8 py-24 mx-auto">
+    <p class="text-orange-600 font-bold tracking-wide mb-4">
+      MAX PLANCK INSTITUTE — POSTDOCTORAL FELLOW
+    </p>
+    <h1 class="text-5xl md:text-6xl font-black text-gray-900 leading-tight mb-6">
+      I study collective movement through mathematics, statistics, and code.
+    </h1>
+    <p class="text-lg text-gray-700 mb-8 max-w-2xl">
+      My work combines mathematical modeling, statistical analysis, and 
+      programming to understand how collective behavior emerges — from 
+      animal groups to computational systems.
+    </p>
+    <div class="flex gap-4">
+      <a href="/posts/" 
+         class="bg-teal-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-teal-800">
+        Read my blog
+      </a>
+      <a href="https://github.com/udoy-basak" target="_blank"
+         class="border border-gray-500 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100">
+        View GitHub
+      </a>
+    </div>
+  </section>
+
+</body>
+</html>
