@@ -11,33 +11,25 @@
 // =====================================================================
 window.RESEARCH = [
   {
-    title: "Information Flow and Causal Interactions",
-    image: "assets/img/research/flock.svg",
-    home: true,
-    summary: "Who influences whom, directly or indirectly, in a moving group?",
-    text: "We use information theory, in particular transfer entropy and its extensions, to infer causal interactions from " +
-          "the trajectories of individuals in animal groups and cell colonies. We identify leaders and followers, distinguish " +
-          "direct from indirect influence, detect hidden mediators between pairs of individuals, and decompose information " +
-          "flow into the distinct modes that underlie collective cohesion.",
-    papers: [
-      "10.1038/s41598-025-04436-z",
-      "10.2142/biophysico.bppb-v21.s014",
-      "10.1126/sciadv.abj1720",
-      "10.2142/biophysico.bppb-v18.015"
-    ]
-  },
-  {
-    title: "Spatial and Temporal Scales of Interaction",
+    title: "Inferring Causal Interactions in Collective Behaviour",
     image: "assets/img/research/interaction.svg",
     home: true,
-    summary: "How far, and over what time, does an individual's influence reach?",
-    text: "We develop methods to infer the interaction domain, the range within which individuals influence one another, " +
-          "from finite and noisy trajectories, including groups whose members differ in their radius of influence. " +
-          "We extend this to the time scale of influence, revealing where and when individuals respond to their neighbours.",
+    summary: "Who influences whom, how quickly, and over what distance?",
+    text: "From images and videos of moving animals and cells, we track individuals and extract their positions over time. " +
+          "Combining these trajectories with information theory, in particular transfer entropy, we infer the direction of " +
+          "causal influence between individuals and identify leaders and followers. Building on this, we developed a scheme " +
+          "to infer the interaction delay, how long one individual takes to respond to another, and the interaction distance, " +
+          "the maximum distance over which two agents interact. We also distinguish direct from indirect influence, detect " +
+          "hidden mediators between pairs of individuals, and decompose information flow into the distinct modes that " +
+          "underlie collective cohesion.",
     papers: [
       "10.1007/978-3-032-26123-6_8",
+      "10.1038/s41598-025-04436-z",
+      "10.2142/biophysico.bppb-v21.s014",
       "10.1063/5.0135053",
+      "10.1126/sciadv.abj1720",
       "10.1063/5.0034467",
+      "10.2142/biophysico.bppb-v18.015",
       "10.1103/physreve.102.012404"
     ]
   },
