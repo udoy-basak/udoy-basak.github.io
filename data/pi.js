@@ -1,9 +1,9 @@
 // =====================================================================
-//  PRINCIPAL INVESTIGATOR  —  shown on the "PI" page
+//  PRINCIPAL INVESTIGATOR  —  shown at the top of the People page
 //  Text fields may contain simple HTML such as <a href="...">link</a>.
 // =====================================================================
 window.PI = {
-  name: "Dr. Udoy Sankar Basak",
+  name: "Udoy Sankar Basak, PhD",
   title: "Associate Professor, Department of Mathematics",
   affiliation: "Pabna University of Science and Technology (PUST), Pabna, Bangladesh",
 
@@ -14,12 +14,17 @@ window.PI = {
   cv: "https://pust.ac.bd/includes/images/teachers/cv/Udoy_CV.pdf",
 
   bio: [
-    "I study how self-organization emerges in biological systems, with a strong background in mathematics, statistics and programming.",
-    "My current work investigates the collective movement of locusts. Using individual tracking of agents, I apply information theory " +
-    "to infer the causal interactions that make up collective migration. In a complementary approach I use an Eulerian framework, " +
-    "particle image velocimetry (PIV), to describe the large-scale flow patterns in locust swarms. By combining causality analysis " +
-    "with PIV-based flow characterization, I aim to uncover the principles behind active turbulence in collective migration.",
-    "I also work on nonlinear wave equations in mathematical physics, including solitary waves and bifurcation analysis."
+    "How does a swarm of locusts, or a colony of cells, move as one without any central control? I am fascinated by how " +
+    "order emerges from simple interactions in living systems, and I explore this question with the tools of mathematics, " +
+    "statistics and computation.",
+    "My current research follows locusts on the march. By tracking every individual in a group, I use information theory to " +
+    "reveal who influences whom: the hidden web of causal interactions that holds a migrating swarm together. Then I zoom out. " +
+    "With particle image velocimetry (PIV), a technique borrowed from fluid dynamics, I treat the swarm as a flowing fluid and " +
+    "map its large-scale currents and vortices. By bringing these two views together, individuals and flows, I aim to uncover " +
+    "the principles behind active turbulence in collective migration.",
+    "Beyond living systems, I am drawn to the mathematics of waves. I study solitary waves and bifurcations in nonlinear " +
+    "equations of mathematical physics: waves that keep their shape as they travel, and the tipping points where their " +
+    "behaviour suddenly changes."
   ],
 
   interests: ["Collective behavior", "Information theory and causal inference", "Biophysics", "Fluid dynamics",

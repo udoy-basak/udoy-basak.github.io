@@ -35,7 +35,7 @@
     img.parentNode.replaceChild(el, img);
   };
   function initials(name) {
-    var parts = String(name).replace(/\(.*?\)/g, "").replace(/^((Dr|Prof|Md|Mst|Most|Mohammad|Mohammed)\.?\s+)+/i, "").trim().split(/\s+/);
+    var parts = String(name).replace(/\(.*?\)/g, "").replace(/,\s*(PhD|Ph\.D\.|MSc|M\.Sc\.|MS|BSc)\.?\s*$/i, "").replace(/^((Dr|Prof|Md|Mst|Most|Mohammad|Mohammed)\.?\s+)+/i, "").trim().split(/\s+/);
     return ((parts[0] || "")[0] || "") + (parts.length > 1 ? (parts[parts.length - 1][0] || "") : "");
   }
   function fmtDate(d) {
