@@ -10,14 +10,14 @@ function make_letterhead_logo(outBase, sizePx)
 %   For Word: Insert > Pictures > letterhead_logo.png, then resize.
 %   About 2.5-3 cm wide looks right in the corner of a letter pad.
 %
-%   Mathematical Biology & Complex Systems Lab (Basak Lab)
+%   Collective & Nonlinear Dynamics Lab (Basak Lab)
 
 here = fileparts(mfilename('fullpath'));
 if nargin < 1 || isempty(outBase), outBase = fullfile(here, 'letterhead_logo'); end
 if nargin < 2 || isempty(sizePx), sizePx = 2400; end
 
 %% ---------------- text and style (edit here) ----------------
-topText    = 'MATHEMATICAL BIOLOGY & COMPLEX SYSTEMS LAB';
+topText    = 'COLLECTIVE & NONLINEAR DYNAMICS LAB';
 bottomText = ['BASAK LAB  ' char(183) '  PUST'];
 textColor  = [28 90 65] / 255;           % dark forest green (#1c5a41)
 ringColor  = [28 90 65] / 255;

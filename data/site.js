@@ -5,7 +5,7 @@
 // =====================================================================
 window.SITE = {
   // The lab's main name, shown large at the top of every page
-  labName: "Mathematical Biology & Complex Systems Lab",
+  labName: "Collective & Nonlinear Dynamics Lab",
 
   // Second, short name shown under the main name
   labShortName: "Basak Lab",

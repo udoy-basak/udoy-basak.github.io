@@ -189,7 +189,8 @@ In `data/research.js`, copy a block and edit it. Put the picture in `assets/img/
 Edit `data/pi.js`. To use your own photo instead of the PUST one, put it in `assets/img/people/` and change `photo:`.
 
 ### The logo
-The logo is `assets/img/logo.svg` (also used as the browser-tab icon, `assets/img/favicon.svg`).
+The logo is `assets/img/logo.svg`; the browser-tab icon is a simpler version, `assets/img/favicon.svg`.
+One-colour versions (white on green, black, black lines) are in `assets/img/logo-versions/`.
 It shows a leader (orange) and followers moving together, linked by interaction lines.
 The MATLAB code that draws it is in `logo_matlab/` (run `make_logo` there).
 To hide the logo, set `logo: ""` in `data/site.js`.

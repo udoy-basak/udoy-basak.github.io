@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Logo comparison</title>
+<style>
+body{font-family:system-ui,Segoe UI,sans-serif;margin:24px;color:#222;background:#fafafa}
+h2{margin:28px 0 8px;font-size:1.15rem}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end}
+.cell{text-align:center;font-size:.85rem;color:#555}
+.cell svg,.cell img{display:block;margin:0 auto 6px}
+.dark{background:#222;padding:10px;border-radius:8px}
+.note{color:#555;max-width:60rem}
+</style></head><body>
+<h1 style="font-size:1.4rem">Logo: current vs cleaned-up</h1>
+<p class="note">Same idea (orange leader, white followers, 270° view, influence lines). Changes: solid colours (no gradient or glow), bigger arrows, thicker influence lines, plus one-colour and small-icon versions.</p>
+
+<h2>1. Large size</h2>
+<div class="row">
+  <div class="cell"><img src="../assets/img/logo.svg" width="220" height="220">Current</div>
+  <div class="cell" id="big-new"></div>
+</div>
+
+<h2>2. One-colour versions (new)</h2>
+<div class="row" id="mono"></div>
+
+<h2>3. Small sizes (header 42 px, tab icon 32 / 16 px)</h2>
+<div class="row" id="small"></div>
+
+<script>
+var L = [12, -3], H = -12 * Math.PI / 180;
+var F = [[-5.19, 19.06], [-12.67, -16.16], [-27.13, 5.32], [7, 32.62], [-7.06, -33.5]];
+var AR = "M6 0 L-4.2 3.8 L-1.8 0 L-4.2 -3.8 Z";
+
+function wedge(f, gapL, gapF, wL, wF) {
+  var dx = f[0] - L[0], dy = f[1] - L[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, nx = -uy, ny = ux;
+  var a = [L[0] + ux * gapL, L[1] + uy * gapL], b = [f[0] - ux * gapF, f[1] - uy * gapF];
+  var p = [[a[0] + nx * wL / 2, a[1] + ny * wL / 2], [b[0] + nx * wF / 2, b[1] + ny * wF / 2],
+           [b[0] - nx * wF / 2, b[1] - ny * wF / 2], [a[0] - nx * wL / 2, a[1] - ny * wL / 2]];
+  return p.map(function (q) { return q[0].toFixed(2) + "," + q[1].toFixed(2); }).join(" ");
+}
+function arrow(x, y, s, fill) {
+  return '<path d="' + AR + '" fill="' + fill + '" stroke="' + fill + '" stroke-width="' + (0.9 / s).toFixed(2) +
+    '" stroke-linejoin="round" transform="translate(' + x + ' ' + y + ') rotate(-12) scale(' + s + ')"/>';
+}
+// o: {bg, ring, line, lineOp, follow, leader, followers(indices), fs, ls, wL, wF}
+function logo(o) {
+  var idx = o.followers || [0, 1, 2, 3, 4];
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">';
+  if (o.bg) s += '<circle r="48" fill="' + o.bg + '"/>';
+  if (o.ring) s += '<circle r="43" fill="none" stroke="' + o.ring + '" stroke-opacity=".25" stroke-width="1.2"/>';
+  idx.forEach(function (i) {
+    s += '<polygon points="' + wedge(F[i], o.gL || 12, o.gF || 10, o.wL, o.wF) + '" fill="' + o.line + '" fill-opacity="' + (o.lineOp || 1) +
+      '" stroke="' + o.line + '" stroke-opacity="' + (o.lineOp || 1) + '" stroke-width=".5" stroke-linejoin="round"/>';
+  });
+  idx.forEach(function (i) { s += arrow(F[i][0], F[i][1], o.fs, o.follow); });
+  s += arrow(L[0], L[1], o.ls, o.leader);
+  return s + "</svg>";
+}
+function put(id, svg, size, label, dark) {
+  var d = document.createElement("div"); d.className = "cell";
+  d.innerHTML = '<div class="' + (dark ? "dark" : "") + '">' + svg.replace("<svg ", '<svg width="' + size + '" height="' + size + '" ') + "</div>" + label;
+  document.getElementById(id).appendChild(d);
+}
+var GREEN = "#1c5a41", ORANGE = "#f5a524";
+var full = { bg: GREEN, ring: "#ffffff", line: ORANGE, lineOp: .9, follow: "#ffffff", leader: ORANGE, fs: 1.5, ls: 1.85, wL: 3.8, wF: 1.1 };
+var white = Object.assign({}, full, { line: "#ffffff", lineOp: .75, leader: "#ffffff" });
+var knock = Object.assign({}, full, { bg: "#111111", line: "#ffffff", lineOp: 1, leader: "#ffffff" });
+var black = Object.assign({}, full, { bg: null, ring: null, line: "#111111", lineOp: 1, follow: "#111111", leader: "#111111" });
+var icon = Object.assign({}, full, { ring: null, followers: [0, 1, 2], fs: 2.0, ls: 2.4, wL: 5.5, wF: 2.0, lineOp: 1, gL: 15, gF: 12 });
+
+put("big-new", logo(full), 220, "New (flat)");
+put("mono", logo(white), 150, "White on green");
+put("mono", logo(knock), 150, "Black (stamp / print)");
+put("mono", logo(black), 150, "Black lines only");
+put("mono", logo(white), 150, "On dark background", true);
+
+[["Current", '<img src="../assets/img/logo.svg">'], ["New (flat)", logo(full)], ["Small icon", logo(icon)]].forEach(function (v) {
+  [42, 32, 16].forEach(function (sz) {
+    var svg = v[1].indexOf("<img") === 0 ? v[1].replace("<img", '<img width="' + sz + '" height="' + sz + '"') : v[1];
+    var d = document.createElement("div"); d.className = "cell";
+    d.innerHTML = (svg.indexOf("<img") === 0 ? svg : svg.replace("<svg ", '<svg width="' + sz + '" height="' + sz + '" ')) + v[0] + " " + sz + "px";
+    document.getElementById("small").appendChild(d);
+  });
+});
+</script>
+</body></html>

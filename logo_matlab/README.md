@@ -18,7 +18,10 @@ In MATLAB, from this folder:
 make_logo                        % logo.png, about 1200 x 1200 px
 make_letterhead_logo             % letterhead_logo.png (about 2400 px) and letterhead_logo.pdf
 make_letterhead_logo('badge', 1200)   % other file name and size
+make_logo('logo_black.png', 1200, 'black')   % other versions: 'white', 'black', 'lines', 'icon'
 ```
+
+Ready-made SVG versions for the web are in `assets/img/logo-versions/`.
 
 Tested with MATLAB R2024b. PNG files have a white background outside the circle.
 
