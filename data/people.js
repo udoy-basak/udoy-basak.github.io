@@ -27,17 +27,18 @@ window.PEOPLE = {
   ],
 
   alumni: [
-    // EDIT: example entry. Copy it for each former member.
-    //   photo: a file in assets/img/people/ ("" shows initials)
-    //   roll : student roll number ("" leaves it empty)
-    //   now  : where the person went next
+    // Copy one block for each former member (newest first).
+    //   photo  : a file in assets/img/people/ ("" shows initials)
+    //   roll   : student roll number / ID ("" leaves it empty)
+    //   session: academic session, e.g. "2017–18" (or use years: "2021 – 2023")
+    //   now    : where the person went next ("" leaves it empty)
     {
-      name: "Former Member (placeholder)",
-      photo: "",
-      roll: "",
-      role: "MSc student",
-      years: "2021 – 2023",
-      now: "PhD student, Example University"
+      name: "Sadia Islam",
+      photo: "assets/img/people/sadia_islam.jpg",
+      roll: "180325",
+      session: "2017–18",
+      role: "Honours project student",
+      now: ""
     }
   ]
 };

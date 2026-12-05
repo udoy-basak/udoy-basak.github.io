@@ -236,13 +236,13 @@
         : ini;
     }
     var alumni = (P.alumni || []).length
-      ? '<table class="alumni"><thead><tr><th><span class="sr-only">Photo</span></th><th>Name</th><th>Roll no.</th><th>Role in the lab</th><th>Years</th><th>Now</th></tr></thead><tbody>' +
+      ? '<table class="alumni"><thead><tr><th><span class="sr-only">Photo</span></th><th>Name</th><th>Roll no.</th><th>Role in the lab</th><th>Session</th><th>Now</th></tr></thead><tbody>' +
         P.alumni.map(function (a) {
           return '<tr><td class="alum-photo-cell">' + alumPhoto(a) + "</td>" +
             '<td><strong>' + esc(a.name) + "</strong></td>" +
             '<td data-label="Roll no.">' + esc(a.roll || "") + "</td>" +
             '<td data-label="Role">' + esc(a.role || "") + "</td>" +
-            '<td data-label="Years">' + esc(a.years || "") + "</td>" +
+            '<td data-label="Session">' + esc(a.session || a.years || "") + "</td>" +
             '<td data-label="Now">' + esc(a.now || "") + "</td></tr>";
         }).join("") + "</tbody></table>"
       : '<p class="muted">No alumni yet.</p>';
