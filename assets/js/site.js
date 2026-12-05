@@ -497,7 +497,7 @@
         '<div class="contact-grid"><div>' +
           (c.email ? '<p class="contact-email"><a href="' + mailto("") + '">' + esc(c.email) + "</a></p>" +
             '<p><a class="btn" href="' + mailto("") + '">Email us</a></p>' : "") +
-        "</div><div><p><strong>" + esc(PI.name) + "</strong><br>" + esc(PI.title) + "</p>" +
+        "</div><div><p><strong>" + esc(PI.name) + "</strong><br>" + esc(String(PI.title || "").split(",")[0]) + "</p>" +
           "<address>" + (c.address || []).map(esc).join("<br>") + "</address></div></div></section></div>";
   };
 
