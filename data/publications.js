@@ -1,5 +1,5 @@
 // =====================================================================
-//  PUBLICATIONS  —  published journal articles, newest first
+//  PUBLICATIONS  —  journal articles and conference papers, newest first
 //  The page groups them by year and builds the BibTeX entry for you.
 //
 //  To add a paper: copy one block { ... }, paste it at the TOP of the
@@ -12,9 +12,13 @@
 //            pdf: "assets/pdf/Basak2020_PRE.pdf"     Leave "" to hide.
 //  code    : link to code or data, "" to hide
 //  selected: true  -> also shown on the home page
+//  type    : "conference" for a conference paper (shown with a
+//            "Conference paper" label; BibTeX becomes @inproceedings).
+//            Leave it out for journal articles.
 //
 //  Details (authors, journal, volume, pages, DOI) are from Crossref,
-//  matched to the ORCID record 0000-0001-8650-4581.
+//  matched to the ORCID record 0000-0001-8650-4581. The two 2015 papers
+//  have no DOI; their details are from Google Scholar.
 // =====================================================================
 window.PUBLICATIONS = [
   {
@@ -24,6 +28,15 @@ window.PUBLICATIONS = [
     year: 2026, volume: "11", number: "1", pages: "1–12",
     doi: "10.1016/j.joes.2025.08.008",
     pdf: "", code: "", status: "published"
+  },
+  {
+    title: "Decoding Spatial and Temporal Influence in Collective Behavior Using Information Theory",
+    authors: ["Udoy S. Basak", "Sulimon Sattari", "Iacopo Hachen", "Iain D. Couzin", "Liang Li"],
+    journal: "Swarm Intelligence (International Conference on Swarm Intelligence, ICSI)",
+    series: "Lecture Notes in Computer Science", publisher: "Springer",
+    year: 2026, volume: "", number: "", pages: "95–108",
+    doi: "10.1007/978-3-032-26123-6_8",
+    pdf: "", code: "", status: "published", type: "conference"
   },
   {
     title: "Detecting existence of a hidden mediator between a pair of individual time series",
@@ -127,6 +140,22 @@ window.PUBLICATIONS = [
     journal: "Physical Review E",
     year: 2020, volume: "102", number: "1", pages: "012404",
     doi: "10.1103/physreve.102.012404",
+    pdf: "", code: "", status: "published"
+  },
+  {
+    title: "Mathematical analysis of an HIV/AIDS epidemic model",
+    authors: ["Udoy S. Basak", "B. K. Datta", "P. K. Ghose"],
+    journal: "American Journal of Mathematics and Statistics",
+    year: 2015, volume: "5", number: "5", pages: "253–258",
+    doi: "",
+    pdf: "", code: "", status: "published"
+  },
+  {
+    title: "Mathematical study of HIV and HSV-2 co-infection",
+    authors: ["Udoy S. Basak", "J. Nayeem", "C. Podder"],
+    journal: "American Journal of Mathematics and Statistics",
+    year: 2015, volume: "5", number: "1", pages: "15–23",
+    doi: "",
     pdf: "", code: "", status: "published"
   }
 ];

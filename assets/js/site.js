@@ -79,11 +79,14 @@
     }).join(", ");
   }
   function venueHtml(p) {
-    var s = p.journal ? "<em>" + esc(p.journal) + "</em>" : "";
+    var conf = p.type === "conference";
+    var s = p.journal ? (conf ? "In " : "") + "<em>" + esc(p.journal) + "</em>" : "";
+    if (conf && p.series) s += ", " + esc(p.series);
     if (p.volume) s += ", " + esc(p.volume) + (p.number ? "(" + esc(p.number) + ")" : "");
-    if (p.pages) s += ", " + esc(p.pages);
+    if (p.pages) s += ", " + (conf ? "pp. " : "") + esc(p.pages);
     if (p.year) s += " (" + esc(p.year) + ")";
     if (p.status && p.status !== "published") s += (s ? " · " : "") + esc(p.status.charAt(0).toUpperCase() + p.status.slice(1));
+    if (conf) s += ' <span class="tag">Conference paper</span>';
     return s;
   }
   function bibName(a) {
@@ -97,12 +100,14 @@
     var first = (p.authors && p.authors[0] || "anon").trim().split(/\s+/).pop().replace(/[^A-Za-z]/g, "");
     var word = (String(p.title).match(/[A-Za-z]{4,}/) || ["paper"])[0];
     var key = first.toLowerCase() + (p.year || "") + word.toLowerCase();
-    var f = [["title", p.title], ["author", (p.authors || []).map(bibName).join(" and ")], ["journal", p.journal],
-             ["year", p.year], ["volume", p.volume], ["number", p.number], ["pages", p.pages && String(p.pages).replace(/[–—]/, "--")],
-             ["doi", p.doi]];
+    var conf = p.type === "conference";
+    var f = [["title", p.title], ["author", (p.authors || []).map(bibName).join(" and ")], [conf ? "booktitle" : "journal", p.journal],
+             ["series", conf ? p.series : ""], ["year", p.year], ["volume", p.volume], ["number", p.number],
+             ["pages", p.pages && String(p.pages).replace(/[–—]/, "--")], ["publisher", p.publisher], ["doi", p.doi]];
     if (p.status && p.status !== "published") f.push(["note", p.status.charAt(0).toUpperCase() + p.status.slice(1)]);
     var lines = f.filter(function (x) { return x[1]; }).map(function (x) { return "  " + x[0] + " = {" + x[1] + "}"; });
-    return "@" + (p.status && p.status !== "published" ? "unpublished" : "article") + "{" + key + ",\n" + lines.join(",\n") + "\n}";
+    var kind = p.status && p.status !== "published" ? "unpublished" : (conf ? "inproceedings" : "article");
+    return "@" + kind + "{" + key + ",\n" + lines.join(",\n") + "\n}";
   }
   function pubItem(p, i) {
     var links = "";
