@@ -129,14 +129,15 @@
     }).join("");
     var news = sortedNews().slice(0, 4).map(newsItem).join("");
     var sel = PUBS.filter(function (p) { return p.selected; }).map(function (p, i) { return pubItem(p, "h" + i); }).join("");
-    return '<section class="hero"><div class="wrap' + (S.logo ? " hero-grid" : "") + '"><div>' +
-      "<h1>" + esc(S.labName) + "</h1>" +
-      (S.labShortName ? '<p class="short-name">' + esc(S.labShortName) + "</p>" : "") +
+    return '<section class="hero"><div class="wrap">' +
+      '<div class="hero-title">' +
+      (S.logo ? '<img class="hero-logo" src="' + esc(S.logo) + '" alt="Lab logo: a leader and followers moving together, linked by interactions">' : "") +
+      "<div><h1>" + esc(S.labName) + "</h1>" +
+      (S.labShortName ? '<p class="short-name">' + esc(S.labShortName) + "</p>" : "") + "</div></div>" +
       '<p class="tagline">' + esc(S.tagline) + "</p>" +
       '<p class="mission">' + esc(S.mission) + "</p>" +
       '<p class="inst">Led by <a href="pi.html">' + esc(PI.name) + "</a> · " + esc(S.institution) + "</p>" +
       '<a class="btn" href="research.html">Our research</a><a class="btn ghost" href="join.html">Join us</a>' +
-      "</div>" + (S.logo ? '<img class="hero-logo" src="' + esc(S.logo) + '" alt="Lab logo: a leader and followers moving together, linked by interactions">' : "") +
       "</div></section>" +
       '<div class="wrap section">' +
       "<h2>Research focus</h2><div class=\"grid grid-4\">" + areas + "</div>" +
