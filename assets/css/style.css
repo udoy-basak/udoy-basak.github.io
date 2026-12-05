@@ -105,7 +105,10 @@ p { margin: 0 0 1em; }
 .project img { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .project .summary { color: var(--accent-dark); font-weight: 600; margin-bottom: .5em; }
 .project { scroll-margin-top: 90px; align-items: start; }
-.project img { margin-top: 6px; }
+/* show each research figure whole, at its own shape (no cropping) */
+.project img { margin-top: 6px; aspect-ratio: auto; height: auto; object-fit: contain; background: #fff; }
+/* home cards keep one size, but the figure is fitted inside, not cropped */
+.card img.thumb { object-fit: contain; background: #fff; }
 
 /* home: research topic cards, as many per row as fit */
 .grid-topics { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
