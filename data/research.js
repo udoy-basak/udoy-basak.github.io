@@ -15,12 +15,13 @@ window.RESEARCH = [
           "and the emergence of coordinated behaviour."
   },
   {
-    title: "Flow fields and active turbulence",
+    title: "Collective Dynamics and Flow Fields",
     image: "assets/img/research/piv.svg",
     home: true,
-    summary: "Seeing a swarm as a flowing fluid.",
-    text: "Using particle image velocimetry (PIV), an Eulerian description borrowed from fluid dynamics, we characterize the " +
-          "large-scale flow patterns of swarms and cell colonies, and compare these flow fields with the dynamics of the underlying agents."
+    summary: "How can large-scale flow patterns reveal the dynamics of collective systems?",
+    text: "When individual tracking becomes difficult due to cell overlap, high density or image noise, we use particle image velocimetry (PIV) " +
+          "to quantify collective motion. Borrowing an Eulerian perspective from fluid dynamics, we characterize large-scale flow patterns, vortices " + 
+          "and spatiotemporal dynamics in cell colonies and animal groups, providing a complementary view of collective behaviour."
   },
   {
     title: "Interaction domains and leadership",
