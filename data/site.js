@@ -18,7 +18,7 @@ window.SITE = {
   institutionShort: "Department of Mathematics, PUST",
 
   // One short line under the lab name
-  tagline: "Collective Behaviour · Mathematical Biology · Complex Systems · Information Theory · Nonlinear Dynamics · Computational Modelling · Statistical Physics",
+  tagline: "Collective Behaviour · Mathematical Biology · Complex Systems · Information Theory · Nonlinear Dynamics",
 
   institution: "Department of Mathematics, Pabna University of Science and Technology (PUST)",
 
