@@ -36,8 +36,10 @@ window.PEOPLE = {
     //   session: academic session, e.g. "2017–18" (or use years: "2021 – 2023")
     //   role   : e.g. "Bachelor thesis student", "Master's thesis student", "PhD student".
     //            Alumni are grouped by it: PhD, Master's, Bachelor's, others.
-    //   supervision: "Supervisor" or "Co-supervisor" ("" leaves it empty)
-    //   with   : the other supervisor's name, e.g. "Prof. A. B. Name" ("" if none)
+    //   supervisor  : main supervisor's name, e.g. "Udoy S. Basak"
+    //   coSupervisor: co-supervisor's name ("" if none). If you co-supervised,
+    //                 put the main supervisor above and "Udoy S. Basak" here.
+    //   thesis : thesis title (shown for Master's and PhD students; "" leaves it empty)
     //   now    : where the person went next ("" leaves it empty)
     {
       name: "Sanjoy Kumar Paul",
@@ -45,8 +47,9 @@ window.PEOPLE = {
       roll: "140301",
       session: "2017–18",
       role: "Master's thesis student",
-      supervision: "",
-      with: "",
+      thesis: "A Study on the Effect of Cutoff Distance on Information Transfer Among a Collectively Moving Group",
+      supervisor: "Udoy S. Basak",
+      coSupervisor: "",
       now: ""
     },
     {
@@ -55,8 +58,8 @@ window.PEOPLE = {
       roll: "180325",
       session: "2017–18",
       role: "Bachelor thesis student",
-      supervision: "",
-      with: "",
+      supervisor: "Udoy S. Basak",
+      coSupervisor: "",
       now: ""
     },
     {
@@ -65,8 +68,8 @@ window.PEOPLE = {
       roll: "180339",
       session: "2017–18",
       role: "Bachelor thesis student",
-      supervision: "",
-      with: "",
+      supervisor: "Udoy S. Basak",
+      coSupervisor: "",
       now: ""
     },
     {
@@ -75,8 +78,8 @@ window.PEOPLE = {
       roll: "180301",
       session: "2017–18",
       role: "Bachelor thesis student",
-      supervision: "",
-      with: "",
+      supervisor: "Udoy S. Basak",
+      coSupervisor: "",
       now: ""
     },
     {
@@ -85,8 +88,8 @@ window.PEOPLE = {
       roll: "190329",
       session: "2018–19",
       role: "Bachelor thesis student",
-      supervision: "",
-      with: "",
+      supervisor: "Udoy S. Basak",
+      coSupervisor: "",
       now: ""
     },
     {
@@ -95,8 +98,8 @@ window.PEOPLE = {
       roll: "180320",
       session: "2017–18",
       role: "Bachelor thesis student",
-      supervision: "",
-      with: "",
+      supervisor: "Udoy S. Basak",
+      coSupervisor: "",
       now: ""
     }
   ]

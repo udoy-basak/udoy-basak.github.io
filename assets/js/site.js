@@ -267,25 +267,33 @@
       { key: "other", title: "Other alumni", test: /./ }
     ];
     function groupOf(a) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g].test.test(a.role || "")) return GROUPS[g].key; return "other"; }
-    function supervisionText(a) {
-      var s = a.supervision || "", w = a.with || "";
-      return s && w ? s + " (with " + w + ")" : s || (w ? "With " + w : "");
+    // supervisor's name (PI's name in bold), co-supervisor underneath
+    function personName(n) {
+      var me = (S.highlightAuthor || "").toLowerCase();
+      return String(n).toLowerCase() === me ? "<strong>" + esc(n) + "</strong>" : esc(n);
     }
-    function alumTable(list, showRole) {
-      return '<table class="alumni"><thead><tr><th><span class="sr-only">Photo</span></th><th>Name</th><th>Roll no.</th><th>Session</th><th>Supervision</th><th>Now</th></tr></thead><tbody>' +
+    function supervisorHtml(a) {
+      var s = a.supervisor ? personName(a.supervisor) : "";
+      if (a.coSupervisor) s += (s ? "<br>" : "") + '<span class="muted small">Co-supervisor:</span> ' + personName(a.coSupervisor);
+      return s;
+    }
+    function alumTable(list, showRole, showThesis) {
+      return '<div class="table-scroll"><table class="alumni' + (showThesis ? " with-thesis" : "") + '"><thead><tr><th><span class="sr-only">Photo</span></th><th>Name</th><th>Roll no.</th><th>Session</th>' +
+        (showThesis ? "<th>Thesis title</th>" : "") + "<th>Supervisor</th><th>Now</th></tr></thead><tbody>" +
         list.map(function (a) {
           return '<tr><td class="alum-photo-cell">' + alumPhoto(a) + "</td>" +
             '<td><strong>' + esc(a.name) + "</strong>" + (showRole && a.role ? '<br><span class="muted small">' + esc(a.role) + "</span>" : "") + "</td>" +
             '<td data-label="Roll no.">' + esc(a.roll || "") + "</td>" +
             '<td data-label="Session">' + esc(a.session || a.years || "") + "</td>" +
-            '<td data-label="Supervision">' + esc(supervisionText(a)) + "</td>" +
+            (showThesis ? '<td data-label="Thesis" class="thesis-cell">' + esc(a.thesis || "") + "</td>" : "") +
+            '<td data-label="Supervisor">' + supervisorHtml(a) + "</td>" +
             '<td data-label="Now">' + esc(a.now || "") + "</td></tr>";
-        }).join("") + "</tbody></table>";
+        }).join("") + "</tbody></table></div>";
     }
     var alumni = alumList.length
       ? GROUPS.map(function (g) {
           var list = alumList.filter(function (a) { return groupOf(a) === g.key; });
-          return list.length ? '<h3 class="alum-group">' + g.title + "</h3>" + alumTable(list, g.key === "other") : "";
+          return list.length ? '<h3 class="alum-group">' + g.title + "</h3>" + alumTable(list, g.key === "other", g.key === "ms" || g.key === "phd") : "";
         }).join("")
       : '<p class="muted">No alumni yet.</p>';
     return head("People", "The people who make the lab.") +

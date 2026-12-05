@@ -150,7 +150,9 @@ p { margin: 0 0 1em; }
 .alumni th { font-weight: 600; color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
 .alumni td { vertical-align: middle; }
 .alum-group { font-size: 1.15rem; color: var(--accent-dark); margin: 1.6em 0 .3em; padding-bottom: 4px; border-bottom: 2px solid var(--accent-soft); }
-.alum-group + .alumni { margin-bottom: 8px; }
+.table-scroll { overflow-x: auto; margin-bottom: 8px; }
+.alumni .thesis-cell { font-style: italic; min-width: 220px; }
+@media (max-width: 640px) { .alumni .thesis-cell { min-width: 0; } }
 .alumni .alum-photo-cell { width: 108px; min-width: 108px; }
 .alum-photo { max-width: none; flex: none; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; display: block; background: var(--accent-soft); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
 .alum-photo.initials { display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 600; color: var(--accent); font-size: 1.6rem; }
