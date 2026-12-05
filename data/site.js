@@ -65,21 +65,40 @@ window.SITE = {
   },
 
   // ----- Join us page -----
-  // EDIT: describe who you are looking for. Set "openings: []" if there are none.
+  // Openings are shown in this order. Each has a title, a short text, a list of
+  // points ("what you will do / what we look for"), and the email subject to use.
+  // Set "openings: []" if there are none.
   joinIntro:
-    "We welcome motivated students and researchers with a background in mathematics, physics, statistics, " +
-    "computer science or biology who enjoy working with data, models and code.",
+    "We are always looking for curious, motivated people who enjoy working with data, models and code " +
+    "to understand how collective behaviour emerges in living systems.",
   openings: [
     {
-      title: "MSc and undergraduate thesis projects",
-      text: "Projects on collective motion, information-theoretic analysis of trajectories, or nonlinear waves. " +
-            "Programming experience (MATLAB, Python or C++) is helpful but not required."
+      title: "PhD positions",
+      text: "We are looking for motivated PhD candidates to work on collective behaviour and complex systems, " +
+            "combining mathematics, information theory and computation with data from real animal and cell groups.",
+      points: [
+        "Possible topics: causal interactions and information flow in animal groups, leadership, flow fields of collective motion, models of collective behaviour",
+        "Background in mathematics, physics, statistics, computer science or a related field",
+        "Programming experience (MATLAB, Python or C++) and an interest in biology",
+        "Candidates who want to apply for PhD scholarships or fellowships to work with us are encouraged to get in touch early"
+      ],
+      subject: "PhD application"
     },
     {
-      title: "Collaborations",
-      text: "We are happy to analyse tracking or imaging data of collectively moving systems together with experimental groups."
+      title: "MSc thesis projects",
+      text: "MSc students can do their thesis on a focused research question in one of our topics, " +
+            "with the possibility of continuing to a publication.",
+      points: [
+        "Information-theoretic analysis of trajectories (e.g. transfer entropy, leader–follower relations)",
+        "Simulation of collective motion models (e.g. Vicsek-type models)",
+        "Nonlinear waves and solitons in mathematical physics",
+        "Programming experience is helpful but not required; we help you learn"
+      ],
+      subject: "MSc thesis"
     }
   ],
   howToApply:
-    "Email a short note about your interests, your CV, and your transcripts. Please put \"Lab application\" in the subject line."
+    "Send an email with a short note about your interests, your CV, and your transcripts. " +
+    "Please use the subject line shown for the position (for example \"PhD application\").",
+  joinContactNote: "Happy to answer questions about positions, projects or collaborations."
 };

@@ -478,17 +478,26 @@
 
   pages.join = function () {
     var c = S.contact || {};
+    function mailto(subject) { return "mailto:" + esc(c.email || "") + (subject ? "?subject=" + encodeURIComponent(subject) : ""); }
     var open = (S.openings || []).length
-      ? '<div class="grid grid-2">' + S.openings.map(function (o) {
-          return '<article class="card"><div class="card-body"><h3>' + esc(o.title) + "</h3><p>" + o.text + "</p></div></article>";
+      ? '<div class="openings">' + S.openings.map(function (o) {
+          return '<article class="opening"><h2>' + esc(o.title) + "</h2><p>" + o.text + "</p>" +
+            ((o.points || []).length ? '<ul class="opening-points">' + o.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" : "") +
+            (c.email ? '<p class="opening-apply"><a class="btn" href="' + mailto(o.subject) + '">Apply by email</a>' +
+              (o.subject ? '<span class="muted small">Subject: “' + esc(o.subject) + "”</span>" : "") + "</p>" : "") +
+            "</article>";
         }).join("") + "</div>"
       : '<p class="muted">There are no open positions right now, but we are always happy to hear from motivated people.</p>';
     return head("Join us", S.joinIntro || "") +
-      '<div class="wrap section"><h2>Openings</h2>' + open +
-      "<h2>How to apply</h2><p>" + esc(S.howToApply) + "</p>" +
-      '<h2 id="contact">Contact</h2><div class="contact-box"><p><strong>' + esc(PI.name) + "</strong><br>" + esc(PI.title) + "</p>" +
-      "<address>" + (c.address || []).map(esc).join("<br>") + "</address>" +
-      (c.email ? '<p style="margin-top:1em">Email: <a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></p>" : "") + "</div></div>";
+      '<div class="wrap section">' + open +
+      '<section class="apply-box"><h2>How to apply</h2><p>' + esc(S.howToApply) + "</p></section>" +
+      '<section id="contact" class="contact-card"><h2>Contact</h2>' +
+        (S.joinContactNote ? '<p class="muted">' + esc(S.joinContactNote) + "</p>" : "") +
+        '<div class="contact-grid"><div>' +
+          (c.email ? '<p class="contact-email"><a href="' + mailto("") + '">' + esc(c.email) + "</a></p>" +
+            '<p><a class="btn" href="' + mailto("") + '">Email us</a></p>' : "") +
+        "</div><div><p><strong>" + esc(PI.name) + "</strong><br>" + esc(PI.title) + "</p>" +
+          "<address>" + (c.address || []).map(esc).join("<br>") + "</address></div></div></section></div>";
   };
 
   function head(title, sub) {
