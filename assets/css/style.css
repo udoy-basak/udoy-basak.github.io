@@ -76,13 +76,12 @@ p { margin: 0 0 1em; }
 .hero .inst { color: var(--muted); font-size: .95rem; }
 /* logo beside the lab name, as in the top bar */
 .hero-title { display: flex; align-items: center; gap: 26px; margin-bottom: .9em; }
-.hero-title h1 { margin: 0 0 .15em; }
+.hero .hero-title h1 { margin: 0 0 .15em; font-size: clamp(1.2rem, 4.2vw, 2.6rem); max-width: 12.5em; }
 .hero-title .short-name { margin: 0; }
 .hero-logo { width: 132px; height: 132px; flex: none; filter: drop-shadow(0 8px 18px rgba(14, 53, 38, .22)); }
 @media (max-width: 860px) { .hero-logo { width: 96px; height: 96px; } .hero-title { gap: 18px; } }
 @media (max-width: 640px) {
   .hero-logo { width: 64px; height: 64px; } .hero-title { gap: 12px; }
-  .hero .hero-title h1 { font-size: 1.6rem; }
   .hero .short-name { font-size: 1.15rem; }
 }
 .btn { display: inline-block; padding: 9px 18px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; margin: 6px 8px 0 0; }
