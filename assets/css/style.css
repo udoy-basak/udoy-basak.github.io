@@ -104,6 +104,23 @@ p { margin: 0 0 1em; }
 .project:last-child { border-bottom: 0; }
 .project img { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .project .summary { color: var(--accent-dark); font-weight: 600; margin-bottom: .5em; }
+.project { scroll-margin-top: 90px; align-items: start; }
+.project img { margin-top: 6px; }
+
+/* home: research topic cards, as many per row as fit */
+.grid-topics { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+
+/* Research page: related papers under each topic */
+.related { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.related h3 { font-size: 1rem; margin: 0 0 6px; color: var(--accent-dark); }
+.related-list { list-style: none; margin: 0; padding: 0; font-size: .92rem; }
+.related-list li { padding: 5px 0 5px 14px; position: relative; line-height: 1.45; }
+.related-list li::before { content: ""; position: absolute; left: 0; top: .85em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.rel-title { font-weight: 600; }
+.rel-venue { color: var(--muted); font-style: italic; }
+.rel-links { white-space: nowrap; }
+.rel-links a { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 7px; border: 1px solid var(--accent); border-radius: 4px; text-decoration: none; margin-left: 4px; }
+.rel-links a:hover { background: var(--accent-soft); }
 
 /* ----- News list ----- */
 .news-list { list-style: none; padding: 0; margin: 0; }

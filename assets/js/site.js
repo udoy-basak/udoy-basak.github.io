@@ -127,8 +127,8 @@
   var pages = {};
 
   pages.home = function () {
-    var areas = R.filter(function (r) { return r.home; }).map(function (r) {
-      return '<a class="card" href="research.html" style="text-decoration:none;color:inherit">' +
+    var areas = R.map(function (r, i) { r._n = i + 1; return r; }).filter(function (r) { return r.home; }).map(function (r) {
+      return '<a class="card" href="research.html#topic-' + r._n + '" style="text-decoration:none;color:inherit">' +
         '<img class="thumb" src="' + esc(r.image) + '" alt="">' +
         '<div class="card-body"><h3>' + esc(r.title) + '</h3><p class="muted small">' + esc(r.summary) + "</p></div></a>";
     }).join("");
@@ -145,18 +145,39 @@
       '<a class="btn" href="research.html">Our research</a><a class="btn ghost" href="join.html">Join us</a>' +
       "</div></section>" +
       '<div class="wrap section">' +
-      "<h2>Research focus</h2><div class=\"grid grid-4\">" + areas + "</div>" +
+      "<h2>Research focus</h2><div class=\"grid grid-topics\">" + areas + "</div>" +
       '<div class="grid grid-2" style="margin-top:10px">' +
       "<section><h2>Latest news</h2><ul class=\"news-list\">" + news + '</ul><p class="more"><a href="news.html">All news and events →</a></p></section>' +
       "<section><h2>Selected publications</h2><ul class=\"pub-list\">" + sel + '</ul><p class="more"><a href="publications.html">All publications →</a></p></section>' +
       "</div></div>";
   };
 
+  // papers listed in a research topic: matched by DOI, or by the start of the title
+  function relatedPapers(r) {
+    var keys = (r.papers || []).map(function (k) { return String(k).toLowerCase().trim(); });
+    if (!keys.length) return "";
+    var found = PUBS.filter(function (p) {
+      var doi = String(p.doi || "").toLowerCase(), title = String(p.title || "").toLowerCase();
+      return keys.some(function (k) { return (doi && k === doi) || (k.length > 15 && title.indexOf(k) === 0); });
+    });
+    if (found.length < keys.length && window.console) console.warn("Research topic '" + r.title + "': some papers were not found in publications.js");
+    if (!found.length) return "";
+    return '<div class="related"><h3>Related papers</h3><ul class="related-list">' + found.map(function (p) {
+      var links = "";
+      if (p.doi) links += '<a href="https://doi.org/' + esc(p.doi) + '" rel="noopener">DOI</a>';
+      if (p.pdf) links += '<a href="' + esc(p.pdf) + '" rel="noopener">PDF</a>';
+      return '<li><span class="rel-title">' + esc(p.title) + '</span> <span class="rel-venue">' +
+        esc(p.journal || "") + (p.year ? " (" + esc(p.year) + ")" : "") + "</span>" +
+        (links ? ' <span class="rel-links">' + links + "</span>" : "") + "</li>";
+    }).join("") + "</ul></div>";
+  }
+
   pages.research = function () {
     return head("Research", "Our work sits between applied mathematics, information theory and biophysics.") +
-      '<div class="wrap section">' + R.map(function (r) {
-        return '<article class="project"><img src="' + esc(r.image) + '" alt="Illustration: ' + esc(r.title) + '">' +
-          "<div><h2 style=\"margin-top:0\">" + esc(r.title) + '</h2><p class="summary">' + esc(r.summary) + "</p><p>" + r.text + "</p></div></article>";
+      '<div class="wrap section">' + R.map(function (r, i) {
+        return '<article class="project" id="topic-' + (i + 1) + '"><img src="' + esc(r.image) + '" alt="Illustration: ' + esc(r.title) + '">' +
+          "<div><h2 style=\"margin-top:0\">" + esc(r.title) + '</h2><p class="summary">' + esc(r.summary) + "</p><p>" + r.text + "</p>" +
+          relatedPapers(r) + "</div></article>";
       }).join("") + "</div>";
   };
 
