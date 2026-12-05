@@ -23,11 +23,15 @@ window.SITE = {
   institution: "Department of Mathematics, Pabna University of Science and Technology (PUST)",
 
   // The one-paragraph mission shown on the home page
-  mission:
-    "We use mathematics, statistics and computation to understand how order emerges in living systems: " +
-    "how animals and cells coordinate their movement, how information flows between them, and how waves " +
-    "and patterns form in nonlinear systems. We combine individual tracking, information theory and " +
-    "flow-field analysis with analytical work on nonlinear equations.",
+    mission:
+    "Our research lies at the intersection of mathematical biology and complex systems. " +
+    "We use mathematics, statistics and computation to understand how interactions among " +
+    "individual components give rise to collective behaviour, coordination and emergent patterns. " +
+    "From the collective movement of animals and the dynamics of cellular systems to information " +
+    "transfer, biological flows and nonlinear waves, we investigate the principles underlying " +
+    "complex dynamical phenomena. Our approaches combine quantitative data analysis, information " +
+    "theory, individual tracking, mathematical modelling, computer simulations and the analysis " +
+    "of nonlinear equations.",
 
   // Your name as it appears in author lists; it is shown in bold on the Publications page
   highlightAuthor: "U. S. Basak",
