@@ -11,7 +11,7 @@ window.RESEARCH = [
     home: true,
     summary: "How do individual interactions give rise to coordinated group movement?",
     text: "We investigate how animals coordinate their movements and interact within groups. Using individual tracking, " +
-          "information theory and statistical analysis, we explore the mechanisms of collective motion, information transfer,"
+          "information theory and statistical analysis, we explore the mechanisms of collective motion, information transfer,"+
       "and the emergence of coordinated behaviour."
   },
   {
