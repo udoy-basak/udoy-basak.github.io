@@ -87,14 +87,14 @@ window.PEOPLE = {
       now: ""
     },
     {
-      name: "Mst. Kakoly Akter",
+      name: "Mst. Kakoly Akter Mita",
       photo: "assets/img/people/kakoly_akter.jpg",
       roll: "180301",
       session: "2017–18",
       role: "Bachelor thesis student",
       supervisor: "Udoy S. Basak",
       coSupervisor: "",
-      now: ""
+      now: "Assistant Teacher (Mathematics), Rajshahi Cantonment Public School and College"
     },
     {
       name: "Misha Tasfia",
