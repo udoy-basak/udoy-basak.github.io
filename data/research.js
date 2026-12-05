@@ -6,7 +6,7 @@
 // =====================================================================
 window.RESEARCH = [
   {
-    title: "Causal interactions in locust swarms",
+    title: "Causal Interaction in Collective Behaviour",
     image: "assets/img/research/flock.svg",
     home: true,
     summary: "Who influences whom in a migrating swarm?",
