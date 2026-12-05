@@ -33,6 +33,12 @@ window.NEWS = [
           "<a href=\"https://ants2026.org/\">ANTS 2026</a>",
     image: "assets/img/news/ants2026_best_paper.png",
     imageAlt: "Udoy S. Basak receiving the ANTS 2026 Best Paper Award certificate" },
+  { date: "2026-06-08", type: "event", title: "Talk at ANTS 2026: Decoding Spatial and Temporal Influence in Collective Behavior Using Information Theory",
+    location: "15th International Conference on Swarm Intelligence (ANTS 2026), Darmstadt, Germany, 8–10 June 2026",
+    text: "Udoy S. Basak presented our work, which later received the conference's Best Paper Award. " +
+          "<a href=\"https://ants2026.org/\">ANTS 2026</a> · <a href=\"https://doi.org/10.1007/978-3-032-26123-6_8\">Read the paper</a>",
+    image: "assets/img/news/ants2026_talk.webp",
+    imageAlt: "Udoy S. Basak presenting the virtual reality experiments with zebrafish at ANTS 2026 in Darmstadt" },
   { date: "2026-07-13", type: "event", title: "Talk at the CASCB Seminar Series: ANTS Conference recap",
     location: "Centre for the Advanced Study of Collective Behaviour, University of Konstanz, Germany",
     text: "Udoy Basak, Liang Li and Heiko Hamann presented their talks from ANTS 2026, including the Best Paper Award–winning work. " +
