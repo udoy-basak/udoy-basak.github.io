@@ -1,29 +1,34 @@
 # Lab logo in MATLAB
 
-`make_logo.m` redraws the lab logo: a leader (orange) and five followers (white) moving together,
-linked by interaction lines. Each line tapers from the leader to the follower, and it is wider when
+Two versions of the lab logo: a leader (orange) and five followers (white) moving together,
+linked by interaction lines. Each line tapers from the leader to the follower and is wider when
 the follower is closer (stronger interaction).
 
-It uses the same geometry and colours as the website logo `assets/img/logo.svg`.
+| File | What it makes |
+|---|---|
+| `make_logo.m` | The plain logo, as on the website → `logo.png` |
+| `make_letterhead_logo.m` | Badge for a letter pad, posters and slides: the logo with the lab name around the top and "BASAK LAB · PUST" around the bottom → `letterhead_logo.png` and `letterhead_logo.pdf` |
+| `draw_logo.m` | The drawing itself, used by both scripts (same geometry and colours as `assets/img/logo.svg`) |
 
 ## Run
 
 In MATLAB, from this folder:
 
 ```matlab
-make_logo                       % saves logo.png (about 1200 x 1200 px)
-make_logo('logo_big.png', 3000) % another file name and size
+make_logo                        % logo.png, about 1200 x 1200 px
+make_letterhead_logo             % letterhead_logo.png (about 2400 px) and letterhead_logo.pdf
+make_letterhead_logo('badge', 1200)   % other file name and size
 ```
 
-Tested with MATLAB R2024b. MATLAB saves PNG files with a white background outside the circle;
-the website uses the SVG version, which has a transparent background.
+Tested with MATLAB R2024b. PNG files have a white background outside the circle.
+
+## Letter pad (Word)
+
+Insert > Pictures > `letterhead_logo.png`, then resize it to about 2.5–3 cm wide and place it in
+the header. The PNG is about 2400 px, sharp enough for printing.
 
 ## Change the design
 
-All settings are at the top of `make_logo.m`:
-
-- `heading`: direction of motion (degrees; negative points up)
-- `followers`: follower positions relative to the leader, as [forward, sideways]
-- `followerScale`, `leaderScale`: arrow sizes
-- `bgColors`: the three background gradient colours (now forest green)
-- `leaderC1`, `leaderC2`, `lineColor`: leader and line colours
+- Logo (positions, sizes, colours): top of `draw_logo.m`
+- Badge text, font, text colour, rings: top of `make_letterhead_logo.m`
+  (`topText`, `bottomText`, `fontName`, `textColor`, `ringColor`, `dotColor`)
