@@ -7,23 +7,18 @@
 // =====================================================================
 window.PEOPLE = {
   current: [
-    // EDIT: these two entries are examples. Replace them with real members.
-    {
-      name: "Example Student (placeholder)",
-      role: "MSc student",
-      photo: "",
-      bio: "Works on information-theoretic analysis of animal trajectories.",
-      email: "",
-      links: { scholar: "", github: "", website: "" }
-    },
-    {
-      name: "Example Researcher (placeholder)",
-      role: "Research assistant",
-      photo: "",
-      bio: "Works on solitary-wave solutions of nonlinear evolution equations.",
-      email: "",
-      links: { scholar: "", github: "", website: "" }
-    }
+    // No current members at the moment. While this list is empty, the
+    // "Current members" section is hidden on the People page.
+    // To add a member, remove the "//" in front of the lines below and edit them:
+    //
+    // {
+    //   name: "Jane Doe",
+    //   role: "MSc thesis student",
+    //   photo: "assets/img/people/jane_doe.jpg",
+    //   bio: "Works on information-theoretic analysis of animal trajectories.",
+    //   email: "",
+    //   links: { scholar: "", github: "", website: "" }
+    // },
   ],
 
   alumni: [

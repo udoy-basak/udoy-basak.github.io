@@ -299,7 +299,8 @@
       : '<p class="muted">No alumni yet.</p>';
     return head("People", "The people who make the lab.") +
       '<div class="wrap section">' + piProfile() +
-      '<h2>Current members</h2>' + (cur ? '<div class="grid grid-4 people-grid">' + cur + "</div>" : '<p class="muted">New members will be listed here.</p>') +
+      (cur ? '<h2>Current members</h2><div class="grid grid-4 people-grid">' + cur + "</div>"
+           : '<p class="join-line">Interested in joining the lab? See <a href="join.html">Join us</a>.</p>') +
       "<h2>Alumni</h2>" + alumni + "</div>";
   };
 

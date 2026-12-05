@@ -137,4 +137,3 @@ One-time setting on GitHub: **Settings → Pages → Build and deployment → So
 - `data/site.js`: Google Scholar and ORCID links, Join us text
   (the lab name is `labName`, the short second name is `labShortName`)
 - `data/pi.js`: the Max Planck Institute position (institute name, start year)
-- `data/people.js`: the example members and the example alumnus
