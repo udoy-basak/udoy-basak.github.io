@@ -44,7 +44,7 @@ window.PUBLICATIONS = [
     journal: "Scientific Reports",
     year: 2025, volume: "15", number: "1", pages: "21610",
     doi: "10.1038/s41598-025-04436-z",
-    pdf: "", code: "", status: "published", selected: true
+    pdf: "assets/pdf/Mohiuddin2025_SciRep.pdf", code: "", status: "published", selected: true
   },
   {
     title: "Dynamic behavior of optical self-control soliton in a liquid crystal model",
@@ -60,7 +60,7 @@ window.PUBLICATIONS = [
     journal: "Biophysics and Physicobiology",
     year: 2024, volume: "21", number: "", pages: "e211014",
     doi: "10.2142/biophysico.bppb-v21.s014",
-    pdf: "", code: "", status: "published"
+    pdf: "assets/pdf/Sattari2024_BPPB.pdf", code: "", status: "published"
   },
   {
     title: "Optical solitons of SMCH model in mathematical physics: impact of wind and friction on wave",
@@ -100,7 +100,7 @@ window.PUBLICATIONS = [
     journal: "Scientific Reports",
     year: 2023, volume: "13", number: "1", pages: "12566",
     doi: "10.1038/s41598-023-39635-z",
-    pdf: "", code: "", status: "published", selected: true
+    pdf: "assets/pdf/Basak2023_SciRep.pdf", code: "", status: "published", selected: true
   },
   {
     title: "Inferring interaction domains of collectively moving agents with varying radius of influence",
@@ -116,7 +116,7 @@ window.PUBLICATIONS = [
     journal: "Science Advances",
     year: 2022, volume: "8", number: "6", pages: "eabj1720",
     doi: "10.1126/sciadv.abj1720",
-    pdf: "", code: "", status: "published", selected: true
+    pdf: "assets/pdf/Sattari2022_SciAdv.pdf", code: "", status: "published", selected: true
   },
   {
     title: "Transfer entropy dependent on distance among agents in quantifying leader-follower relationships",
@@ -124,7 +124,7 @@ window.PUBLICATIONS = [
     journal: "Biophysics and Physicobiology",
     year: 2021, volume: "18", number: "", pages: "131–144",
     doi: "10.2142/biophysico.bppb-v18.015",
-    pdf: "", code: "", status: "published"
+    pdf: "assets/pdf/Basak2021_BPPB.pdf", code: "", status: "published"
   },
   {
     title: "An information-theoretic approach to infer the underlying interaction domain among elements from finite length trajectories in a noisy environment",
