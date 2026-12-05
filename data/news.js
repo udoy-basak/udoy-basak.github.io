@@ -49,8 +49,19 @@ window.NEWS = [
           "<a href=\"https://doi.org/10.1038/s41598-023-39635-z\">Read the paper</a>." },
   { date: "2022-08-06", type: "news",  title: "Promoted to Associate Professor",
     text: "Udoy Basak became Associate Professor in the Department of Mathematics at Pabna University of Science and Technology." },
-  { date: "2022", type: "news",  title: "Paper in Science Advances",
-    text: "Modes of information flow in collective cohesion. <a href=\"https://doi.org/10.1126/sciadv.abj1720\">Read the paper</a>." },
+  { date: "2022-03-10", type: "news", title: "Press coverage: The Aggie on how individuals share information in a collective",
+    text: "The California Aggie (UC Davis) reported on our <em>Science Advances</em> study with UC Davis, which uses information theory " +
+          "to reveal different modes of information flow between leaders and followers in collective motion. " +
+          "<a href=\"https://theaggie.org/2022/03/10/information-theory-research-helps-explain-how-individuals-interact-in-a-collective/\">Read the article</a> · " +
+          "<a href=\"https://doi.org/10.1126/sciadv.abj1720\">Read the paper</a>" +
+          "<br><span class=\"small\">Graphic: red shapes are leaders, blue shapes followers, and the lines show information flow; " +
+          "leaders influence followers, and followers also influence each other. Credit: Tamiki Komatsuzaki.</span>",
+    image: "assets/img/news/sciadv2022_information_flow.webp",
+    imageAlt: "Graphic of cells as leaders (red) and followers (blue) connected by lines of information flow" },
+  { date: "2022-02-09", type: "news", title: "Paper in Science Advances",
+    text: "<em>Modes of information flow in collective cohesion</em>, by Sulimon Sattari, Udoy S. Basak, Ryan G. James, " +
+          "Louis W. Perrin, James P. Crutchfield and Tamiki Komatsuzaki, is published in <em>Science Advances</em> 8(6), eabj1720. " +
+          "<a href=\"https://doi.org/10.1126/sciadv.abj1720\">Read the paper</a>" },
   { date: "2021-03-08", type: "event", title: "Talk at the Hokkaido–Tohoku Joint Meeting of Biophysics",
     text: "Inferring domain of interactions among a Dictyostelium discoideum colony from the ensembles of trajectories of cells." },
   { date: "2021-03", type: "news",  title: "PhD in Life Science, Hokkaido University",
