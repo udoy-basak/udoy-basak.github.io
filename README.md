@@ -217,8 +217,12 @@ The workflow in `.github/workflows/pages-deploy.yml` republishes the site every 
 
 One-time setting on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-## Placeholders still to replace
+## Still to fill in
 
-- `data/site.js`: Google Scholar and ORCID links, Join us text
-  (the lab name is `labName`, the short second name is `labShortName`)
-- `data/pi.js`: the Max Planck Institute position (institute name, start year)
+- `data/pi.js`: the Max Planck Institute position (full institute name, start year)
+
+## Space limits (GitHub Pages)
+
+- Whole site: up to 1 GB. Single file: up to 100 MB (keep PDFs and photos under a few MB each).
+- Your photo and CV are stored in the site (`assets/img/people/udoy_basak.jpg`, `assets/pdf/Udoy_Basak_CV.pdf`);
+  to update them, upload a new file with the same name.

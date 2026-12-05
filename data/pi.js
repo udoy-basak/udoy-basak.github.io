@@ -9,9 +9,9 @@ window.PI = {
 
   // Photo: put a file in assets/img/people/ and write its path here,
   // e.g. "assets/img/people/udoy.jpg". A web address also works.
-  photo: "https://pust.ac.bd/includes/images/teachers/IMG_9716_1.JPG",
+  photo: "assets/img/people/udoy_basak.jpg",
 
-  cv: "https://pust.ac.bd/includes/images/teachers/cv/Udoy_CV.pdf",
+  cv: "assets/pdf/Udoy_Basak_CV.pdf",
 
   bio: [
     "How do simple interactions between individuals give rise to complex collective behaviour? I am interested in " +
