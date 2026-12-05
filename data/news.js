@@ -73,6 +73,12 @@ window.NEWS = [
           "<a href=\"https://doi.org/10.1126/sciadv.abj1720\">Read the paper</a>" },
   { date: "2021-03-08", type: "event", title: "Talk at the Hokkaido–Tohoku Joint Meeting of Biophysics",
     text: "Inferring domain of interactions among a Dictyostelium discoideum colony from the ensembles of trajectories of cells." },
+  { date: "2019-05-31", type: "event", title: "Poster at Awaji Yumebutai International Conference Center",
+    location: "Awaji Yumebutai International Conference Center, Awaji Island, Hyogo, Japan",
+    text: "Poster: <em>An information-theoretic approach toward identifying the leader(s) in Dictyostelium discoideum colony</em>, " +
+          "by Udoy S. Basak, Sulimon Sattari, Kazuki Horikawa and Tamiki Komatsuzaki.",
+    image: "assets/img/news/awaji2019_poster.jpg",
+    imageAlt: "Udoy S. Basak with his poster on identifying leaders in a Dictyostelium discoideum colony" },
   { date: "2019-10-10", type: "event", title: "Talk at Hiroshima University",
     location: "Hiroshima University, Japan",
     text: "Presented our research on detecting leaders in collectively moving groups using information flow.",
