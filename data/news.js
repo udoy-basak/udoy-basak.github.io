@@ -45,6 +45,13 @@ window.NEWS = [
   { date: "2023", type: "news",  title: "Paper in Scientific Reports",
     text: "Comparison of particle image velocimetry and the underlying agent dynamics in collectively moving self-propelled particles. " +
           "<a href=\"https://doi.org/10.1038/s41598-023-39635-z\">Read the paper</a>." },
+  { date: "2025-02-07", type: "news", title: "Presenter Award at the 3rd National Mathematics Conference 2024",
+    location: "A. F. Mujibur Rahman Foundation – Bangladesh Mathematical Society 3rd National Mathematics Conference 2024, " +
+              "Department of Mathematics, BUET, Dhaka, 6–7 February 2025",
+    text: "Udoy S. Basak received the Presenter Award for the paper <em>Exploring the Movement of Dictyostelium Discoideum Cells " +
+          "Through Information-Theoretic Approaches</em> (with S. Sattari and T. Komatsuzaki).",
+    image: "assets/img/news/nmc2024_presenter_award.jpg",
+    imageAlt: "Presenter Award certificate from the 3rd National Mathematics Conference 2024 for Udoy S. Basak" },
   { date: "2023-01-14", type: "news", title: "Best Oral Presentation of the session",
     location: "A. F. Mujibur Rahman – Bangladesh Mathematical Society National Mathematics Conference 2022, Jahangirnagar University, 13–14 January 2023",
     text: "Udoy S. Basak received the award for the best oral presentation of his session at the Bangladesh Mathematical Society's " +
