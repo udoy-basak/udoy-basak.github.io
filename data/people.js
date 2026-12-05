@@ -69,7 +69,7 @@ window.PEOPLE = {
       role: "Bachelor thesis student",
       supervisor: "Udoy S. Basak",
       coSupervisor: "",
-      now: ""
+      now: "Lecturer (Part-time), Department of CSE, Lalon University of Science and Arts (LUSA), Kushtia"
     },
     {
       name: "Most. Mouluda Shohani",
