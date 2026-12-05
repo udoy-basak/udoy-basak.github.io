@@ -42,8 +42,6 @@ window.NEWS = [
     text: "An introduction to information-theoretic measures, from Shannon entropy to transfer entropy, and their use in " +
           "detecting interactions, leader–follower dynamics and information flow in collective animal behaviour. " +
           "<a href=\"https://www.geschichte.uni-konstanz.de/en/research/koenig/news-1/translate-to-englisch-veranstaltungen/translate-to-englisch-kalender-detail/event/scyphy-seminar-decoding-collective-migration-with-information-theory/\">Seminar details</a>" },
-  { date: "2026-12", type: "news",  title: "Our lab website is online",
-    text: "News, people and publications will be posted here." },
   { date: "2023", type: "news",  title: "Paper in Scientific Reports",
     text: "Comparison of particle image velocimetry and the underlying agent dynamics in collectively moving self-propelled particles. " +
           "<a href=\"https://doi.org/10.1038/s41598-023-39635-z\">Read the paper</a>." },
@@ -60,8 +58,6 @@ window.NEWS = [
           "<a href=\"https://calmathsociety.co.in/\">Calcutta Mathematical Society</a>",
     image: "assets/img/news/icamas2022_calcutta_math_society.jpg",
     imageAlt: "Conference participants in front of the Calcutta Mathematical Society building at ICAMAS-2022" },
-  { date: "2022-08-06", type: "news",  title: "Promoted to Associate Professor",
-    text: "Udoy Basak became Associate Professor in the Department of Mathematics at Pabna University of Science and Technology." },
   { date: "2022-03-10", type: "news", title: "Press coverage: The Aggie on how individuals share information in a collective",
     text: "The California Aggie (UC Davis) reported on our <em>Science Advances</em> study with UC Davis, which uses information theory " +
           "to reveal different modes of information flow between leaders and followers in collective motion. " +
@@ -77,6 +73,8 @@ window.NEWS = [
           "<a href=\"https://doi.org/10.1126/sciadv.abj1720\">Read the paper</a>" },
   { date: "2021-03-08", type: "event", title: "Talk at the Hokkaido–Tohoku Joint Meeting of Biophysics",
     text: "Inferring domain of interactions among a Dictyostelium discoideum colony from the ensembles of trajectories of cells." },
-  { date: "2021-03", type: "news",  title: "PhD in Life Science, Hokkaido University",
-    text: "Udoy Basak completed a PhD at Hokkaido University, Japan." }
+  { date: "2020-07-09", type: "news", title: "Paper in Physical Review E",
+    text: "<em>Inferring domain of interactions among particles from ensemble of trajectories</em>, by Udoy S. Basak, Sulimon Sattari, " +
+          "Kazuki Horikawa and Tamiki Komatsuzaki, is published in <em>Physical Review E</em> 102, 012404. " +
+          "<a href=\"https://doi.org/10.1103/physreve.102.012404\">Read the paper</a>" }
 ];
