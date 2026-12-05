@@ -18,8 +18,24 @@
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function $(id) { return document.getElementById(id); }
+
+  // A photo that fails to load: first try the other spelling of the ending
+  // (.jpg <-> .jpeg); if that fails too, show the person's initials instead.
+  window.photoFallback = function (img) {
+    var src = img.getAttribute("src") || "";
+    if (!img.getAttribute("data-tried") && /\.jpe?g$/i.test(src)) {
+      img.setAttribute("data-tried", "1");
+      img.src = /\.jpeg$/i.test(src) ? src.replace(/\.jpeg$/i, ".jpg") : src.replace(/\.jpg$/i, ".jpeg");
+      return;
+    }
+    var el = document.createElement(img.getAttribute("data-tag") || "span");
+    el.className = img.getAttribute("data-cls") || "";
+    el.setAttribute("aria-hidden", "true");
+    el.textContent = img.getAttribute("data-ini") || "";
+    img.parentNode.replaceChild(el, img);
+  };
   function initials(name) {
-    var parts = String(name).replace(/\(.*?\)/g, "").replace(/^(Dr|Prof)\.?\s+/i, "").trim().split(/\s+/);
+    var parts = String(name).replace(/\(.*?\)/g, "").replace(/^((Dr|Prof|Md|Mst|Most|Mohammad|Mohammed)\.?\s+)+/i, "").trim().split(/\s+/);
     return ((parts[0] || "")[0] || "") + (parts.length > 1 ? (parts[parts.length - 1][0] || "") : "");
   }
   function fmtDate(d) {
@@ -196,7 +212,8 @@
     }
     function simple(list) { return "<ul>" + (list || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
     var photo = PI.photo
-      ? '<img class="pi-photo zoomable" src="' + esc(PI.photo) + '" alt="Portrait of ' + esc(PI.name) + '" onerror="this.outerHTML=\'<div class=&quot;pi-photo avatar initials&quot;>' + esc(initials(PI.name)) + '</div>\'">'
+      ? '<img class="pi-photo zoomable" src="' + esc(PI.photo) + '" alt="Portrait of ' + esc(PI.name) + '" data-ini="' + esc(initials(PI.name)) +
+        '" data-cls="pi-photo avatar initials" data-tag="div" onerror="photoFallback(this)">'
       : '<div class="pi-photo avatar initials">' + esc(initials(PI.name)) + "</div>";
     var cvDetails =
       "<h3>Research interests</h3><ul class=\"pill-list\">" + (PI.interests || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
@@ -216,7 +233,8 @@
 
   function personCard(m) {
     var img = m.photo
-      ? '<img class="avatar zoomable" src="' + esc(m.photo) + '" alt="Photo of ' + esc(m.name) + '" onerror="this.outerHTML=\'<div class=&quot;avatar initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(m.name)) + '</div>\'">'
+      ? '<img class="avatar zoomable" src="' + esc(m.photo) + '" alt="Photo of ' + esc(m.name) + '" data-ini="' + esc(initials(m.name)) +
+        '" data-cls="avatar initials" data-tag="div" onerror="photoFallback(this)">'
       : '<div class="avatar initials" aria-hidden="true">' + esc(initials(m.name)) + "</div>";
     var links = Object.assign({}, m.links || {});
     var l = Object.keys(links).filter(function (k) { return links[k]; }).map(function (k) {
@@ -232,12 +250,18 @@
     function alumPhoto(a) {
       var ini = '<span class="alum-photo initials" aria-hidden="true">' + esc(initials(a.name)) + "</span>";
       return a.photo
-        ? '<img class="alum-photo zoomable" src="' + esc(a.photo) + '" alt="Photo of ' + esc(a.name) + '" onerror="this.outerHTML=\'<span class=&quot;alum-photo initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(a.name)) + '</span>\'">'
+        ? '<img class="alum-photo zoomable" src="' + esc(a.photo) + '" alt="Photo of ' + esc(a.name) + '" data-ini="' + esc(initials(a.name)) +
+          '" data-cls="alum-photo initials" onerror="photoFallback(this)">'
         : ini;
     }
-    var alumni = (P.alumni || []).length
+    // newest session first, then highest roll number first
+    function sessionYear(a) { var m = String(a.session || a.years || "").match(/\d{4}/); return m ? Number(m[0]) : 0; }
+    var alumList = (P.alumni || []).slice().sort(function (x, y) {
+      return (sessionYear(y) - sessionYear(x)) || ((Number(y.roll) || 0) - (Number(x.roll) || 0));
+    });
+    var alumni = alumList.length
       ? '<table class="alumni"><thead><tr><th><span class="sr-only">Photo</span></th><th>Name</th><th>Roll no.</th><th>Role in the lab</th><th>Session</th><th>Now</th></tr></thead><tbody>' +
-        P.alumni.map(function (a) {
+        alumList.map(function (a) {
           return '<tr><td class="alum-photo-cell">' + alumPhoto(a) + "</td>" +
             '<td><strong>' + esc(a.name) + "</strong></td>" +
             '<td data-label="Roll no.">' + esc(a.roll || "") + "</td>" +

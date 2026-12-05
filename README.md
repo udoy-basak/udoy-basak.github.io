@@ -75,6 +75,8 @@ Delete their block from `current` and add a block to `alumni`:
 ```
 
 `photo` and `roll` can be left as `""`: the photo then shows the person's initials, and the roll number stays empty.
+The order in the file does not matter: alumni are sorted automatically by session (newest first), then by roll number.
+A photo works whether the file ends in `.jpg` or `.jpeg`.
 
 ### Add a paper
 In `data/publications.js`, copy one block, paste it at the top of the list, and edit it.

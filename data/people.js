@@ -27,8 +27,11 @@ window.PEOPLE = {
   ],
 
   alumni: [
-    // Copy one block for each former member (newest first).
-    //   photo  : a file in assets/img/people/ ("" shows initials)
+    // Copy one block for each former member. The order here does not matter:
+    // the website sorts alumni by session (newest first), then by roll number.
+    //   photo  : a file in assets/img/people/ ("" shows initials).
+    //            If the file is .jpeg instead of .jpg (or the other way round),
+    //            the website finds it anyway.
     //   roll   : student roll number / ID ("" leaves it empty)
     //   session: academic session, e.g. "2017–18" (or use years: "2021 – 2023")
     //   now    : where the person went next ("" leaves it empty)
@@ -36,6 +39,38 @@ window.PEOPLE = {
       name: "Sadia Islam",
       photo: "assets/img/people/sadia_islam.jpeg",
       roll: "180325",
+      session: "2017–18",
+      role: "Bachelor thesis student",
+      now: ""
+    },
+    {
+      name: "Most. Mouluda Shohani",
+      photo: "assets/img/people/mouluda_shohani.jpg",
+      roll: "180339",
+      session: "2017–18",
+      role: "Bachelor thesis student",
+      now: ""
+    },
+    {
+      name: "Mst. Kakoly Akter",
+      photo: "assets/img/people/kakoly_akter.jpg",
+      roll: "180301",
+      session: "2017–18",
+      role: "Bachelor thesis student",
+      now: ""
+    },
+    {
+      name: "Maisha Tasfia",
+      photo: "assets/img/people/maisha_tasfia.jpg",
+      roll: "190329",
+      session: "2018–19",
+      role: "Bachelor thesis student",
+      now: ""
+    },
+    {
+      name: "Md. Farhad Hossain",
+      photo: "assets/img/people/farhad_hossain.jpg",
+      roll: "180320",
       session: "2017–18",
       role: "Bachelor thesis student",
       now: ""
