@@ -556,4 +556,13 @@
   $("content").innerHTML = pages[page] ? pages[page]() : "";
   $("site-footer").outerHTML = footer();
   wire();
+
+  // private visitor statistics (GoatCounter: no cookies, only the site owner sees the numbers)
+  var gc = String(S.goatcounter || "").trim();
+  if (/^[a-z0-9-]+$/i.test(gc) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== "file:") {
+    var g = document.createElement("script");
+    g.async = true; g.src = "https://gc.zgo.at/count.js";
+    g.setAttribute("data-goatcounter", "https://" + gc + ".goatcounter.com/count");
+    document.body.appendChild(g);
+  }
 })();
