@@ -152,6 +152,29 @@ p { margin: 0 0 1em; }
 .alum-group { font-size: 1.15rem; color: var(--accent-dark); margin: 1.6em 0 .3em; padding-bottom: 4px; border-bottom: 2px solid var(--accent-soft); }
 .table-scroll { overflow-x: auto; margin-bottom: 8px; }
 .join-line { margin: 18px 0 0; color: var(--muted); }
+
+/* ----- Blog ----- */
+.blog-list { display: grid; gap: 4px; max-width: 820px; margin-top: 26px; }
+.blog-item { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.blog-item:not(:has(.blog-thumb)) { grid-template-columns: 1fr; }
+.blog-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+.blog-item h2 { margin: 0 0 .35em; font-size: 1.45rem; }
+.blog-item h2 a { color: var(--text); text-decoration: none; }
+.blog-item h2 a:hover { color: var(--accent); }
+.blog-item p { margin-bottom: .5em; }
+.blog-item .more { margin-top: 4px; display: inline-block; }
+.blog-date { color: var(--muted); font-size: .88rem; margin: 0 0 .3em; }
+.post { max-width: 740px; margin: 30px auto 0; }
+.post h1 { margin-top: .2em; }
+.post-body { font-size: 1.06rem; line-height: 1.75; }
+.post-body h2 { font-size: 1.45rem; margin: 1.6em 0 .5em; }
+.post-body h3 { font-size: 1.2rem; margin: 1.4em 0 .4em; }
+.post-body img.post-img { margin: 1.2em auto; border-radius: var(--radius); }
+.post-body blockquote { margin: 1.2em 0; padding: .4em 1.1em; border-left: 4px solid var(--accent); background: var(--bg-alt); color: var(--muted); }
+.post-body pre { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: .88rem; }
+.post-body code { font-family: var(--mono); font-size: .92em; }
+.post-body hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+@media (max-width: 640px) { .blog-item { grid-template-columns: 1fr; gap: 12px; } }
 .alumni .thesis-cell { font-style: italic; min-width: 220px; }
 @media (max-width: 640px) { .alumni .thesis-cell { min-width: 0; } }
 .alumni .alum-photo-cell { width: 108px; min-width: 108px; }

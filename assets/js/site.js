@@ -4,11 +4,12 @@
   "use strict";
 
   var S = window.SITE || {}, PI = window.PI || {}, R = window.RESEARCH || [],
-      P = window.PEOPLE || { current: [], alumni: [] }, PUBS = window.PUBLICATIONS || [], NEWS = window.NEWS || [];
+      P = window.PEOPLE || { current: [], alumni: [] }, PUBS = window.PUBLICATIONS || [], NEWS = window.NEWS || [],
+      BLOG = window.BLOG || [];
 
   var NAV = [
     ["index.html", "Home"], ["research.html", "Research"], ["people.html", "People"],
-    ["publications.html", "Publications"], ["news.html", "News"], ["join.html", "Join us"]
+    ["publications.html", "Publications"], ["news.html", "News"], ["blog.html", "Blog"], ["join.html", "Join us"]
   ];
   var LINK_NAMES = { scholar: "Google Scholar", orcid: "ORCID", github: "GitHub", researchgate: "ResearchGate", linkedin: "LinkedIn", website: "Website" };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -338,6 +339,86 @@
       }).join("") + "</ul></div>";
   };
 
+  // ---------- blog ----------
+  // A small Markdown reader for blog posts: headings (#), paragraphs, **bold**, *italic*,
+  // `code`, [links](url), ![images](url), lists (- or 1.), > quotes, ``` code blocks ```, ---
+  function mdInline(s) {
+    s = esc(s);
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" class="post-img zoomable">');
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+    return s;
+  }
+  function markdown(md) {
+    var lines = String(md).replace(/\r\n?/g, "\n").split("\n"), out = [], i = 0, para = [];
+    function flush() { if (para.length) { out.push("<p>" + mdInline(para.join(" ")) + "</p>"); para = []; } }
+    while (i < lines.length) {
+      var L = lines[i], m;
+      if (/^```/.test(L)) {
+        flush(); var code = []; i++;
+        while (i < lines.length && !/^```/.test(lines[i])) code.push(lines[i++]);
+        out.push("<pre><code>" + esc(code.join("\n")) + "</code></pre>"); i++; continue;
+      }
+      if (!L.trim()) { flush(); i++; continue; }
+      if ((m = L.match(/^(#{1,4})\s+(.*)$/))) { flush(); var lv = Math.min(Math.max(m[1].length, 2), 4); out.push("<h" + lv + ">" + mdInline(m[2]) + "</h" + lv + ">"); i++; continue; }
+      if (/^(-{3,}|\*{3,})\s*$/.test(L)) { flush(); out.push("<hr>"); i++; continue; }
+      if (/^>\s?/.test(L)) {
+        flush(); var q = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, ""));
+        out.push("<blockquote>" + markdown(q.join("\n")) + "</blockquote>"); continue;
+      }
+      if (/^\s*([-*]|\d+\.)\s+/.test(L)) {
+        flush(); var ordered = /^\s*\d+\./.test(L), items = [];
+        while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*([-*]|\d+\.)\s+/, ""));
+        out.push((ordered ? "<ol>" : "<ul>") + items.map(function (x) { return "<li>" + mdInline(x) + "</li>"; }).join("") + (ordered ? "</ol>" : "</ul>"));
+        continue;
+      }
+      para.push(L.trim()); i++;
+    }
+    flush();
+    return out.join("\n");
+  }
+  function sortedPosts() { return BLOG.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }); }
+  function findPost() {
+    var slug = (location.search.match(/[?&]p=([^&]+)/) || [])[1];
+    slug = slug ? decodeURIComponent(slug) : "";
+    return BLOG.filter(function (p) { return p.slug === slug; })[0] || null;
+  }
+  function postUrl(p) { return "post.html?p=" + encodeURIComponent(p.slug); }
+
+  pages.blog = function () {
+    var posts = sortedPosts();
+    return head("Blog", "Ideas, stories and explanations from our research, in plain language.") +
+      '<div class="wrap section">' + (posts.length ? '<div class="blog-list">' + posts.map(function (p) {
+        return '<article class="blog-item">' +
+          (p.image ? '<a href="' + postUrl(p) + '" class="blog-thumb"><img src="' + esc(p.image) + '" alt=""></a>' : "") +
+          '<div><p class="blog-date">' + fmtDate(p.date) + "</p>" +
+          '<h2><a href="' + postUrl(p) + '">' + esc(p.title) + "</a></h2>" +
+          (p.summary ? "<p>" + esc(p.summary) + "</p>" : "") +
+          '<a class="more" href="' + postUrl(p) + '">Read more →</a></div></article>';
+      }).join("") + "</div>" : '<p class="muted">The first posts are coming soon.</p>') + "</div>";
+  };
+
+  pages.post = function () {
+    var p = currentPost;
+    if (!p) return '<div class="wrap section"><h1>Post not found</h1><p><a href="blog.html">← All blog posts</a></p></div>';
+    setTimeout(function () {
+      var box = $("post-body");
+      fetch(p.file + "?v=" + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (md) {
+          md = md.replace(/^\s*#\s+.*\n/, "");          // the title is already shown above
+          box.innerHTML = markdown(md);
+        })
+        .catch(function () { box.innerHTML = '<p class="muted">This post could not be loaded. Check that the file "' + esc(p.file) + '" exists.</p>'; });
+    }, 0);
+    return '<div class="wrap section"><article class="post">' +
+      '<p class="blog-date"><a href="blog.html">← Blog</a> · ' + fmtDate(p.date) + "</p>" +
+      "<h1>" + esc(p.title) + "</h1>" +
+      '<div id="post-body" class="post-body"><p class="muted">Loading…</p></div></article></div>';
+  };
+
   pages.join = function () {
     var c = S.contact || {};
     var open = (S.openings || []).length
@@ -425,8 +506,10 @@
 
   // ---------- build ----------
   var page = document.body.getAttribute("data-page") || "home";
-  var file = page === "home" ? "index.html" : page + ".html";
-  var titles = { home: "", research: "Research", pi: PI.name || "PI", people: "People", publications: "Publications", news: "News and events", join: "Join us" };
+  var file = page === "home" ? "index.html" : page === "post" ? "blog.html" : page + ".html";
+  var currentPost = page === "post" ? findPost() : null;
+  var titles = { home: "", research: "Research", pi: PI.name || "PI", people: "People", publications: "Publications", news: "News and events",
+                 blog: "Blog", post: currentPost ? currentPost.title : "Blog", join: "Join us" };
   document.title = titles[page]
     ? titles[page] + " · " + (S.labShortName || S.labName)
     : (S.labName || "Lab") + (S.labShortName ? " (" + S.labShortName + ")" : "");

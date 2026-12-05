@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab</title>
+  <meta name="description" content="Research lab website: collective behavior, information theory and nonlinear dynamics.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <!-- "?v=" + time makes browsers always fetch the newest version -->
+  <script>document.write('<link rel="stylesheet" href="assets/css/style.css?v=' + Date.now() + '">');</script>
+  <noscript><link rel="stylesheet" href="assets/css/style.css"></noscript>
+</head>
+<body data-page="post">
+  <div id="site-header"></div>
+  <main id="content" tabindex="-1">
+    <noscript><p class="noscript">This site needs JavaScript turned on to show its content.</p></noscript>
+  </main>
+  <div id="site-footer"></div>
+
+  <!-- Content lives in the data/ folder. Edit those files, not this one. -->
+  <script>
+    (function () {
+      var v = Date.now();
+      ["data/site.js", "data/pi.js", "data/research.js", "data/people.js",
+       "data/publications.js", "data/news.js", "data/blog.js", "assets/js/site.js"].forEach(function (f) {
+        var s = document.createElement("script");
+        s.src = f + "?v=" + v; s.async = false;
+        document.body.appendChild(s);
+      });
+    })();
+  </script>
+</body>
+</html>

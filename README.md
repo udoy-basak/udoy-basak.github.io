@@ -97,6 +97,49 @@ The page groups papers by year, puts your name in bold (set in `site.js` → `hi
 - `selected: true` also shows the paper on the home page
 - `bibtex: "..."` lets you paste your own BibTeX instead of the automatic one
 
+### Write a blog post
+
+1. **Write the post.** On GitHub, open the folder `blog/posts`, click **Add file → Create new file**,
+   and name it with the date and a short title, e.g. `2027-01-15-why-locusts-swarm.md`.
+   Write the text in Markdown:
+
+   ```
+   # Why do locusts swarm?
+
+   A normal paragraph. Leave an empty line between paragraphs.
+
+   ## A section heading
+
+   Some **bold** text, some *italic* text, and a [link](https://example.org).
+
+   - a list item
+   - another item
+
+   ![A picture](blog/images/swarm.jpg)
+
+   > A quotation.
+   ```
+
+   The first line (`# ...`) is the title; it is shown once at the top of the post.
+   Pictures go in the folder `blog/images` (upload them there first).
+   Click **Commit changes**.
+
+2. **List the post.** In `data/blog.js`, copy the block of an existing post, paste it
+   inside `window.BLOG = [ ... ]` (with a comma between blocks), and edit it:
+
+   ```js
+   {
+     slug: "why-locusts-swarm",
+     title: "Why do locusts swarm?",
+     date: "2027-01-15",
+     summary: "One or two sentences that make people want to read it.",
+     image: "",
+     file: "blog/posts/2027-01-15-why-locusts-swarm.md"
+   },
+   ```
+
+   The Blog page shows posts newest first; each opens on its own page.
+
 ### Add news or an event
 In `data/news.js`, add a line anywhere (the page sorts by date):
 
