@@ -79,6 +79,13 @@ window.NEWS = [
           "by Udoy S. Basak, Sulimon Sattari, Kazuki Horikawa and Tamiki Komatsuzaki.",
     image: "assets/img/news/awaji2019_poster.jpg",
     imageAlt: "Udoy S. Basak with his poster on identifying leaders in a Dictyostelium discoideum colony" },
+  { date: "2019-08-04", type: "event", title: "The 1st International Training Course for Singularity Biology",
+    location: "Osaka University Suita Campus and RIKEN Center for Biosystems Dynamics Research, Osaka, Japan (4–9 August 2019)",
+    text: "Attended the international training course of the MEXT “Singularity Biology” project: hands-on training in " +
+          "state-of-the-art microscopy, single-cell analysis and image processing, with lectures and design-thinking brainstorming. " +
+          "<a href=\"https://singularity-bio.jp/eng/training2019/\">Course page</a>",
+    image: "assets/img/news/singularity2019_training_course.jpg",
+    imageAlt: "Participants of the 1st International Training Course for Singularity Biology with their brainstorming poster" },
   { date: "2019-10-10", type: "event", title: "Talk at Hiroshima University",
     location: "Hiroshima University, Japan",
     text: "Presented our research on detecting leaders in collectively moving groups using information flow.",
