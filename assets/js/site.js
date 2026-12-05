@@ -92,7 +92,10 @@
     var email = S.contact && S.contact.email ? '<a href="mailto:' + esc(S.contact.email) + '">' + esc(S.contact.email) + "</a>" : "";
     return '<footer class="site-footer"><div class="wrap">' +
       "<div>&copy; " + new Date().getFullYear() + " " + esc(S.labName) + (S.labShortName ? " (" + esc(S.labShortName) + ")" : "") + " · " + esc(S.institution) + "</div>" +
-      '<div class="foot-links">' + email + links + "</div></div></footer>";
+      '<div class="foot-links">' + email + links + "</div>" +
+      (/^[a-z0-9-]+$/i.test(String(S.goatcounter || "")) ? '<div class="foot-stats"><a href="https://' + esc(S.goatcounter) +
+        '.goatcounter.com" rel="noopener nofollow">Site statistics</a></div>' : "") +
+      "</div></footer>";
   }
 
   // ---------- publications helpers ----------

@@ -185,6 +185,14 @@ It shows a leader (orange) and followers moving together, linked by interaction 
 The MATLAB code that draws it is in `logo_matlab/` (run `make_logo` there).
 To hide the logo, set `logo: ""` in `data/site.js`.
 
+### Visitor statistics (private)
+
+- Dashboard: **https://basaklab.goatcounter.com** — log in with the email and password you chose on GoatCounter.
+- There is also a small **"Site statistics"** link at the very bottom of every page. Visitors who click it only see a login page; the numbers are visible only to you.
+- Shows visitors per day, which pages people read, their countries, and where they came from (Google, LinkedIn, ...). No cookies are used.
+- Forgot the password? Use "Forgot password" on the login page (it is sent to your email).
+- To switch counting off: in `data/site.js`, set `goatcounter: "",`.
+
 ### Change the color
 In `assets/css/style.css`, change `--accent` (and `--accent-dark`) at the top.
 

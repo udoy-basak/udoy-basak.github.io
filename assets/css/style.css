@@ -274,6 +274,8 @@ img.zoomable:hover { transform: scale(1.04); }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--accent); }
 .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.foot-stats { flex-basis: 100%; font-size: .78rem; }
+.foot-stats a { color: #9aa5ab; }
 
 .more { margin-top: 18px; font-weight: 600; }
 .noscript { padding: 30px; background: #fff4d6; }
