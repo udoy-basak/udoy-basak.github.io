@@ -47,6 +47,12 @@ window.NEWS = [
   { date: "2023", type: "news",  title: "Paper in Scientific Reports",
     text: "Comparison of particle image velocimetry and the underlying agent dynamics in collectively moving self-propelled particles. " +
           "<a href=\"https://doi.org/10.1038/s41598-023-39635-z\">Read the paper</a>." },
+  { date: "2023-01-14", type: "news", title: "Best Oral Presentation of the session",
+    location: "A. F. Mujibur Rahman – Bangladesh Mathematical Society National Mathematics Conference 2022, Jahangirnagar University, 13–14 January 2023",
+    text: "Udoy S. Basak received the award for the best oral presentation of his session at the Bangladesh Mathematical Society's " +
+          "National Mathematics Conference 2022.",
+    image: "assets/img/news/bms2023_best_oral_presentation.jpg",
+    imageAlt: "Udoy S. Basak holding his certificate at the Bangladesh Mathematical Society National Mathematics Conference" },
   { date: "2022-08-06", type: "news",  title: "Promoted to Associate Professor",
     text: "Udoy Basak became Associate Professor in the Department of Mathematics at Pabna University of Science and Technology." },
   { date: "2022-03-10", type: "news", title: "Press coverage: The Aggie on how individuals share information in a collective",
