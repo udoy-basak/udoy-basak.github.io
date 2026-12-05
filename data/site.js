@@ -1,0 +1,61 @@
+// =====================================================================
+//  SITE SETTINGS  —  lab name, mission, contact, openings
+//  Edit the text between the quotes. Keep the commas and brackets.
+//  Text marked "EDIT" is a placeholder that you should replace.
+// =====================================================================
+window.SITE = {
+  // EDIT: the lab's name as it should appear at the top of every page
+  labName: "Basak Lab",
+
+  // One short line under the lab name
+  tagline: "Collective behavior · Information theory · Nonlinear dynamics",
+
+  institution: "Department of Mathematics, Pabna University of Science and Technology (PUST)",
+
+  // The one-paragraph mission shown on the home page
+  mission:
+    "We use mathematics, statistics and computation to understand how order emerges in living systems: " +
+    "how animals and cells coordinate their movement, how information flows between them, and how waves " +
+    "and patterns form in nonlinear systems. We combine individual tracking, information theory and " +
+    "flow-field analysis with analytical work on nonlinear equations.",
+
+  // Your name as it appears in author lists; it is shown in bold on the Publications page
+  highlightAuthor: "U. S. Basak",
+
+  contact: {
+    email: "udoy@pust.ac.bd",
+    address: [
+      "Department of Mathematics",
+      "Pabna University of Science and Technology",
+      "Pabna 6600, Bangladesh"
+    ]
+  },
+
+  // Links in the footer and on the PI page. Leave "" to hide a link.
+  links: {
+    scholar: "",   // EDIT: your Google Scholar profile URL
+    orcid: "",     // EDIT: your ORCID URL, e.g. https://orcid.org/0000-0000-0000-0000
+    github: "https://github.com/udoy-basak",
+    researchgate: "",
+    linkedin: ""
+  },
+
+  // ----- Join us page -----
+  // EDIT: describe who you are looking for. Set "openings: []" if there are none.
+  joinIntro:
+    "We welcome motivated students and researchers with a background in mathematics, physics, statistics, " +
+    "computer science or biology who enjoy working with data, models and code.",
+  openings: [
+    {
+      title: "MSc and undergraduate thesis projects",
+      text: "Projects on collective motion, information-theoretic analysis of trajectories, or nonlinear waves. " +
+            "Programming experience (MATLAB, Python or C++) is helpful but not required."
+    },
+    {
+      title: "Collaborations",
+      text: "We are happy to analyse tracking or imaging data of collectively moving systems together with experimental groups."
+    }
+  ],
+  howToApply:
+    "Email a short note about your interests, your CV, and your transcripts. Please put \"Lab application\" in the subject line."
+};

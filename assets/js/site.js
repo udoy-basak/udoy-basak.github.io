@@ -1,0 +1,319 @@
+/* Lab website: builds the header, footer and page content from the files in data/.
+   You normally do not need to edit this file. */
+(function () {
+  "use strict";
+
+  var S = window.SITE || {}, PI = window.PI || {}, R = window.RESEARCH || [],
+      P = window.PEOPLE || { current: [], alumni: [] }, PUBS = window.PUBLICATIONS || [], NEWS = window.NEWS || [];
+
+  var NAV = [
+    ["index.html", "Home"], ["research.html", "Research"], ["pi.html", "PI"], ["people.html", "People"],
+    ["publications.html", "Publications"], ["news.html", "News"], ["join.html", "Join us"]
+  ];
+  var LINK_NAMES = { scholar: "Google Scholar", orcid: "ORCID", github: "GitHub", researchgate: "ResearchGate", linkedin: "LinkedIn", website: "Website" };
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  // ---------- helpers ----------
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function $(id) { return document.getElementById(id); }
+  function initials(name) {
+    var parts = String(name).replace(/\(.*?\)/g, "").replace(/^(Dr|Prof)\.?\s+/i, "").trim().split(/\s+/);
+    return ((parts[0] || "")[0] || "") + (parts.length > 1 ? (parts[parts.length - 1][0] || "") : "");
+  }
+  function fmtDate(d) {
+    var m = String(d).match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/);
+    if (!m) return esc(d);
+    if (m[3]) return Number(m[3]) + " " + MONTHS[Number(m[2]) - 1] + " " + m[1];
+    if (m[2]) return MONTHS[Number(m[2]) - 1] + " " + m[1];
+    return m[1];
+  }
+  function linkList(links, cls) {
+    var out = [];
+    Object.keys(links || {}).forEach(function (k) {
+      if (links[k]) out.push('<li><a href="' + esc(links[k]) + '" rel="noopener">' + esc(LINK_NAMES[k] || k) + "</a></li>");
+    });
+    return out.length ? '<ul class="' + (cls || "icon-links") + '">' + out.join("") + "</ul>" : "";
+  }
+  function sortedNews() {
+    return NEWS.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  }
+  function newsItem(n) {
+    return '<li><div class="news-date">' + fmtDate(n.date) + "</div><div>" +
+      '<div class="news-title">' + esc(n.title) + (n.type === "event" ? '<span class="tag event">Event</span>' : "") + "</div>" +
+      (n.text ? '<div class="muted">' + n.text + "</div>" : "") + "</div></li>";
+  }
+
+  // ---------- header & footer ----------
+  function header(active) {
+    var items = NAV.map(function (n) {
+      return '<li><a href="' + n[0] + '"' + (n[0] === active ? ' aria-current="page"' : "") + ">" + n[1] + "</a></li>";
+    }).join("");
+    return '<a class="skip-link" href="#content">Skip to content</a>' +
+      '<header class="site-header"><div class="wrap">' +
+      '<a class="brand" href="index.html"><span class="brand-name">' + esc(S.labName) + '</span>' +
+      '<span class="brand-sub">' + esc(S.institution) + "</span></a>" +
+      '<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>' +
+      '<nav class="nav" id="site-nav" aria-label="Main"><ul>' + items + "</ul></nav></div></header>";
+  }
+  function footer() {
+    var links = "";
+    Object.keys(S.links || {}).forEach(function (k) {
+      if (S.links[k]) links += '<a href="' + esc(S.links[k]) + '" rel="noopener">' + esc(LINK_NAMES[k] || k) + "</a>";
+    });
+    var email = S.contact && S.contact.email ? '<a href="mailto:' + esc(S.contact.email) + '">' + esc(S.contact.email) + "</a>" : "";
+    return '<footer class="site-footer"><div class="wrap">' +
+      "<div>&copy; " + new Date().getFullYear() + " " + esc(S.labName) + " · " + esc(S.institution) + "</div>" +
+      '<div class="foot-links">' + email + links + "</div></div></footer>";
+  }
+
+  // ---------- publications helpers ----------
+  function authorsHtml(list) {
+    var me = (S.highlightAuthor || "").toLowerCase();
+    return (list || []).map(function (a) {
+      return a.toLowerCase() === me ? "<strong>" + esc(a) + "</strong>" : esc(a);
+    }).join(", ");
+  }
+  function venueHtml(p) {
+    var s = p.journal ? "<em>" + esc(p.journal) + "</em>" : "";
+    if (p.volume) s += ", " + esc(p.volume) + (p.number ? "(" + esc(p.number) + ")" : "");
+    if (p.pages) s += ", " + esc(p.pages);
+    if (p.year) s += " (" + esc(p.year) + ")";
+    if (p.status && p.status !== "published") s += (s ? " · " : "") + esc(p.status.charAt(0).toUpperCase() + p.status.slice(1));
+    return s;
+  }
+  function bibName(a) {
+    var parts = a.trim().split(/\s+/);
+    if (parts.length < 2) return a;
+    var last = parts.pop();
+    return last + ", " + parts.join(" ");
+  }
+  function bibtex(p) {
+    if (p.bibtex) return p.bibtex.trim();
+    var first = (p.authors && p.authors[0] || "anon").trim().split(/\s+/).pop().replace(/[^A-Za-z]/g, "");
+    var word = (String(p.title).match(/[A-Za-z]{4,}/) || ["paper"])[0];
+    var key = first.toLowerCase() + (p.year || "") + word.toLowerCase();
+    var f = [["title", p.title], ["author", (p.authors || []).map(bibName).join(" and ")], ["journal", p.journal],
+             ["year", p.year], ["volume", p.volume], ["number", p.number], ["pages", p.pages && String(p.pages).replace(/[–—]/, "--")],
+             ["doi", p.doi]];
+    if (p.status && p.status !== "published") f.push(["note", p.status.charAt(0).toUpperCase() + p.status.slice(1)]);
+    var lines = f.filter(function (x) { return x[1]; }).map(function (x) { return "  " + x[0] + " = {" + x[1] + "}"; });
+    return "@" + (p.status && p.status !== "published" ? "unpublished" : "article") + "{" + key + ",\n" + lines.join(",\n") + "\n}";
+  }
+  function pubItem(p, i) {
+    var links = "";
+    if (p.doi) links += '<a href="https://doi.org/' + esc(p.doi) + '" rel="noopener">DOI</a>';
+    if (p.pdf) links += '<a href="' + esc(p.pdf) + '" rel="noopener">PDF</a>';
+    if (p.code) links += '<a href="' + esc(p.code) + '" rel="noopener">Code</a>';
+    links += '<button type="button" class="bib-btn" aria-expanded="false" aria-controls="bib-' + i + '">BibTeX</button>';
+    return '<li class="pub" data-search="' + esc((p.title + " " + (p.authors || []).join(" ") + " " + (p.journal || "") + " " + (p.year || "")).toLowerCase()) + '">' +
+      '<div class="pub-title">' + esc(p.title) + "</div>" +
+      '<div class="pub-authors">' + authorsHtml(p.authors) + "</div>" +
+      '<div class="pub-venue">' + venueHtml(p) + "</div>" +
+      '<div class="pub-links">' + links + "</div>" +
+      '<div class="bibtex" id="bib-' + i + '" hidden><button type="button" class="copy">Copy</button><pre>' + esc(bibtex(p)) + "</pre></div></li>";
+  }
+
+  // ---------- pages ----------
+  var pages = {};
+
+  pages.home = function () {
+    var areas = R.filter(function (r) { return r.home; }).map(function (r) {
+      return '<a class="card" href="research.html" style="text-decoration:none;color:inherit">' +
+        '<img class="thumb" src="' + esc(r.image) + '" alt="">' +
+        '<div class="card-body"><h3>' + esc(r.title) + '</h3><p class="muted small">' + esc(r.summary) + "</p></div></a>";
+    }).join("");
+    var news = sortedNews().slice(0, 4).map(newsItem).join("");
+    var sel = PUBS.filter(function (p) { return p.selected; }).map(function (p, i) { return pubItem(p, "h" + i); }).join("");
+    return '<section class="hero"><div class="wrap">' +
+      "<h1>" + esc(S.labName) + "</h1>" +
+      '<p class="tagline">' + esc(S.tagline) + "</p>" +
+      '<p class="mission">' + esc(S.mission) + "</p>" +
+      '<p class="inst">Led by <a href="pi.html">' + esc(PI.name) + "</a> · " + esc(S.institution) + "</p>" +
+      '<a class="btn" href="research.html">Our research</a><a class="btn ghost" href="join.html">Join us</a>' +
+      "</div></section>" +
+      '<div class="wrap section">' +
+      "<h2>Research focus</h2><div class=\"grid grid-4\">" + areas + "</div>" +
+      '<div class="grid grid-2" style="margin-top:10px">' +
+      "<section><h2>Latest news</h2><ul class=\"news-list\">" + news + '</ul><p class="more"><a href="news.html">All news and events →</a></p></section>' +
+      "<section><h2>Selected publications</h2><ul class=\"pub-list\">" + sel + '</ul><p class="more"><a href="publications.html">All publications →</a></p></section>' +
+      "</div></div>";
+  };
+
+  pages.research = function () {
+    return head("Research", "Our work sits between applied mathematics, information theory and biophysics.") +
+      '<div class="wrap section">' + R.map(function (r) {
+        return '<article class="project"><img src="' + esc(r.image) + '" alt="Illustration: ' + esc(r.title) + '">' +
+          "<div><h2 style=\"margin-top:0\">" + esc(r.title) + '</h2><p class="summary">' + esc(r.summary) + "</p><p>" + r.text + "</p></div></article>";
+      }).join("") + "</div>";
+  };
+
+  pages.pi = function () {
+    var links = Object.assign({}, S.links);
+    var cv = PI.cv ? '<li><a href="' + esc(PI.cv) + '" rel="noopener">CV (PDF)</a></li>' : "";
+    var mail = S.contact && S.contact.email ? '<li><a href="mailto:' + esc(S.contact.email) + '">Email</a></li>' : "";
+    var linkHtml = linkList(links);
+    linkHtml = linkHtml ? linkHtml.replace("</ul>", mail + cv + "</ul>") : '<ul class="icon-links">' + mail + cv + "</ul>";
+    function tl(list, a, b) {
+      return '<ul class="timeline">' + (list || []).map(function (x) {
+        return '<li><span class="yrs">' + esc(x.years) + "</span><span><strong>" + esc(x[a]) + "</strong><br><span class=\"muted\">" + esc(x[b]) + "</span></span></li>";
+      }).join("") + "</ul>";
+    }
+    function simple(list) { return "<ul>" + (list || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
+    var photo = PI.photo
+      ? '<img class="pi-photo" src="' + esc(PI.photo) + '" alt="Portrait of ' + esc(PI.name) + '" onerror="this.outerHTML=\'<div class=&quot;pi-photo avatar initials&quot;>' + esc(initials(PI.name)) + '</div>\'">'
+      : '<div class="pi-photo avatar initials">' + esc(initials(PI.name)) + "</div>";
+    return '<div class="wrap section"><div class="pi-top"><div>' + photo + "</div><div>" +
+      "<h1>" + esc(PI.name) + '</h1><p class="pi-role">' + esc(PI.title) + '</p><p class="pi-aff">' + esc(PI.affiliation) + "</p>" +
+      (PI.bio || []).map(function (p) { return "<p>" + p + "</p>"; }).join("") + linkHtml + "</div></div>" +
+      "<h2>Research interests</h2><ul class=\"pill-list\">" + (PI.interests || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<div class="grid grid-2"><section><h2>Positions</h2>' + tl(PI.positions, "role", "place") + "</section>" +
+      "<section><h2>Education</h2>" + tl(PI.education, "degree", "place") + "</section></div>" +
+      '<div class="grid grid-2"><section><h2>Grants</h2>' + simple(PI.grants) + "</section>" +
+      "<section><h2>Memberships</h2>" + simple(PI.memberships) + "</section></div></div>";
+  };
+
+  function personCard(m, isPI) {
+    var img = m.photo
+      ? '<img class="avatar" src="' + esc(m.photo) + '" alt="Photo of ' + esc(m.name) + '" onerror="this.outerHTML=\'<div class=&quot;avatar initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(m.name)) + '</div>\'">'
+      : '<div class="avatar initials" aria-hidden="true">' + esc(initials(m.name)) + "</div>";
+    var links = Object.assign({}, m.links || {});
+    var l = Object.keys(links).filter(function (k) { return links[k]; }).map(function (k) {
+      return '<a href="' + esc(links[k]) + '" rel="noopener">' + esc(LINK_NAMES[k] || k) + "</a>";
+    });
+    if (m.email) l.unshift('<a href="mailto:' + esc(m.email) + '">Email</a>');
+    if (isPI) l.unshift('<a href="pi.html">Profile</a>');
+    return '<article class="card person">' + img + '<div class="card-body"><h3>' + esc(m.name) + '</h3><div class="role">' + esc(m.role) + "</div>" +
+      (m.bio ? '<p class="small">' + m.bio + "</p>" : "") + (l.length ? '<div class="links">' + l.join("") + "</div>" : "") + "</div></article>";
+  }
+
+  pages.people = function () {
+    var pi = { name: PI.name, role: "Principal Investigator", photo: PI.photo, bio: PI.title, email: "", links: {} };
+    var cur = [personCard(pi, true)].concat((P.current || []).map(function (m) { return personCard(m); })).join("");
+    var alumni = (P.alumni || []).length
+      ? '<table class="alumni"><thead><tr><th>Name</th><th>Role in the lab</th><th>Years</th><th>Now</th></tr></thead><tbody>' +
+        P.alumni.map(function (a) {
+          return "<tr><td><strong>" + esc(a.name) + "</strong></td><td>" + esc(a.role) + "</td><td>" + esc(a.years) + "</td><td>" + esc(a.now) + "</td></tr>";
+        }).join("") + "</tbody></table>"
+      : '<p class="muted">No alumni yet.</p>';
+    return head("People", "The people who make the lab.") +
+      '<div class="wrap section"><h2>Current members</h2><div class="grid grid-4 people-grid">' + cur + "</div>" +
+      "<h2>Alumni</h2>" + alumni + "</div>";
+  };
+
+  pages.publications = function () {
+    var groups = {}, order = [];
+    PUBS.forEach(function (p, i) {
+      var g = p.status && p.status !== "published" ? "Submitted and in preparation" : String(p.year || "Other");
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(pubItem(p, i));
+    });
+    order.sort(function (a, b) {
+      var na = /^\d+$/.test(a), nb = /^\d+$/.test(b);
+      if (!na && nb) return -1; if (na && !nb) return 1;
+      return b.localeCompare(a);
+    });
+    var body = order.map(function (g) {
+      return '<section class="pub-group"><h2 class="pub-year">' + esc(g) + '</h2><ul class="pub-list">' + groups[g].join("") + "</ul></section>";
+    }).join("");
+    var links = [];
+    if (S.links && S.links.scholar) links.push('<a href="' + esc(S.links.scholar) + '">Google Scholar</a>');
+    if (S.links && S.links.orcid) links.push('<a href="' + esc(S.links.orcid) + '">ORCID</a>');
+    return head("Publications", "Peer-reviewed articles and manuscripts. " + (links.length ? "Full list on " + links.join(" and ") + "." : "")) +
+      '<div class="wrap section"><div class="pub-tools"><label for="pub-search" class="small muted">Search</label>' +
+      '<input id="pub-search" type="search" placeholder="Title, author, journal or year"><span id="pub-count" class="small muted" aria-live="polite"></span></div>' +
+      body + "</div>";
+  };
+
+  pages.news = function () {
+    return head("News and events", "Papers, talks, awards and lab life.") +
+      '<div class="wrap section"><div class="filter-bar" role="group" aria-label="Filter">' +
+      '<button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="news" aria-pressed="false">News</button>' +
+      '<button class="chip" data-f="event" aria-pressed="false">Events</button></div>' +
+      '<ul class="news-list" id="news-list">' + sortedNews().map(function (n) {
+        return newsItem(n).replace("<li>", '<li data-type="' + esc(n.type || "news") + '">');
+      }).join("") + "</ul></div>";
+  };
+
+  pages.join = function () {
+    var c = S.contact || {};
+    var open = (S.openings || []).length
+      ? '<div class="grid grid-2">' + S.openings.map(function (o) {
+          return '<article class="card"><div class="card-body"><h3>' + esc(o.title) + "</h3><p>" + o.text + "</p></div></article>";
+        }).join("") + "</div>"
+      : '<p class="muted">There are no open positions right now, but we are always happy to hear from motivated people.</p>';
+    return head("Join us", S.joinIntro || "") +
+      '<div class="wrap section"><h2>Openings</h2>' + open +
+      "<h2>How to apply</h2><p>" + esc(S.howToApply) + "</p>" +
+      '<h2 id="contact">Contact</h2><div class="contact-box"><p><strong>' + esc(PI.name) + "</strong><br>" + esc(PI.title) + "</p>" +
+      "<address>" + (c.address || []).map(esc).join("<br>") + "</address>" +
+      (c.email ? '<p style="margin-top:1em">Email: <a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></p>" : "") + "</div></div>";
+  };
+
+  function head(title, sub) {
+    return '<section class="page-head"><div class="wrap"><h1>' + esc(title) + "</h1>" + (sub ? "<p>" + sub + "</p>" : "") + "</div></section>";
+  }
+
+  // ---------- interactions ----------
+  function wire() {
+    var t = document.querySelector(".nav-toggle"), nav = $("site-nav");
+    if (t) t.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      t.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest(".bib-btn");
+      if (b) {
+        var box = $(b.getAttribute("aria-controls"));
+        box.hidden = !box.hidden;
+        b.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+        return;
+      }
+      var c = e.target.closest(".copy");
+      if (c) {
+        var text = c.nextElementSibling.textContent;
+        var done = function () { c.textContent = "Copied"; setTimeout(function () { c.textContent = "Copy"; }, 1500); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done);
+        else { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+        return;
+      }
+      var chip = e.target.closest(".chip");
+      if (chip) {
+        document.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === chip ? "true" : "false"); });
+        var f = chip.getAttribute("data-f");
+        document.querySelectorAll("#news-list li").forEach(function (li) {
+          li.hidden = !(f === "all" || li.getAttribute("data-type") === f);
+        });
+      }
+    });
+
+    var s = $("pub-search");
+    if (s) {
+      var count = $("pub-count");
+      var update = function () {
+        var q = s.value.trim().toLowerCase(), n = 0;
+        document.querySelectorAll(".pub").forEach(function (li) {
+          var ok = !q || li.getAttribute("data-search").indexOf(q) !== -1;
+          li.hidden = !ok; if (ok) n++;
+        });
+        document.querySelectorAll(".pub-group").forEach(function (g) {
+          g.hidden = !g.querySelector(".pub:not([hidden])");
+        });
+        count.textContent = n + (n === 1 ? " paper" : " papers");
+      };
+      s.addEventListener("input", update); update();
+    }
+  }
+
+  // ---------- build ----------
+  var page = document.body.getAttribute("data-page") || "home";
+  var file = page === "home" ? "index.html" : page + ".html";
+  var titles = { home: "", research: "Research", pi: PI.name || "PI", people: "People", publications: "Publications", news: "News and events", join: "Join us" };
+  document.title = (titles[page] ? titles[page] + " · " : "") + (S.labName || "Lab");
+  $("site-header").outerHTML = header(file);
+  $("content").innerHTML = pages[page] ? pages[page]() : "";
+  $("site-footer").outerHTML = footer();
+  wire();
+})();

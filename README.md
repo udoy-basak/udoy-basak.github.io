@@ -1,39 +1,111 @@
-# Chirpy Starter
+# Lab website
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+A simple lab website for GitHub Pages. No build tools needed.
+All the content lives in the **`data/`** folder. You edit those files; the pages fill themselves in.
 
-A minimal, ready-to-use template for creating a blog with the [**Chirpy**][chirpy] Jekyll theme. Get up and running in minutes with all critical files pre-configured.
+Live address (once published): https://udoy-basak.github.io/
 
-## Why This Starter Exists
+## Pages
 
-When installing Chirpy through [RubyGems.org][gem], Jekyll can only read a subset of theme files (`_data`, `_layouts`, `_includes`, `_sass`, `assets`) and limited `_config.yml` options from the gem. As a result, users cannot enjoy the full out-of-the-box experience that Chirpy offers.
+| Page | File it reads |
+|---|---|
+| Home | `data/site.js` (name, mission), `data/research.js`, `data/news.js`, `data/publications.js` |
+| Research | `data/research.js` |
+| PI | `data/pi.js` |
+| People | `data/people.js` (+ the PI from `data/pi.js`) |
+| Publications | `data/publications.js` |
+| News | `data/news.js` |
+| Join us + contact | `data/site.js` |
 
-To unlock all features, the following files must be present in your Jekyll site:
+## How to edit
 
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+Open a file in `data/` with any text editor (Notepad works; VS Code is nicer), change the text between the quotes, and save.
+You can also edit directly on github.com: open the file, click the pencil icon, edit, and click **Commit changes**. The site updates in about a minute.
+
+Three rules keep the files working:
+
+1. Text goes inside quotes: `"like this"`. If your text contains a `"`, write `\"` instead.
+2. Blocks `{ ... }` in a list are separated by commas.
+3. Lines starting with `//` are notes; they are ignored.
+
+If a page turns blank after an edit, a comma or quote is usually missing. Undo the last change and try again.
+
+### Change the lab name, mission, contact or links
+Edit `data/site.js`. Add your Google Scholar and ORCID links under `links`; empty `""` links are hidden.
+
+### Add a lab member
+In `data/people.js`, copy one block inside `current: [ ... ]`, paste it after the last one (with a comma between), and edit it:
+
+```js
+{
+  name: "Jane Doe",
+  role: "PhD student",
+  photo: "assets/img/people/jane.jpg",
+  bio: "Works on ...",
+  email: "",
+  links: { scholar: "", github: "", website: "" }
+},
 ```
 
-This starter bundles those files from the latest **Chirpy** release along with a [CD][CD] workflow, so you can start writing immediately.
+Put the photo in `assets/img/people/` (a square JPG about 400×400 px is ideal). With `photo: ""` the person's initials are shown.
 
-## Usage
+### Move someone to alumni
+Delete their block from `current` and add a line to `alumni`:
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+```js
+{ name: "Jane Doe", role: "PhD student", years: "2022 – 2026", now: "Postdoc, Some University" },
+```
 
-## Contributing
+### Add a paper
+In `data/publications.js`, copy one block, paste it at the top of the list, and edit it.
+The page groups papers by year, puts your name in bold (set in `site.js` → `highlightAuthor`), and builds the BibTeX entry automatically.
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+```js
+{
+  title: "Paper title",
+  authors: ["A. Author", "U. S. Basak"],
+  journal: "Journal name",
+  year: 2027, volume: "12", number: "3", pages: "100–110",
+  doi: "10.xxxx/xxxxx", pdf: "", code: "", status: "published"
+},
+```
 
-## License
+- `status`: `"published"`, `"submitted"` or `"in preparation"`
+- `pdf`: a link, or a file you put in `assets/pdf/` (e.g. `"assets/pdf/paper.pdf"`)
+- `selected: true` also shows the paper on the home page
+- `bibtex: "..."` lets you paste your own BibTeX instead of the automatic one
 
-This work is published under [MIT][mit] License.
+### Add news or an event
+In `data/news.js`, add a line anywhere (the page sorts by date):
 
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+```js
+{ date: "2027-03-15", type: "news", title: "Welcome, Jane!", text: "Jane joins the lab as a PhD student." },
+```
+
+`type` is `"news"` or `"event"`. The home page shows the 4 newest items.
+
+### Add a research area
+In `data/research.js`, copy a block and edit it. Put the picture in `assets/img/research/`.
+
+### Change the PI photo, bio, positions
+Edit `data/pi.js`. To use your own photo instead of the PUST one, put it in `assets/img/people/` and change `photo:`.
+
+### Change the color
+In `assets/css/style.css`, change `--accent` (and `--accent-dark`) at the top.
+
+## Preview on your computer
+
+Double-click `index.html`; it opens in your browser. Refresh after each edit.
+
+## Publishing
+
+The site is published from the GitHub repository `udoy-basak/udoy-basak.github.io`.
+The workflow in `.github/workflows/pages-deploy.yml` republishes the site every time something is pushed to the `main` branch.
+
+One-time setting on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+## Placeholders still to replace
+
+- `data/site.js`: lab name ("Basak Lab"), Google Scholar and ORCID links, Join us text
+- `data/pi.js`: the Max Planck Institute position (institute name, start year)
+- `data/people.js`: the example members and the example alumnus
