@@ -27,7 +27,17 @@ window.PEOPLE = {
   ],
 
   alumni: [
-    // EDIT: example entry. "now" is where the person went next.
-    { name: "Former Member (placeholder)", role: "MSc student", years: "2021 – 2023", now: "PhD student, Example University" }
+    // EDIT: example entry. Copy it for each former member.
+    //   photo: a file in assets/img/people/ ("" shows initials)
+    //   roll : student roll number ("" leaves it empty)
+    //   now  : where the person went next
+    {
+      name: "Former Member (placeholder)",
+      photo: "",
+      roll: "",
+      role: "MSc student",
+      years: "2021 – 2023",
+      now: "PhD student, Example University"
+    }
   ]
 };

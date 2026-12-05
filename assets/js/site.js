@@ -229,10 +229,21 @@
 
   pages.people = function () {
     var cur = (P.current || []).map(function (m) { return personCard(m); }).join("");
+    function alumPhoto(a) {
+      var ini = '<span class="alum-photo initials" aria-hidden="true">' + esc(initials(a.name)) + "</span>";
+      return a.photo
+        ? '<img class="alum-photo" src="' + esc(a.photo) + '" alt="Photo of ' + esc(a.name) + '" onerror="this.outerHTML=\'<span class=&quot;alum-photo initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(a.name)) + '</span>\'">'
+        : ini;
+    }
     var alumni = (P.alumni || []).length
-      ? '<table class="alumni"><thead><tr><th>Name</th><th>Role in the lab</th><th>Years</th><th>Now</th></tr></thead><tbody>' +
+      ? '<table class="alumni"><thead><tr><th><span class="sr-only">Photo</span></th><th>Name</th><th>Roll no.</th><th>Role in the lab</th><th>Years</th><th>Now</th></tr></thead><tbody>' +
         P.alumni.map(function (a) {
-          return "<tr><td><strong>" + esc(a.name) + "</strong></td><td>" + esc(a.role) + "</td><td>" + esc(a.years) + "</td><td>" + esc(a.now) + "</td></tr>";
+          return '<tr><td class="alum-photo-cell">' + alumPhoto(a) + "</td>" +
+            '<td><strong>' + esc(a.name) + "</strong></td>" +
+            '<td data-label="Roll no.">' + esc(a.roll || "") + "</td>" +
+            '<td data-label="Role">' + esc(a.role || "") + "</td>" +
+            '<td data-label="Years">' + esc(a.years || "") + "</td>" +
+            '<td data-label="Now">' + esc(a.now || "") + "</td></tr>";
         }).join("") + "</tbody></table>"
       : '<p class="muted">No alumni yet.</p>';
     return head("People", "The people who make the lab.") +

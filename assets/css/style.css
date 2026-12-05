@@ -148,6 +148,11 @@ p { margin: 0 0 1em; }
 .alumni { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .alumni th, .alumni td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .alumni th { font-weight: 600; color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+.alumni td { vertical-align: middle; }
+.alum-photo-cell { width: 64px; }
+.alum-photo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block; background: var(--accent-soft); }
+.alum-photo.initials { display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 600; color: var(--accent); font-size: 1.1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ----- PI page ----- */
 .pi-top { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; margin-top: 34px; }
@@ -236,8 +241,12 @@ p { margin: 0 0 1em; }
   .pi-photo { max-width: 240px; }
   .news-list li, .timeline li { grid-template-columns: 1fr; gap: 2px; }
   .alumni thead { display: none; }
-  .alumni tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; }
-  .alumni td { display: block; border: 0; padding: 2px 0; }
+  .alumni tbody, .alumni tr { display: block; }
+  .alumni tr { position: relative; border-bottom: 1px solid var(--line); padding: 12px 0 12px 68px; min-height: 76px; }
+  .alumni td { display: block; border: 0; padding: 1px 0; }
+  .alumni td:empty { display: none; }
+  .alumni .alum-photo-cell { position: absolute; left: 0; top: 12px; width: auto; padding: 0; }
+  .alumni td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: .85rem; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print { .site-header, .site-footer, .pub-links, .pub-tools { display: none; } }

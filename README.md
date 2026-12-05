@@ -61,11 +61,20 @@ In `data/people.js`, copy one block inside `current: [ ... ]`, paste it after th
 Put the photo in `assets/img/people/` (a square JPG about 400×400 px is ideal). With `photo: ""` the person's initials are shown.
 
 ### Move someone to alumni
-Delete their block from `current` and add a line to `alumni`:
+Delete their block from `current` and add a block to `alumni`:
 
 ```js
-{ name: "Jane Doe", role: "PhD student", years: "2022 – 2026", now: "Postdoc, Some University" },
+{
+  name: "Jane Doe",
+  photo: "assets/img/people/jane.jpg",
+  roll: "160111",
+  role: "MSc student",
+  years: "2022 – 2026",
+  now: "Postdoc, Some University"
+},
 ```
+
+`photo` and `roll` can be left as `""`: the photo then shows the person's initials, and the roll number stays empty.
 
 ### Add a paper
 In `data/publications.js`, copy one block, paste it at the top of the list, and edit it.
