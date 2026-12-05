@@ -27,7 +27,7 @@ window.PUBLICATIONS = [
     journal: "Scientific Reports",
     year: 2026, volume: "16", number: "1", pages: "26488",
     doi: "10.1038/s41598-026-61774-2",
-    pdf: "", code: "", status: "published"
+    pdf: "assets/pdf/Sattari2026_SciRep.pdf", code: "", status: "published"
   },
   {
     title: "Decoding Spatial and Temporal Influence in Collective Behavior Using Information Theory",
