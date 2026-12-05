@@ -173,9 +173,10 @@
   }
 
   pages.research = function () {
-    return head("Research", "Our work sits between applied mathematics, information theory and biophysics.") +
+    return head("Research", esc(S.researchIntro || "")) +
       '<div class="wrap section">' + R.map(function (r, i) {
-        return '<article class="project" id="topic-' + (i + 1) + '"><img src="' + esc(r.image) + '" alt="Illustration: ' + esc(r.title) + '">' +
+        return '<article class="project" id="topic-' + (i + 1) + '"><figure class="project-fig"><img src="' + esc(r.image) + '" alt="Figure: ' + esc(r.title) + '">' +
+          (r.credit ? "<figcaption>" + esc(r.credit) + "</figcaption>" : "") + "</figure>" +
           "<div><h2 style=\"margin-top:0\">" + esc(r.title) + '</h2><p class="summary">' + esc(r.summary) + "</p><p>" + r.text + "</p>" +
           relatedPapers(r) + "</div></article>";
       }).join("") + "</div>";

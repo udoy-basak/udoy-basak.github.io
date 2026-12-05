@@ -2,6 +2,7 @@
 //  RESEARCH  —  focus areas and current projects
 //  Each block between { } is one research area.
 //  image : a file in assets/img/research/ (SVG, PNG or JPG).
+//  credit: optional small line under the figure, e.g. its source and licence.
 //  home  : true -> also show the area on the home page.
 //  papers: related papers, listed under the topic on the Research page.
 //          Write each paper's DOI, exactly as in data/publications.js.
@@ -48,7 +49,8 @@ window.RESEARCH = [
   },
   {
     title: "Nonlinear Waves and Solitons",
-    image: "assets/img/research/soliton.svg",
+    image: "assets/img/research/waves_phase_plane.jpg",
+    credit: "Figure from Islam et al., Journal of Ocean Engineering and Science (2025), CC BY-NC-ND 4.0.",
     home: true,
     summary: "Solitary waves, optical solitons and bifurcations in nonlinear models.",
     text: "We derive and analyse travelling-wave and soliton solutions of nonlinear evolution equations arising in fluid dynamics, " +

@@ -107,6 +107,8 @@ p { margin: 0 0 1em; }
 .project { scroll-margin-top: 90px; align-items: start; }
 /* show each research figure whole, at its own shape (no cropping) */
 .project img { margin-top: 6px; aspect-ratio: auto; height: auto; object-fit: contain; background: #fff; }
+.project-fig { margin: 0; }
+.project-fig figcaption { font-size: .75rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
 /* home cards keep one size, but the figure is fitted inside, not cropped */
 .card img.thumb { object-fit: contain; background: #fff; }
 

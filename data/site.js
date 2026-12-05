@@ -33,6 +33,11 @@ window.SITE = {
     "theory, individual tracking, mathematical modelling, computer simulations and the analysis " +
     "of nonlinear equations.",
 
+  // One sentence at the top of the Research page
+  researchIntro:
+    "We use mathematics, information theory and computation to understand collective behaviour, " +
+    "biological flows, nonlinear waves and the spread of infectious diseases.",
+
   // Your name as it appears in author lists; it is shown in bold on the Publications page
   highlightAuthor: "Udoy S. Basak",
 
