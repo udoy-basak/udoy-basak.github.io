@@ -153,7 +153,7 @@ window.PUBLICATIONS = [
   },
   {
     title: "Mathematical analysis of an HIV/AIDS epidemic model",
-    authors: ["Udoy S. Basak", "B. K. Datta", "P. K. Ghose"],
+    authors: ["Udoy S. Basak", "Bimal Kumar Datta", "Prodip Kumar Ghose"],
     journal: "American Journal of Mathematics and Statistics",
     year: 2015, volume: "5", number: "5", pages: "253–258",
     doi: "",

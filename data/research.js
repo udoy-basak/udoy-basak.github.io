@@ -37,6 +37,7 @@ window.RESEARCH = [
   {
     title: "Collective Dynamics and Flow Fields",
     image: "assets/img/research/piv_cells.png",
+    credit: "Figure from Basak et al., Scientific Reports (2023), CC BY 4.0.",
     home: true,
     summary: "How can large-scale flow patterns reveal the dynamics of collective systems?",
     text: "When individual tracking becomes difficult due to cell overlap, high density or image noise, we use particle image velocimetry (PIV) " +
