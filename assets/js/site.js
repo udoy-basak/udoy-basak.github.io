@@ -52,9 +52,11 @@
     }).join("");
     return '<a class="skip-link" href="#content">Skip to content</a>' +
       '<header class="site-header"><div class="wrap">' +
-      '<a class="brand" href="index.html"><span class="brand-name full">' + esc(S.labName) + '</span>' +
+      '<a class="brand" href="index.html">' +
+      (S.logo ? '<img class="brand-logo" src="' + esc(S.logo) + '" alt="" width="46" height="46">' : "") +
+      '<span class="brand-text"><span class="brand-name full">' + esc(S.labName) + '</span>' +
       '<span class="brand-name short" aria-hidden="true">' + esc(S.labShortName || S.labName) + '</span>' +
-      '<span class="brand-sub">' + esc([S.labShortName, S.institutionShort || S.institution].filter(Boolean).join(" · ")) + "</span></a>" +
+      '<span class="brand-sub">' + esc([S.labShortName, S.institutionShort || S.institution].filter(Boolean).join(" · ")) + "</span></span></a>" +
       '<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>' +
       '<nav class="nav" id="site-nav" aria-label="Main"><ul>' + items + "</ul></nav></div></header>";
   }
@@ -127,13 +129,14 @@
     }).join("");
     var news = sortedNews().slice(0, 4).map(newsItem).join("");
     var sel = PUBS.filter(function (p) { return p.selected; }).map(function (p, i) { return pubItem(p, "h" + i); }).join("");
-    return '<section class="hero"><div class="wrap">' +
+    return '<section class="hero"><div class="wrap' + (S.logo ? " hero-grid" : "") + '"><div>' +
       "<h1>" + esc(S.labName) + "</h1>" +
       (S.labShortName ? '<p class="short-name">' + esc(S.labShortName) + "</p>" : "") +
       '<p class="tagline">' + esc(S.tagline) + "</p>" +
       '<p class="mission">' + esc(S.mission) + "</p>" +
       '<p class="inst">Led by <a href="pi.html">' + esc(PI.name) + "</a> · " + esc(S.institution) + "</p>" +
       '<a class="btn" href="research.html">Our research</a><a class="btn ghost" href="join.html">Join us</a>' +
+      "</div>" + (S.logo ? '<img class="hero-logo" src="' + esc(S.logo) + '" alt="Lab logo: a leader and followers moving together, linked by interactions">' : "") +
       "</div></section>" +
       '<div class="wrap section">' +
       "<h2>Research focus</h2><div class=\"grid grid-4\">" + areas + "</div>" +

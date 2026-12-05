@@ -12,7 +12,7 @@
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
-  --wrap: 1060px;
+  --wrap: 1140px;
   --radius: 10px;
 }
 
@@ -43,7 +43,9 @@ p { margin: 0 0 1em; }
 /* ----- Header ----- */
 .site-header { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 50; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; }
-.brand { text-decoration: none; color: var(--text); display: flex; flex-direction: column; line-height: 1.2; }
+.brand { text-decoration: none; color: var(--text); display: flex; align-items: center; gap: 12px; line-height: 1.2; }
+.brand-logo { width: 46px; height: 46px; flex: none; }
+.brand-text { display: flex; flex-direction: column; }
 .brand-name { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--accent-dark); }
 .brand-sub { font-size: .78rem; color: var(--muted); }
 .brand-name.short { display: none; }
@@ -72,6 +74,12 @@ p { margin: 0 0 1em; }
 .hero .tagline { color: var(--accent-dark); font-weight: 600; margin-bottom: 1.2em; }
 .hero .mission { font-size: 1.15rem; max-width: 42em; }
 .hero .inst { color: var(--muted); font-size: .95rem; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: center; }
+.hero-logo { width: 240px; height: 240px; filter: drop-shadow(0 10px 24px rgba(14, 53, 38, .25)); }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 8px; }
+  .hero-logo { order: -1; width: 120px; height: 120px; }
+}
 .btn { display: inline-block; padding: 9px 18px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; margin: 6px 8px 0 0; }
 .btn:hover { background: var(--accent-dark); color: #fff; }
 .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
@@ -168,7 +176,7 @@ p { margin: 0 0 1em; }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .project { grid-template-columns: 1fr; gap: 16px; }
 }
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .nav-toggle { display: block; flex: none; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 8px 18px rgba(0,0,0,.06); }
   .nav.open { display: block; }

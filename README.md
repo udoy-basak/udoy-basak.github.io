@@ -102,6 +102,12 @@ In `data/research.js`, copy a block and edit it. Put the picture in `assets/img/
 ### Change the PI photo, bio, positions
 Edit `data/pi.js`. To use your own photo instead of the PUST one, put it in `assets/img/people/` and change `photo:`.
 
+### The logo
+The logo is `assets/img/logo.svg` (also used as the browser-tab icon, `assets/img/favicon.svg`).
+It shows a leader (orange) and followers moving together, linked by interaction lines.
+The MATLAB code that draws it is in `logo_matlab/` (run `make_logo` there).
+To hide the logo, set `logo: ""` in `data/site.js`.
+
 ### Change the color
 In `assets/css/style.css`, change `--accent` (and `--accent-dark`) at the top.
 

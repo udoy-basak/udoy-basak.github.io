@@ -10,6 +10,10 @@ window.SITE = {
   // Second, short name shown under the main name
   labShortName: "Basak Lab",
 
+  // Logo shown in the header and on the home page ("" to hide).
+  // To change it, replace assets/img/logo.svg (the MATLAB version is in logo_matlab/).
+  logo: "assets/img/logo.svg",
+
   // Short form of the department, used in the page header
   institutionShort: "Department of Mathematics, PUST",
 
