@@ -13,7 +13,7 @@ window.SITE = {
   // Private visitor statistics (only you can see them), via GoatCounter.
   // Put your GoatCounter account code here, e.g. "basaklab" for basaklab.goatcounter.com.
   // Leave "" to switch counting off.
-  goatcounter: "",
+  goatcounter: "basaklab",
 
   // Logo shown in the header and on the home page ("" to hide).
   // To change it, replace assets/img/logo.svg (the MATLAB version is in logo_matlab/).
