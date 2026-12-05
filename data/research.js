@@ -42,6 +42,7 @@ window.RESEARCH = [
           "to quantify collective motion. Borrowing an Eulerian perspective from fluid dynamics, we characterize large-scale flow patterns, vortices " +
           "and spatiotemporal dynamics in cell colonies and animal groups, providing a complementary view of collective behaviour.",
     papers: [
+      "10.1038/s41598-026-61774-2",
       "10.1038/s41598-023-39635-z"
     ]
   },

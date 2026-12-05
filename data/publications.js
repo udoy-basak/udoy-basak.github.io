@@ -22,11 +22,11 @@
 // =====================================================================
 window.PUBLICATIONS = [
   {
-    title: "Phase plane bifurcation analysis of water wave dynamics in the simplified modified Camassa–Holm model with friction and wind effects",
-    authors: ["Md. Ekramul Islam", "Md. Abde Mannaf", "Mst. Tania Khatun", "Md. Azizur Rahman", "M. Ali Akbar", "Udoy S. Basak"],
-    journal: "Journal of Ocean Engineering and Science",
-    year: 2026, volume: "11", number: "1", pages: "1–12",
-    doi: "10.1016/j.joes.2025.08.008",
+    title: "Collective surfing of single cells on a chemo-attractant wave using multiscale Eulerian velocity vector field",
+    authors: ["Sulimon Sattari", "Md. Motaleb Hossain", "Udoy S. Basak", "Mikito Toda", "Takeharu Nagai", "Satoshi Sawai", "Kazuki Horikawa", "Tamiki Komatsuzaki"],
+    journal: "Scientific Reports",
+    year: 2026, volume: "16", number: "1", pages: "26488",
+    doi: "10.1038/s41598-026-61774-2",
     pdf: "", code: "", status: "published"
   },
   {
@@ -37,6 +37,15 @@ window.PUBLICATIONS = [
     year: 2026, volume: "", number: "", pages: "95–108",
     doi: "10.1007/978-3-032-26123-6_8",
     pdf: "", code: "", status: "published", type: "conference"
+  },
+  {
+    // published online in 2025 (printed issue: vol. 11, 2026)
+    title: "Phase plane bifurcation analysis of water wave dynamics in the simplified modified Camassa–Holm model with friction and wind effects",
+    authors: ["Md. Ekramul Islam", "Md. Abde Mannaf", "Mst. Tania Khatun", "Md. Azizur Rahman", "M. Ali Akbar", "Udoy S. Basak"],
+    journal: "Journal of Ocean Engineering and Science",
+    year: 2025, volume: "11", number: "1", pages: "1–12",
+    doi: "10.1016/j.joes.2025.08.008",
+    pdf: "", code: "", status: "published"
   },
   {
     title: "Detecting existence of a hidden mediator between a pair of individual time series",
