@@ -268,13 +268,14 @@
     ];
     function groupOf(a) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g].test.test(a.role || "")) return GROUPS[g].key; return "other"; }
     // supervisor's name (PI's name in bold), co-supervisor underneath
-    function personName(n) {
+    function personName(n, link) {
       var me = (S.highlightAuthor || "").toLowerCase();
-      return String(n).toLowerCase() === me ? "<strong>" + esc(n) + "</strong>" : esc(n);
+      var s = String(n).toLowerCase() === me ? "<strong>" + esc(n) + "</strong>" : esc(n);
+      return link ? '<a href="' + esc(link) + '" rel="noopener">' + s + "</a>" : s;
     }
     function supervisorHtml(a) {
-      var s = a.supervisor ? personName(a.supervisor) : "";
-      if (a.coSupervisor) s += (s ? "<br>" : "") + '<span class="muted small">Co-supervisor:</span> ' + personName(a.coSupervisor);
+      var s = a.supervisor ? personName(a.supervisor, a.supervisorLink) : "";
+      if (a.coSupervisor) s += (s ? "<br>" : "") + '<span class="muted small">Co-supervisor:</span> ' + personName(a.coSupervisor, a.coSupervisorLink);
       return s;
     }
     function alumTable(list, showRole, showThesis) {

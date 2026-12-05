@@ -39,8 +39,22 @@ window.PEOPLE = {
     //   supervisor  : main supervisor's name, e.g. "Udoy S. Basak"
     //   coSupervisor: co-supervisor's name ("" if none). If you co-supervised,
     //                 put the main supervisor above and "Udoy S. Basak" here.
+    //   supervisorLink / coSupervisorLink: optional web page for that person's
+    //                 name (e.g. a university profile); leave out or "" for none.
     //   thesis : thesis title (shown for Master's and PhD students; "" leaves it empty)
     //   now    : where the person went next ("" leaves it empty)
+    {
+      name: "Md. Abde Mannaf",
+      photo: "assets/img/people/abde_mannaf.jpg",
+      roll: "140358",
+      session: "2017–18",
+      role: "Master's thesis student",
+      thesis: "Modified Vicsek Model: Effect of Sight Angle",
+      supervisor: "Prof. Dr. Md. Fazlul Hoque",
+      supervisorLink: "https://pust.ac.bd/academic/departments/dept_teachers/dept_teachers_profile/100036",
+      coSupervisor: "Udoy S. Basak",
+      now: ""
+    },
     {
       name: "Sanjoy Kumar Paul",
       photo: "assets/img/people/sanjoy_kumar_paul.jpg",
@@ -90,7 +104,7 @@ window.PEOPLE = {
       role: "Bachelor thesis student",
       supervisor: "Udoy S. Basak",
       coSupervisor: "",
-      now: ""
+      now: "Master's student, PUST"
     },
     {
       name: "Md. Farhad Hossain",
