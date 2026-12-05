@@ -14,17 +14,16 @@ window.PI = {
   cv: "https://pust.ac.bd/includes/images/teachers/cv/Udoy_CV.pdf",
 
   bio: [
-    "How does a swarm of locusts, or a colony of cells, move as one without any central control? I am fascinated by how " +
-    "order emerges from simple interactions in living systems, and I explore this question with the tools of mathematics, " +
-    "statistics and computation.",
-    "My current research follows locusts on the march. By tracking every individual in a group, I use information theory to " +
-    "reveal who influences whom: the hidden web of causal interactions that holds a migrating swarm together. Then I zoom out. " +
-    "With particle image velocimetry (PIV), a technique borrowed from fluid dynamics, I treat the swarm as a flowing fluid and " +
-    "map its large-scale currents and vortices. By bringing these two views together, individuals and flows, I aim to uncover " +
-    "the principles behind active turbulence in collective migration.",
-    "Beyond living systems, I am drawn to the mathematics of waves. I study solitary waves and bifurcations in nonlinear " +
-    "equations of mathematical physics: waves that keep their shape as they travel, and the tipping points where their " +
-    "behaviour suddenly changes."
+    "How do simple interactions between individuals give rise to complex collective behaviour? I am interested in " +
+    "understanding the mathematical principles of self-organization in biological systems, using mathematics, statistics, " +
+    "and computational approaches.",
+    "My research investigates collective movement in animal groups, particularly fish and locusts. Using individual tracking " +
+    "and information theory, I study how individuals interact and influence one another to produce coordinated group behaviour. " +
+    "I also use particle image velocimetry (PIV), an approach from fluid dynamics, to characterize large-scale movement patterns " +
+    "and active turbulence in animal groups.",
+    "Alongside experimental research, I develop and investigate computational models and simulations of collective motion to " +
+    "understand how individual interactions generate emergent group dynamics. I am also interested in nonlinear mathematical " +
+    "physics, particularly nonlinear wave equations, solitary waves, and bifurcation analysis."
   ],
 
   interests: ["Collective behavior", "Information theory and causal inference", "Biophysics", "Fluid dynamics",
