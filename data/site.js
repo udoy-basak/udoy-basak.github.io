@@ -34,7 +34,7 @@ window.SITE = {
     "of nonlinear equations.",
 
   // Your name as it appears in author lists; it is shown in bold on the Publications page
-  highlightAuthor: "U. S. Basak",
+  highlightAuthor: "Udoy S. Basak",
 
   contact: {
     email: "udoy@pust.ac.bd",
@@ -47,10 +47,10 @@ window.SITE = {
 
   // Links in the footer and on the PI page. Leave "" to hide a link.
   links: {
-    scholar: "",   // EDIT: your Google Scholar profile URL
-    orcid: "",     // EDIT: your ORCID URL, e.g. https://orcid.org/0000-0000-0000-0000
+    scholar: "https://scholar.google.com/citations?user=0qT81zUAAAAJ&hl=en",
+    orcid: "https://orcid.org/0000-0001-8650-4581",
+    researchgate: "https://www.researchgate.net/profile/Udoy-Basak",
     github: "https://github.com/udoy-basak",
-    researchgate: "",
     linkedin: ""
   },
 
