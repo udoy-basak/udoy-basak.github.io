@@ -52,8 +52,9 @@
     }).join("");
     return '<a class="skip-link" href="#content">Skip to content</a>' +
       '<header class="site-header"><div class="wrap">' +
-      '<a class="brand" href="index.html"><span class="brand-name">' + esc(S.labName) + '</span>' +
-      '<span class="brand-sub">' + esc(S.institution) + "</span></a>" +
+      '<a class="brand" href="index.html"><span class="brand-name full">' + esc(S.labName) + '</span>' +
+      '<span class="brand-name short" aria-hidden="true">' + esc(S.labShortName || S.labName) + '</span>' +
+      '<span class="brand-sub">' + esc([S.labShortName, S.institutionShort || S.institution].filter(Boolean).join(" · ")) + "</span></a>" +
       '<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>' +
       '<nav class="nav" id="site-nav" aria-label="Main"><ul>' + items + "</ul></nav></div></header>";
   }
@@ -64,7 +65,7 @@
     });
     var email = S.contact && S.contact.email ? '<a href="mailto:' + esc(S.contact.email) + '">' + esc(S.contact.email) + "</a>" : "";
     return '<footer class="site-footer"><div class="wrap">' +
-      "<div>&copy; " + new Date().getFullYear() + " " + esc(S.labName) + " · " + esc(S.institution) + "</div>" +
+      "<div>&copy; " + new Date().getFullYear() + " " + esc(S.labName) + (S.labShortName ? " (" + esc(S.labShortName) + ")" : "") + " · " + esc(S.institution) + "</div>" +
       '<div class="foot-links">' + email + links + "</div></div></footer>";
   }
 
@@ -128,6 +129,7 @@
     var sel = PUBS.filter(function (p) { return p.selected; }).map(function (p, i) { return pubItem(p, "h" + i); }).join("");
     return '<section class="hero"><div class="wrap">' +
       "<h1>" + esc(S.labName) + "</h1>" +
+      (S.labShortName ? '<p class="short-name">' + esc(S.labShortName) + "</p>" : "") +
       '<p class="tagline">' + esc(S.tagline) + "</p>" +
       '<p class="mission">' + esc(S.mission) + "</p>" +
       '<p class="inst">Led by <a href="pi.html">' + esc(PI.name) + "</a> · " + esc(S.institution) + "</p>" +
@@ -311,7 +313,9 @@
   var page = document.body.getAttribute("data-page") || "home";
   var file = page === "home" ? "index.html" : page + ".html";
   var titles = { home: "", research: "Research", pi: PI.name || "PI", people: "People", publications: "Publications", news: "News and events", join: "Join us" };
-  document.title = (titles[page] ? titles[page] + " · " : "") + (S.labName || "Lab");
+  document.title = titles[page]
+    ? titles[page] + " · " + (S.labShortName || S.labName)
+    : (S.labName || "Lab") + (S.labShortName ? " (" + S.labShortName + ")" : "");
   $("site-header").outerHTML = header(file);
   $("content").innerHTML = pages[page] ? pages[page]() : "";
   $("site-footer").outerHTML = footer();

@@ -4,8 +4,14 @@
 //  Text marked "EDIT" is a placeholder that you should replace.
 // =====================================================================
 window.SITE = {
-  // EDIT: the lab's name as it should appear at the top of every page
-  labName: "Basak Lab",
+  // The lab's main name, shown large at the top of every page
+  labName: "Mathematical Biology & Complex Systems Lab",
+
+  // Second, short name shown under the main name
+  labShortName: "Basak Lab",
+
+  // Short form of the department, used in the page header
+  institutionShort: "Department of Mathematics, PUST",
 
   // One short line under the lab name
   tagline: "Collective behavior · Information theory · Nonlinear dynamics",
