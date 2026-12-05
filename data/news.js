@@ -53,6 +53,13 @@ window.NEWS = [
           "National Mathematics Conference 2022.",
     image: "assets/img/news/bms2023_best_oral_presentation.jpg",
     imageAlt: "Udoy S. Basak holding his certificate at the Bangladesh Mathematical Society National Mathematics Conference" },
+  { date: "2022-12-08", type: "event", title: "Talk at ICAMAS-2022, Calcutta Mathematical Society",
+    location: "Calcutta Mathematical Society, Kolkata, India (8–10 December 2022)",
+    text: "Presentation at the International Conference on Algebra, Mathematical Analysis and Simulation (ICAMAS-2022), " +
+          "organised by the Calcutta Mathematical Society. " +
+          "<a href=\"https://calmathsociety.co.in/\">Calcutta Mathematical Society</a>",
+    image: "assets/img/news/icamas2022_calcutta_math_society.jpg",
+    imageAlt: "Conference participants in front of the Calcutta Mathematical Society building at ICAMAS-2022" },
   { date: "2022-08-06", type: "news",  title: "Promoted to Associate Professor",
     text: "Udoy Basak became Associate Professor in the Department of Mathematics at Pabna University of Science and Technology." },
   { date: "2022-03-10", type: "news", title: "Press coverage: The Aggie on how individuals share information in a collective",

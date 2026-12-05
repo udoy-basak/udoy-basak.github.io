@@ -5,7 +5,7 @@
 
   var S = window.SITE || {}, PI = window.PI || {}, R = window.RESEARCH || [],
       P = window.PEOPLE || { current: [], alumni: [] }, PUBS = window.PUBLICATIONS || [], NEWS = window.NEWS || [],
-      BLOG = window.BLOG || [], TEACH = window.TEACHING || [];
+      BLOG = window.BLOG || [], TEACH = window.TEACHING || [], GALLERY = window.GALLERY || [];
 
   var NAV = [
     ["index.html", "Home"], ["research.html", "Research"], ["people.html", "People"],
@@ -89,6 +89,7 @@
     Object.keys(S.links || {}).forEach(function (k) {
       if (S.links[k]) links += '<a href="' + esc(S.links[k]) + '" rel="noopener">' + esc(LINK_NAMES[k] || k) + "</a>";
     });
+    links = '<a href="gallery.html">Photo gallery</a>' + links;
     var email = S.contact && S.contact.email ? '<a href="mailto:' + esc(S.contact.email) + '">' + esc(S.contact.email) + "</a>" : "";
     return '<footer class="site-footer"><div class="wrap">' +
       "<div>&copy; " + new Date().getFullYear() + " " + esc(S.labName) + (S.labShortName ? " (" + esc(S.labShortName) + ")" : "") + " · " + esc(S.institution) + "</div>" +
@@ -346,13 +347,27 @@
     var past = all.filter(function (n) { return isEvent(n) && !isUpcoming(n); });
     function list(items, cls) { return '<ul class="news-list ' + (cls || "") + '">' + items.map(newsItem).join("") + "</ul>"; }
     return head("News and events", "Papers, awards and announcements, and the talks and meetings we take part in.") +
-      '<div class="wrap section">' +
+      '<div class="wrap section"><p class="news-gallery-link"><a class="btn ghost" href="gallery.html">Photo gallery →</a></p>' +
       '<section class="ne-block"><h2>Upcoming events</h2>' +
         (upcoming.length ? list(upcoming, "events") : '<p class="muted">No upcoming events at the moment.</p>') + "</section>" +
       '<section class="ne-block"><h2>News</h2>' +
         (news.length ? list(news) : '<p class="muted">No news yet.</p>') + "</section>" +
       (past.length ? '<section class="ne-block"><h2>Past events</h2>' + list(past, "events past") + "</section>" : "") +
       "</div>";
+  };
+
+  // ---------- gallery ----------
+  // all photos attached to News items, plus extra photos from data/gallery.js, newest first
+  pages.gallery = function () {
+    var items = NEWS.filter(function (n) { return n.image; }).map(function (n) {
+      return { image: n.image, caption: n.title + (n.location ? " — " + n.location : ""), date: n.date };
+    }).concat(GALLERY.filter(function (g) { return g && g.image; }));
+    items.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+    return head("Gallery", "Conferences, talks, awards and lab life.") +
+      '<div class="wrap section">' + (items.length ? '<div class="gallery-grid">' + items.map(function (g) {
+        return '<figure class="gallery-item"><img class="zoomable" src="' + esc(g.image) + '" alt="' + esc(g.caption || "") + '" loading="lazy">' +
+          '<figcaption><span class="gallery-date">' + (g.date ? fmtDate(g.date) : "") + "</span>" + esc(g.caption || "") + "</figcaption></figure>";
+      }).join("") + "</div>" : '<p class="muted">Photos will appear here soon.</p>') + "</div>";
   };
 
   // ---------- teaching ----------
@@ -548,10 +563,10 @@
 
   // ---------- build ----------
   var page = document.body.getAttribute("data-page") || "home";
-  var file = page === "home" ? "index.html" : page === "post" ? "blog.html" : page + ".html";
+  var file = page === "home" ? "index.html" : page === "post" ? "blog.html" : page === "gallery" ? "news.html" : page + ".html";
   var currentPost = page === "post" ? findPost() : null;
   var titles = { home: "", research: "Research", pi: PI.name || "PI", people: "People", publications: "Publications", news: "News and events",
-                 blog: "Blog", post: currentPost ? currentPost.title : "Blog", teaching: "Teaching", join: "Join us" };
+                 blog: "Blog", post: currentPost ? currentPost.title : "Blog", teaching: "Teaching", gallery: "Gallery", join: "Join us" };
   document.title = titles[page]
     ? titles[page] + " · " + (S.labShortName || S.labName)
     : (S.labName || "Lab") + (S.labShortName ? " (" + S.labShortName + ")" : "");

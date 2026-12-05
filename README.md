@@ -121,6 +121,15 @@ The page groups papers by year, puts your name in bold (set in `site.js` → `hi
 
    Courses with `current: true` appear first, under "Current courses".
 
+### Photo gallery
+
+The Gallery page (linked from the News page and the footer) shows every photo attached to a News item automatically.
+To add other photos, upload them to `assets/img/gallery/` and add a line to `data/gallery.js`:
+
+```js
+{ image: "assets/img/gallery/lab_dinner.jpg", caption: "Lab dinner after the semester", date: "2027-01-20" },
+```
+
 ### Write a blog post
 
 1. **Write the post.** On GitHub, open the folder `blog/posts`, click **Add file → Create new file**,
