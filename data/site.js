@@ -74,31 +74,22 @@ window.SITE = {
   openings: [
     {
       title: "PhD positions",
-      text: "We are looking for motivated PhD candidates to work on collective behaviour and complex systems, " +
-            "combining mathematics, information theory and computation with data from real animal and cell groups.",
-      points: [
-        "Possible topics: causal interactions and information flow in animal groups, leadership, flow fields of collective motion, models of collective behaviour",
-        "Background in mathematics, physics, statistics, computer science or a related field",
-        "Programming experience (MATLAB, Python or C++) and an interest in biology",
-        "Candidates who want to apply for PhD scholarships or fellowships to work with us are encouraged to get in touch early"
-      ],
+      text: "Potential PhD candidates are advised to contact the PI.",
+      // "Possible funding" line (may contain links)
+      funding: "PUST Research and Technology Transfer Cell, or government fellowships such as the " +
+               "<a href=\"https://most.gov.bd/\">National Science and Technology (NST) Fellowship</a> (Ministry of Science and Technology) and the " +
+               "<a href=\"https://stft.gov.bd/\">Science and Technology Fellowship Trust</a>.",
       subject: "PhD application"
     },
     {
-      title: "MSc thesis projects",
-      text: "MSc students can do their thesis on a focused research question in one of our topics, " +
-            "with the possibility of continuing to a publication.",
-      points: [
-        "Information-theoretic analysis of trajectories (e.g. transfer entropy, leader–follower relations)",
-        "Simulation of collective motion models (e.g. Vicsek-type models)",
-        "Nonlinear waves and solitons in mathematical physics",
-        "Programming experience is helpful but not required; we help you learn"
-      ],
+      title: "MSc thesis",
+      text: "Potential MSc candidates are advised to contact the PI.",
+      funding: "PUST Research and Technology Transfer Cell, or the government " +
+               "<a href=\"https://most.gov.bd/\">National Science and Technology (NST) Fellowship</a> (Ministry of Science and Technology).",
       subject: "MSc thesis"
     }
   ],
   howToApply:
-    "Send an email with a short note about your interests, your CV, and your transcripts. " +
-    "Please use the subject line shown for the position (for example \"PhD application\").",
+    "Email the PI with a short note about your interests, your CV and your transcripts.",
   joinContactNote: "Happy to answer questions about positions, projects or collaborations."
 };

@@ -483,6 +483,7 @@
       ? '<div class="openings">' + S.openings.map(function (o) {
           return '<article class="opening"><h2>' + esc(o.title) + "</h2><p>" + o.text + "</p>" +
             ((o.points || []).length ? '<ul class="opening-points">' + o.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" : "") +
+            (o.funding ? '<p class="opening-funding"><strong>Possible funding:</strong> ' + o.funding + "</p>" : "") +
             (c.email ? '<p class="opening-apply"><a class="btn" href="' + mailto(o.subject) + '">Apply by email</a>' +
               (o.subject ? '<span class="muted small">Subject: “' + esc(o.subject) + "”</span>" : "") + "</p>" : "") +
             "</article>";
