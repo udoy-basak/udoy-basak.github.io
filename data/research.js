@@ -9,7 +9,7 @@ window.RESEARCH = [
     title: "Causal Interaction in Collective Behaviour",
     image: "assets/img/research/flock.svg",
     home: true,
-    summary: "Who influences whom in a migrating swarm?",
+    summary: "How do individual interactions give rise to coordinated group movement?",
     text: "We track individual locusts and use information-theoretic measures such as transfer entropy to infer the " +
           "causal interactions that drive collective migration: who responds to whom, over what distance and on what time scale."
   },
