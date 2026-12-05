@@ -1,8 +1,15 @@
 // =====================================================================
-//  NEWS AND EVENTS  —  newest first is not required; the site sorts by date.
-//  date: "YYYY-MM-DD", "YYYY-MM" or "YYYY"
-//  type: "news" or "event"
+//  NEWS AND EVENTS  —  the order here does not matter; the site sorts by date.
+//  date    : "YYYY-MM-DD", "YYYY-MM" or "YYYY"
+//  type    : "news"  -> shown under News (papers, awards, announcements)
+//            "event" -> talks, conferences, workshops. Shown under "Upcoming events"
+//                       until the date has passed, then under "Past events".
+//  location: optional, for events, e.g. "Hokkaido University, Sapporo, Japan"
 //  text may contain simple HTML such as <a href="...">link</a>.
+//
+//  Example event:
+//  { date: "2027-03-20", type: "event", title: "Invited talk at ...",
+//    location: "City, Country", text: "Title of the talk." },
 // =====================================================================
 window.NEWS = [
   { date: "2026-12", type: "news",  title: "Our lab website is online",

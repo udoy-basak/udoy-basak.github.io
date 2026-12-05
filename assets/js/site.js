@@ -58,9 +58,14 @@
   }
   function newsItem(n) {
     return '<li><div class="news-date">' + fmtDate(n.date) + "</div><div>" +
-      '<div class="news-title">' + esc(n.title) + (n.type === "event" ? '<span class="tag event">Event</span>' : "") + "</div>" +
+      '<div class="news-title">' + esc(n.title) + "</div>" +
+      (n.location ? '<div class="news-where">' + esc(n.location) + "</div>" : "") +
       (n.text ? '<div class="muted">' + n.text + "</div>" : "") + "</div></li>";
   }
+  function isEvent(n) { return n.type === "event"; }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  // an event is upcoming if its date (YYYY, YYYY-MM or YYYY-MM-DD) is not yet over
+  function isUpcoming(n) { var d = String(n.date || ""), t = today(); return d >= t.slice(0, d.length); }
 
   // ---------- header & footer ----------
   function header(active) {
@@ -149,7 +154,7 @@
         '<img class="thumb" src="' + esc(r.image) + '" alt="">' +
         '<div class="card-body"><h3>' + esc(r.title) + '</h3><p class="muted small">' + esc(r.summary) + "</p></div></a>";
     }).join("");
-    var news = sortedNews().slice(0, 4).map(newsItem).join("");
+    var news = sortedNews().filter(function (n) { return !isEvent(n); }).slice(0, 4).map(newsItem).join("");
     var sel = PUBS.filter(function (p) { return p.selected; }).map(function (p, i) { return pubItem(p, "h" + i); }).join("");
     return '<section class="hero"><div class="wrap">' +
       '<div class="hero-title">' +
@@ -330,13 +335,19 @@
   };
 
   pages.news = function () {
-    return head("News and events", "Papers, talks, awards and lab life.") +
-      '<div class="wrap section"><div class="filter-bar" role="group" aria-label="Filter">' +
-      '<button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="news" aria-pressed="false">News</button>' +
-      '<button class="chip" data-f="event" aria-pressed="false">Events</button></div>' +
-      '<ul class="news-list" id="news-list">' + sortedNews().map(function (n) {
-        return newsItem(n).replace("<li>", '<li data-type="' + esc(n.type || "news") + '">');
-      }).join("") + "</ul></div>";
+    var all = sortedNews();
+    var news = all.filter(function (n) { return !isEvent(n); });
+    var upcoming = all.filter(function (n) { return isEvent(n) && isUpcoming(n); }).reverse();   // soonest first
+    var past = all.filter(function (n) { return isEvent(n) && !isUpcoming(n); });
+    function list(items, cls) { return '<ul class="news-list ' + (cls || "") + '">' + items.map(newsItem).join("") + "</ul>"; }
+    return head("News and events", "Papers, awards and announcements, and the talks and meetings we take part in.") +
+      '<div class="wrap section">' +
+      '<section class="ne-block"><h2>Upcoming events</h2>' +
+        (upcoming.length ? list(upcoming, "events") : '<p class="muted">No upcoming events at the moment.</p>') + "</section>" +
+      '<section class="ne-block"><h2>News</h2>' +
+        (news.length ? list(news) : '<p class="muted">No news yet.</p>') + "</section>" +
+      (past.length ? '<section class="ne-block"><h2>Past events</h2>' + list(past, "events past") + "</section>" : "") +
+      "</div>";
   };
 
   // ---------- teaching ----------
