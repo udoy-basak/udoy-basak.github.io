@@ -23,7 +23,7 @@ Live address (once published): https://udoy-basak.github.io/
 2. Click the `data` folder, then the file you want (e.g. `news.js`).
 3. Click the **pencil icon** (Edit this file), make the change.
 4. Click **Commit changes…** → **Commit changes**.
-5. Wait 1–2 minutes and refresh https://udoy-basak.github.io/ .
+5. Wait 1–2 minutes and refresh https://udoy-basak.github.io/ . If you still see the old version, press **Ctrl+F5** (browsers keep an old copy for up to 10 minutes).
 
 To add a photo or PDF: open the folder (e.g. `assets/img/people`), click **Add file → Upload files**, drag the file in, and click **Commit changes**. Then write its path in the data file, e.g. `photo: "assets/img/people/jane.jpg"`.
 
