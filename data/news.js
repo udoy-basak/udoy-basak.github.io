@@ -73,6 +73,11 @@ window.NEWS = [
           "<a href=\"https://doi.org/10.1126/sciadv.abj1720\">Read the paper</a>" },
   { date: "2021-03-08", type: "event", title: "Talk at the Hokkaido–Tohoku Joint Meeting of Biophysics",
     text: "Inferring domain of interactions among a Dictyostelium discoideum colony from the ensembles of trajectories of cells." },
+  { date: "2019-10-10", type: "event", title: "Talk at Hiroshima University",
+    location: "Hiroshima University, Japan",
+    text: "Presented our research on detecting leaders in collectively moving groups using information flow.",
+    image: "assets/img/news/hiroshima2019_talk.jpg",
+    imageAlt: "Udoy S. Basak presenting research on leaders and information flow at Hiroshima University" },
   { date: "2020-07-09", type: "news", title: "Paper in Physical Review E",
     text: "<em>Inferring domain of interactions among particles from ensemble of trajectories</em>, by Udoy S. Basak, Sulimon Sattari, " +
           "Kazuki Horikawa and Tamiki Komatsuzaki, is published in <em>Physical Review E</em> 102, 012404. " +
