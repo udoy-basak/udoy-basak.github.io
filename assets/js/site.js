@@ -9,7 +9,7 @@
 
   var NAV = [
     ["index.html", "Home"], ["research.html", "Research"], ["people.html", "People"],
-    ["publications.html", "Publications"], ["teaching.html", "Teaching"], ["news.html", "News"], ["blog.html", "Blog"], ["join.html", "Join us"]
+    ["publications.html", "Publications"], ["teaching.html", "Teaching"], ["news.html", "News"], ["gallery.html", "Gallery"], ["blog.html", "Blog"], ["join.html", "Join us"]
   ];
   var LINK_NAMES = { scholar: "Google Scholar", orcid: "ORCID", github: "GitHub", researchgate: "ResearchGate", linkedin: "LinkedIn", website: "Website" };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -563,7 +563,7 @@
 
   // ---------- build ----------
   var page = document.body.getAttribute("data-page") || "home";
-  var file = page === "home" ? "index.html" : page === "post" ? "blog.html" : page === "gallery" ? "news.html" : page + ".html";
+  var file = page === "home" ? "index.html" : page === "post" ? "blog.html" : page + ".html";
   var currentPost = page === "post" ? findPost() : null;
   var titles = { home: "", research: "Research", pi: PI.name || "PI", people: "People", publications: "Publications", news: "News and events",
                  blog: "Blog", post: currentPost ? currentPost.title : "Blog", teaching: "Teaching", gallery: "Gallery", join: "Join us" };
