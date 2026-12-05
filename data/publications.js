@@ -53,7 +53,7 @@ window.PUBLICATIONS = [
     journal: "Scientific Reports",
     year: 2025, volume: "15", number: "1", pages: "21610",
     doi: "10.1038/s41598-025-04436-z",
-    pdf: "assets/pdf/Mohiuddin2025_SciRep.pdf", code: "", status: "published", selected: true
+    pdf: "assets/pdf/Mohiuddin2025_SciRep.pdf", code: "", status: "published"
   },
   {
     title: "Dynamic behavior of optical self-control soliton in a liquid crystal model",
@@ -149,7 +149,7 @@ window.PUBLICATIONS = [
     journal: "Physical Review E",
     year: 2020, volume: "102", number: "1", pages: "012404",
     doi: "10.1103/physreve.102.012404",
-    pdf: "", code: "", status: "published"
+    pdf: "", code: "", status: "published", selected: true
   },
   {
     title: "Mathematical analysis of an HIV/AIDS epidemic model",

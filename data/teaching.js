@@ -29,4 +29,18 @@ window.TEACHING = [
   //     { title: "Lecture 2: First-order equations", file: "teaching/MATH2201/lecture02.pdf" }
   //   ]
   // },
+  {
+    code: "VTK",
+    title: "Collective Animal Behaviour",
+    level: "MSc course, University of Konstanz and Max Planck Institute of Animal Behavior",
+    semester: "Winter semester 2026–27",
+    current: false,
+    description: "Guest lecture (week of 2 November 2026): Information Theory in Collective Motion — quantifying interaction in moving groups, " +
+                 "from correlation and Granger causality to entropy, mutual information, time-delayed mutual information and transfer entropy.",
+    syllabus: "",
+    notes: [
+      { title: "Information Theory in Collective Motion: Quantifying Interaction in Moving Groups (slides)",
+        file: "teaching/VTK2026/Basak_Information_Theory_in_Collective_Motion.pdf" }
+    ]
+  },
 ];
