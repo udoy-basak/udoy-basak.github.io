@@ -5,7 +5,7 @@
 window.PI = {
   name: "Udoy Sankar Basak, PhD",
   title: "Associate Professor, Department of Mathematics",
-  affiliation: "Pabna University of Science and Technology (PUST), Pabna, Bangladesh",
+  affiliation: "Pabna University of Science and Technology, Pabna, Bangladesh",
 
   // Photo: put a file in assets/img/people/ and write its path here,
   // e.g. "assets/img/people/udoy.jpg". A web address also works.

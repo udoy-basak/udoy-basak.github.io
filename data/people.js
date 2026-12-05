@@ -99,7 +99,7 @@ window.PEOPLE = {
       role: "Bachelor thesis student",
       supervisor: "Udoy S. Basak",
       coSupervisor: "",
-      now: "Master's student, PUST"
+      now: "Master's student, Pabna University of Science and Technology"
     },
     {
       name: "Md. Farhad Hossain",

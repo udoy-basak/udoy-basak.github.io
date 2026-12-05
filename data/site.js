@@ -15,12 +15,12 @@ window.SITE = {
   logo: "assets/img/logo.svg",
 
   // Short form of the department, used in the page header
-  institutionShort: "Department of Mathematics, PUST",
+  institutionShort: "Department of Mathematics, Pabna University of Science and Technology",
 
   // One short line under the lab name
   tagline: "Collective Behaviour · Mathematical Biology · Complex Systems · Information Theory · Nonlinear Dynamics",
 
-  institution: "Department of Mathematics, Pabna University of Science and Technology (PUST)",
+  institution: "Department of Mathematics, Pabna University of Science and Technology",
 
   // The one-paragraph mission shown on the home page
     mission:

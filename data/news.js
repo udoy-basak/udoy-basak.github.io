@@ -11,7 +11,7 @@ window.NEWS = [
     text: "Comparison of particle image velocimetry and the underlying agent dynamics in collectively moving self-propelled particles. " +
           "<a href=\"https://doi.org/10.1038/s41598-023-39635-z\">Read the paper</a>." },
   { date: "2022-08-06", type: "news",  title: "Promoted to Associate Professor",
-    text: "Udoy Basak became Associate Professor in the Department of Mathematics at PUST." },
+    text: "Udoy Basak became Associate Professor in the Department of Mathematics at Pabna University of Science and Technology." },
   { date: "2022", type: "news",  title: "Paper in Science Advances",
     text: "Modes of information flow in collective cohesion. <a href=\"https://doi.org/10.1126/sciadv.abj1720\">Read the paper</a>." },
   { date: "2021-03-08", type: "event", title: "Talk at the Hokkaido–Tohoku Joint Meeting of Biophysics",
