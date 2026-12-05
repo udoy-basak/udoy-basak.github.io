@@ -196,7 +196,7 @@
     }
     function simple(list) { return "<ul>" + (list || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
     var photo = PI.photo
-      ? '<img class="pi-photo" src="' + esc(PI.photo) + '" alt="Portrait of ' + esc(PI.name) + '" onerror="this.outerHTML=\'<div class=&quot;pi-photo avatar initials&quot;>' + esc(initials(PI.name)) + '</div>\'">'
+      ? '<img class="pi-photo zoomable" src="' + esc(PI.photo) + '" alt="Portrait of ' + esc(PI.name) + '" onerror="this.outerHTML=\'<div class=&quot;pi-photo avatar initials&quot;>' + esc(initials(PI.name)) + '</div>\'">'
       : '<div class="pi-photo avatar initials">' + esc(initials(PI.name)) + "</div>";
     var cvDetails =
       "<h3>Research interests</h3><ul class=\"pill-list\">" + (PI.interests || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
@@ -216,7 +216,7 @@
 
   function personCard(m) {
     var img = m.photo
-      ? '<img class="avatar" src="' + esc(m.photo) + '" alt="Photo of ' + esc(m.name) + '" onerror="this.outerHTML=\'<div class=&quot;avatar initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(m.name)) + '</div>\'">'
+      ? '<img class="avatar zoomable" src="' + esc(m.photo) + '" alt="Photo of ' + esc(m.name) + '" onerror="this.outerHTML=\'<div class=&quot;avatar initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(m.name)) + '</div>\'">'
       : '<div class="avatar initials" aria-hidden="true">' + esc(initials(m.name)) + "</div>";
     var links = Object.assign({}, m.links || {});
     var l = Object.keys(links).filter(function (k) { return links[k]; }).map(function (k) {
@@ -232,7 +232,7 @@
     function alumPhoto(a) {
       var ini = '<span class="alum-photo initials" aria-hidden="true">' + esc(initials(a.name)) + "</span>";
       return a.photo
-        ? '<img class="alum-photo" src="' + esc(a.photo) + '" alt="Photo of ' + esc(a.name) + '" onerror="this.outerHTML=\'<span class=&quot;alum-photo initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(a.name)) + '</span>\'">'
+        ? '<img class="alum-photo zoomable" src="' + esc(a.photo) + '" alt="Photo of ' + esc(a.name) + '" onerror="this.outerHTML=\'<span class=&quot;alum-photo initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(a.name)) + '</span>\'">'
         : ini;
     }
     var alumni = (P.alumni || []).length
@@ -313,7 +313,21 @@
       t.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
+    // click a photo to see the whole image; click again or press Esc to close
+    function closeLightbox() { var lb = document.querySelector(".lightbox"); if (lb) lb.remove(); }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
     document.addEventListener("click", function (e) {
+      var z = e.target.closest("img.zoomable");
+      if (z) {
+        var lb = document.createElement("div");
+        lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", z.alt || "Photo");
+        lb.innerHTML = '<button class="lb-close" aria-label="Close">&times;</button><img src="' + esc(z.getAttribute("src")) + '" alt="' + esc(z.alt) + '">' +
+          '<div class="lb-cap">' + esc((z.alt || "").replace(/^(Photo|Portrait) of /, "")) + "</div>";
+        lb.addEventListener("click", closeLightbox);
+        document.body.appendChild(lb);
+        lb.querySelector(".lb-close").focus();
+        return;
+      }
       var b = e.target.closest(".bib-btn");
       if (b) {
         var box = $(b.getAttribute("aria-controls"));

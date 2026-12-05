@@ -149,9 +149,17 @@ p { margin: 0 0 1em; }
 .alumni th, .alumni td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .alumni th { font-weight: 600; color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
 .alumni td { vertical-align: middle; }
-.alum-photo-cell { width: 64px; }
-.alum-photo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block; background: var(--accent-soft); }
-.alum-photo.initials { display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 600; color: var(--accent); font-size: 1.1rem; }
+.alumni .alum-photo-cell { width: 108px; min-width: 108px; }
+.alum-photo { max-width: none; flex: none; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; display: block; background: var(--accent-soft); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.alum-photo.initials { display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 600; color: var(--accent); font-size: 1.6rem; }
+
+/* click a photo to see the whole image */
+img.zoomable { cursor: zoom-in; transition: transform .15s ease; }
+img.zoomable:hover { transform: scale(1.04); }
+.lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(10, 20, 24, .86); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+.lightbox img { max-width: min(92vw, 900px); max-height: 86vh; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.5); background: #fff; }
+.lightbox .lb-cap { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #fff; font-size: .95rem; }
+.lightbox .lb-close { position: absolute; top: 14px; right: 18px; background: none; border: 0; color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ----- PI page ----- */
@@ -242,7 +250,8 @@ p { margin: 0 0 1em; }
   .news-list li, .timeline li { grid-template-columns: 1fr; gap: 2px; }
   .alumni thead { display: none; }
   .alumni tbody, .alumni tr { display: block; }
-  .alumni tr { position: relative; border-bottom: 1px solid var(--line); padding: 12px 0 12px 68px; min-height: 76px; }
+  .alumni tr { position: relative; border-bottom: 1px solid var(--line); padding: 12px 0 12px 92px; min-height: 100px; }
+  .alum-photo { width: 76px; height: 76px; }
   .alumni td { display: block; border: 0; padding: 1px 0; }
   .alumni td:empty { display: none; }
   .alumni .alum-photo-cell { position: absolute; left: 0; top: 12px; width: auto; padding: 0; }

@@ -37,7 +37,7 @@ window.PEOPLE = {
       photo: "assets/img/people/sadia_islam.jpeg",
       roll: "180325",
       session: "2017–18",
-      role: "Honours project student",
+      role: "Bachelor thesis student",
       now: ""
     }
   ]
