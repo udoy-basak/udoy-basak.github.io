@@ -97,8 +97,8 @@ window.PEOPLE = {
       now: ""
     },
     {
-      name: "Maisha Tasfia",
-      photo: "assets/img/people/maisha_tasfia.jpg",
+      name: "Misha Tasfia",
+      photo: "assets/img/people/misha_tasfia.jpeg",
       roll: "190329",
       session: "2018–19",
       role: "Bachelor thesis student",
