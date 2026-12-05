@@ -5,11 +5,11 @@
 
   var S = window.SITE || {}, PI = window.PI || {}, R = window.RESEARCH || [],
       P = window.PEOPLE || { current: [], alumni: [] }, PUBS = window.PUBLICATIONS || [], NEWS = window.NEWS || [],
-      BLOG = window.BLOG || [];
+      BLOG = window.BLOG || [], TEACH = window.TEACHING || [];
 
   var NAV = [
     ["index.html", "Home"], ["research.html", "Research"], ["people.html", "People"],
-    ["publications.html", "Publications"], ["news.html", "News"], ["blog.html", "Blog"], ["join.html", "Join us"]
+    ["publications.html", "Publications"], ["teaching.html", "Teaching"], ["news.html", "News"], ["blog.html", "Blog"], ["join.html", "Join us"]
   ];
   var LINK_NAMES = { scholar: "Google Scholar", orcid: "ORCID", github: "GitHub", researchgate: "ResearchGate", linkedin: "LinkedIn", website: "Website" };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -339,6 +339,32 @@
       }).join("") + "</ul></div>";
   };
 
+  // ---------- teaching ----------
+  pages.teaching = function () {
+    function course(c) {
+      var notes = (c.notes || []).filter(function (n) { return n && n.file; });
+      return '<article class="course">' +
+        '<div class="course-head"><span class="course-code">' + esc(c.code || "") + "</span>" +
+        (c.current ? '<span class="tag">Current</span>' : "") + "</div>" +
+        "<h3>" + esc(c.title || "") + "</h3>" +
+        '<p class="course-meta">' + esc([c.level, c.semester].filter(Boolean).join(" · ")) + "</p>" +
+        (c.description ? "<p>" + esc(c.description) + "</p>" : "") +
+        (c.syllabus ? '<p><a class="btn ghost small-btn" href="' + esc(c.syllabus) + '" rel="noopener">Syllabus</a></p>' : "") +
+        (notes.length ? '<h4>Lecture notes</h4><ol class="notes-list">' + notes.map(function (n) {
+          return '<li><a href="' + esc(n.file) + '" rel="noopener">' + esc(n.title || n.file) + "</a>" +
+            (/\.pdf($|\?)/i.test(n.file) ? ' <span class="file-tag">PDF</span>' : "") + "</li>";
+        }).join("") + "</ol>" : "") +
+        "</article>";
+    }
+    var cur = TEACH.filter(function (c) { return c.current; }), past = TEACH.filter(function (c) { return !c.current; });
+    var body = !TEACH.length
+      ? '<p class="muted">Course information and lecture notes will appear here soon.</p>'
+      : (cur.length ? "<h2>Current courses</h2><div class=\"course-grid\">" + cur.map(course).join("") + "</div>" : "") +
+        (past.length ? "<h2>" + (cur.length ? "Previous courses" : "Courses") + "</h2><div class=\"course-grid\">" + past.map(course).join("") + "</div>" : "");
+    return head("Teaching", "Courses taught by " + esc(PI.name || "") + ", with lecture notes and course materials.") +
+      '<div class="wrap section">' + body + "</div>";
+  };
+
   // ---------- blog ----------
   // A small Markdown reader for blog posts: headings (#), paragraphs, **bold**, *italic*,
   // `code`, [links](url), ![images](url), lists (- or 1.), > quotes, ``` code blocks ```, ---
@@ -509,7 +535,7 @@
   var file = page === "home" ? "index.html" : page === "post" ? "blog.html" : page + ".html";
   var currentPost = page === "post" ? findPost() : null;
   var titles = { home: "", research: "Research", pi: PI.name || "PI", people: "People", publications: "Publications", news: "News and events",
-                 blog: "Blog", post: currentPost ? currentPost.title : "Blog", join: "Join us" };
+                 blog: "Blog", post: currentPost ? currentPost.title : "Blog", teaching: "Teaching", join: "Join us" };
   document.title = titles[page]
     ? titles[page] + " · " + (S.labShortName || S.labName)
     : (S.labName || "Lab") + (S.labShortName ? " (" + S.labShortName + ")" : "");

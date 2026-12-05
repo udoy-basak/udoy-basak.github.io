@@ -45,7 +45,12 @@ p { margin: 0 0 1em; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; }
 .brand { text-decoration: none; color: var(--text); display: flex; align-items: center; gap: 12px; line-height: 1.2; }
 .brand-logo { width: 46px; height: 46px; flex: none; }
-.brand-text { display: flex; flex-direction: column; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+@media (min-width: 1181px) {
+  .brand-name.full { white-space: nowrap; }
+  .brand-sub { max-width: 27rem; line-height: 1.3; }
+  .nav a { padding: 6px 9px; }
+}
 .brand-name { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--accent-dark); }
 .brand-sub { font-size: .78rem; color: var(--muted); }
 .brand-name.short { display: none; }
@@ -152,6 +157,19 @@ p { margin: 0 0 1em; }
 .alum-group { font-size: 1.15rem; color: var(--accent-dark); margin: 1.6em 0 .3em; padding-bottom: 4px; border-bottom: 2px solid var(--accent-soft); }
 .table-scroll { overflow-x: auto; margin-bottom: 8px; }
 .join-line { margin: 18px 0 0; color: var(--muted); }
+
+/* ----- Teaching ----- */
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.course { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; background: #fff; }
+.course-head { display: flex; align-items: center; gap: 8px; }
+.course-code { font-weight: 700; color: var(--accent); font-size: .9rem; letter-spacing: .03em; }
+.course h3 { margin: .25em 0 .2em; }
+.course-meta { color: var(--muted); font-size: .9rem; margin-bottom: .6em; }
+.course h4 { font-size: .95rem; margin: 1em 0 .4em; color: var(--accent-dark); font-family: var(--sans); }
+.notes-list { margin: 0; padding-left: 1.3em; font-size: .95rem; }
+.notes-list li { padding: 2px 0; }
+.file-tag { font-size: .68rem; font-weight: 700; color: #b03a2e; border: 1px solid #e3b6b0; border-radius: 4px; padding: 0 5px; vertical-align: 1px; }
+.small-btn { padding: 5px 12px; font-size: .85rem; margin: 0; }
 
 /* ----- Blog ----- */
 .blog-list { display: grid; gap: 4px; max-width: 820px; margin-top: 26px; }

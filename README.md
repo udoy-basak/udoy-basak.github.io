@@ -97,6 +97,30 @@ The page groups papers by year, puts your name in bold (set in `site.js` → `hi
 - `selected: true` also shows the paper on the home page
 - `bibtex: "..."` lets you paste your own BibTeX instead of the automatic one
 
+### Add a course and lecture notes (Teaching page)
+
+1. Upload the PDFs: open the folder `teaching` on GitHub, click **Add file → Upload files**,
+   drag the PDFs in, and click **Commit changes**. Use one folder per course, e.g. `teaching/MATH2201/`.
+2. In `data/teaching.js`, copy the example block (remove the `//` at the start of its lines) and edit it:
+
+   ```js
+   {
+     code: "MATH 2201",
+     title: "Ordinary Differential Equations",
+     level: "Undergraduate, 2nd year",
+     semester: "Spring 2027",
+     current: true,
+     description: "One or two sentences about the course.",
+     syllabus: "teaching/MATH2201/syllabus.pdf",
+     notes: [
+       { title: "Lecture 1: Introduction", file: "teaching/MATH2201/lecture01.pdf" },
+       { title: "Lecture 2: First-order equations", file: "teaching/MATH2201/lecture02.pdf" }
+     ]
+   },
+   ```
+
+   Courses with `current: true` appear first, under "Current courses".
+
 ### Write a blog post
 
 1. **Write the post.** On GitHub, open the folder `blog/posts`, click **Add file → Create new file**,
