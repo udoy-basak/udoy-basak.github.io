@@ -34,7 +34,7 @@ window.PEOPLE = {
     //   now    : where the person went next ("" leaves it empty)
     {
       name: "Sadia Islam",
-      photo: "assets/img/people/sadia_islam.jpg",
+      photo: "assets/img/people/sadia_islam.jpeg",
       roll: "180325",
       session: "2017–18",
       role: "Honours project student",
