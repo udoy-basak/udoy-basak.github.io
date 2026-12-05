@@ -35,8 +35,7 @@ window.TEACHING = [
     level: "MSc course, University of Konstanz and Max Planck Institute of Animal Behavior",
     semester: "Winter semester 2026–27",
     current: false,
-    description: "Guest lecture (week of 2 November 2026): Information Theory in Collective Motion — quantifying interaction in moving groups, " +
-                 "from correlation and Granger causality to entropy, mutual information, time-delayed mutual information and transfer entropy.",
+    description: "Guest lecture (week of 2 November 2026): Information Theory in Collective Motion.",
     syllabus: "",
     notes: [
       { title: "Information Theory in Collective Motion: Quantifying Interaction in Moving Groups (slides)",
