@@ -22,6 +22,10 @@ window.NEWS = [
           "<a href=\"https://ants2026.org/\">ANTS 2026</a>",
     image: "assets/img/news/ants2026_best_paper.png",
     imageAlt: "Udoy S. Basak receiving the ANTS 2026 Best Paper Award certificate" },
+  { date: "2026-07-13", type: "event", title: "Talk at the CASCB Seminar Series: ANTS Conference recap",
+    location: "Centre for the Advanced Study of Collective Behaviour, University of Konstanz, Germany",
+    text: "Udoy Basak, Liang Li and Heiko Hamann presented their talks from ANTS 2026, including the Best Paper Award–winning work. " +
+          "<a href=\"https://www.exc.uni-konstanz.de/collective-behaviour/news-and-events/events/events-detail/event/ants-conference-recap/\">Event details</a>" },
   { date: "2025-09-24", type: "event", title: "Talk at the Scyphy seminar: Decoding Collective Migration with Information Theory",
     location: "University of Konstanz, Germany",
     text: "An introduction to information-theoretic measures, from Shannon entropy to transfer entropy, and their use in " +
