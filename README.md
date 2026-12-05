@@ -17,6 +17,18 @@ Live address (once published): https://udoy-basak.github.io/
 | News | `data/news.js` |
 | Join us + contact | `data/site.js` |
 
+## Editing from any computer (no installs)
+
+1. Go to https://github.com/udoy-basak/udoy-basak.github.io and sign in.
+2. Click the `data` folder, then the file you want (e.g. `news.js`).
+3. Click the **pencil icon** (Edit this file), make the change.
+4. Click **Commit changes…** → **Commit changes**.
+5. Wait 1–2 minutes and refresh https://udoy-basak.github.io/ .
+
+To add a photo or PDF: open the folder (e.g. `assets/img/people`), click **Add file → Upload files**, drag the file in, and click **Commit changes**. Then write its path in the data file, e.g. `photo: "assets/img/people/jane.jpg"`.
+
+If a page turns blank after an edit, open the **Actions** tab to confirm it published, then check the file you edited for a missing comma or quote. You can undo any change from the file's **History**.
+
 ## How to edit
 
 Open a file in `data/` with any text editor (Notepad works; VS Code is nicer), change the text between the quotes, and save.
