@@ -6,7 +6,9 @@
   <title>Lab</title>
   <meta name="description" content="Research lab website: collective behavior, information theory and nonlinear dynamics.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- "?v=" + time makes browsers always fetch the newest version -->
+  <script>document.write('<link rel="stylesheet" href="assets/css/style.css?v=' + Date.now() + '">');</script>
+  <noscript><link rel="stylesheet" href="assets/css/style.css"></noscript>
 </head>
 <body data-page="people">
   <div id="site-header"></div>
@@ -16,12 +18,16 @@
   <div id="site-footer"></div>
 
   <!-- Content lives in the data/ folder. Edit those files, not this one. -->
-  <script src="data/site.js"></script>
-  <script src="data/pi.js"></script>
-  <script src="data/research.js"></script>
-  <script src="data/people.js"></script>
-  <script src="data/publications.js"></script>
-  <script src="data/news.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      var v = Date.now();
+      ["data/site.js", "data/pi.js", "data/research.js", "data/people.js",
+       "data/publications.js", "data/news.js", "assets/js/site.js"].forEach(function (f) {
+        var s = document.createElement("script");
+        s.src = f + "?v=" + v; s.async = false;
+        document.body.appendChild(s);
+      });
+    })();
+  </script>
 </body>
 </html>
