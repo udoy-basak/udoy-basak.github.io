@@ -5,6 +5,7 @@
 //            "event" -> talks, conferences, workshops. Shown under "Upcoming events"
 //                       until the date has passed, then under "Past events".
 //  location: optional, for events, e.g. "Hokkaido University, Sapporo, Japan"
+//  image   : optional photo, e.g. "assets/img/news/photo.jpg" (click to enlarge)
 //  text may contain simple HTML such as <a href="...">link</a>.
 //
 //  Example event:
@@ -12,6 +13,20 @@
 //    location: "City, Country", text: "Title of the talk." },
 // =====================================================================
 window.NEWS = [
+  { date: "2026-06", type: "news", title: "Best Paper Award at ANTS 2026",
+    text: "Our paper <em>Decoding Spatial and Temporal Influence in Collective Behavior Using Information Theory</em> " +
+          "(Udoy S. Basak, Sulimon Sattari, Iacopo Hachen, Iain D. Couzin, Liang Li) won the Best Paper Award at " +
+          "ANTS 2026, the 15th International Conference on Swarm Intelligence, held in Darmstadt, Germany, on 8–10 June 2026. " +
+          "<a href=\"https://www.exc.uni-konstanz.de/collective-behaviour/news-and-events/news/details/konstanz-collective-behaviour-research-takes-centre-stage-at-ants-2026-and-wins-best-paper/\">Read the news</a> · " +
+          "<a href=\"https://doi.org/10.1007/978-3-032-26123-6_8\">Read the paper</a> · " +
+          "<a href=\"https://ants2026.org/\">ANTS 2026</a>",
+    image: "assets/img/news/ants2026_best_paper.png",
+    imageAlt: "Udoy S. Basak receiving the ANTS 2026 Best Paper Award certificate" },
+  { date: "2025-09-24", type: "event", title: "Talk at the Scyphy seminar: Decoding Collective Migration with Information Theory",
+    location: "University of Konstanz, Germany",
+    text: "An introduction to information-theoretic measures, from Shannon entropy to transfer entropy, and their use in " +
+          "detecting interactions, leader–follower dynamics and information flow in collective animal behaviour. " +
+          "<a href=\"https://www.geschichte.uni-konstanz.de/en/research/koenig/news-1/translate-to-englisch-veranstaltungen/translate-to-englisch-kalender-detail/event/scyphy-seminar-decoding-collective-migration-with-information-theory/\">Seminar details</a>" },
   { date: "2026-12", type: "news",  title: "Our lab website is online",
     text: "News, people and publications will be posted here." },
   { date: "2023", type: "news",  title: "Paper in Scientific Reports",

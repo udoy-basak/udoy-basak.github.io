@@ -60,7 +60,9 @@
     return '<li><div class="news-date">' + fmtDate(n.date) + "</div><div>" +
       '<div class="news-title">' + esc(n.title) + "</div>" +
       (n.location ? '<div class="news-where">' + esc(n.location) + "</div>" : "") +
-      (n.text ? '<div class="muted">' + n.text + "</div>" : "") + "</div></li>";
+      (n.text ? '<div class="muted">' + n.text + "</div>" : "") +
+      (n.image ? '<img class="news-img zoomable" src="' + esc(n.image) + '" alt="' + esc(n.imageAlt || n.title) + '">' : "") +
+      "</div></li>";
   }
   function isEvent(n) { return n.type === "event"; }
   function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
