@@ -11,8 +11,7 @@ Live address (once published): https://udoy-basak.github.io/
 |---|---|
 | Home | `data/site.js` (name, mission), `data/research.js`, `data/news.js`, `data/publications.js` |
 | Research | `data/research.js` |
-| PI | `data/pi.js` |
-| People | `data/people.js` (+ the PI from `data/pi.js`) |
+| People | PI profile at the top from `data/pi.js`, then members and alumni from `data/people.js` |
 | Publications | `data/publications.js` |
 | News | `data/news.js` |
 | Join us + contact | `data/site.js` |

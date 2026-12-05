@@ -7,7 +7,7 @@
       P = window.PEOPLE || { current: [], alumni: [] }, PUBS = window.PUBLICATIONS || [], NEWS = window.NEWS || [];
 
   var NAV = [
-    ["index.html", "Home"], ["research.html", "Research"], ["pi.html", "PI"], ["people.html", "People"],
+    ["index.html", "Home"], ["research.html", "Research"], ["people.html", "People"],
     ["publications.html", "Publications"], ["news.html", "News"], ["join.html", "Join us"]
   ];
   var LINK_NAMES = { scholar: "Google Scholar", orcid: "ORCID", github: "GitHub", researchgate: "ResearchGate", linkedin: "LinkedIn", website: "Website" };
@@ -182,7 +182,8 @@
       }).join("") + "</div>";
   };
 
-  pages.pi = function () {
+  // PI profile, shown at the top of the People page (details in data/pi.js)
+  function piProfile() {
     var links = Object.assign({}, S.links);
     var cv = PI.cv ? '<li><a href="' + esc(PI.cv) + '" rel="noopener">CV (PDF)</a></li>' : "";
     var mail = S.contact && S.contact.email ? '<li><a href="mailto:' + esc(S.contact.email) + '">Email</a></li>' : "";
@@ -197,17 +198,23 @@
     var photo = PI.photo
       ? '<img class="pi-photo" src="' + esc(PI.photo) + '" alt="Portrait of ' + esc(PI.name) + '" onerror="this.outerHTML=\'<div class=&quot;pi-photo avatar initials&quot;>' + esc(initials(PI.name)) + '</div>\'">'
       : '<div class="pi-photo avatar initials">' + esc(initials(PI.name)) + "</div>";
-    return '<div class="wrap section"><div class="pi-top"><div>' + photo + "</div><div>" +
-      "<h1>" + esc(PI.name) + '</h1><p class="pi-role">' + esc(PI.title) + '</p><p class="pi-aff">' + esc(PI.affiliation) + "</p>" +
+    var cvDetails =
+      "<h3>Research interests</h3><ul class=\"pill-list\">" + (PI.interests || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<div class="grid grid-2"><section><h3>Positions</h3>' + tl(PI.positions, "role", "place") + "</section>" +
+      "<section><h3>Education</h3>" + tl(PI.education, "degree", "place") + "</section></div>" +
+      '<div class="grid grid-2"><section><h3>Grants</h3>' + simple(PI.grants) + "</section>" +
+      "<section><h3>Memberships</h3>" + simple(PI.memberships) + "</section></div>";
+    return '<section class="pi-profile" id="pi"><p class="eyebrow">Principal Investigator</p>' +
+      '<div class="pi-top"><div>' + photo + "</div><div>" +
+      "<h2 class=\"pi-name\">" + esc(PI.name) + '</h2><p class="pi-role">' + esc(PI.title) + '</p><p class="pi-aff">' + esc(PI.affiliation) + "</p>" +
       (PI.bio || []).map(function (p) { return "<p>" + p + "</p>"; }).join("") + linkHtml + "</div></div>" +
-      "<h2>Research interests</h2><ul class=\"pill-list\">" + (PI.interests || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-      '<div class="grid grid-2"><section><h2>Positions</h2>' + tl(PI.positions, "role", "place") + "</section>" +
-      "<section><h2>Education</h2>" + tl(PI.education, "degree", "place") + "</section></div>" +
-      '<div class="grid grid-2"><section><h2>Grants</h2>' + simple(PI.grants) + "</section>" +
-      "<section><h2>Memberships</h2>" + simple(PI.memberships) + "</section></div></div>";
-  };
+      '<details class="pi-cv"><summary>Show full CV</summary><div class="pi-cv-body">' + cvDetails + "</div></details></section>";
+  }
 
-  function personCard(m, isPI) {
+  // the old PI page now forwards to the profile on the People page
+  pages.pi = function () { location.replace("people.html#pi"); return ""; };
+
+  function personCard(m) {
     var img = m.photo
       ? '<img class="avatar" src="' + esc(m.photo) + '" alt="Photo of ' + esc(m.name) + '" onerror="this.outerHTML=\'<div class=&quot;avatar initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(m.name)) + '</div>\'">'
       : '<div class="avatar initials" aria-hidden="true">' + esc(initials(m.name)) + "</div>";
@@ -216,14 +223,12 @@
       return '<a href="' + esc(links[k]) + '" rel="noopener">' + esc(LINK_NAMES[k] || k) + "</a>";
     });
     if (m.email) l.unshift('<a href="mailto:' + esc(m.email) + '">Email</a>');
-    if (isPI) l.unshift('<a href="pi.html">Profile</a>');
     return '<article class="card person">' + img + '<div class="card-body"><h3>' + esc(m.name) + '</h3><div class="role">' + esc(m.role) + "</div>" +
       (m.bio ? '<p class="small">' + m.bio + "</p>" : "") + (l.length ? '<div class="links">' + l.join("") + "</div>" : "") + "</div></article>";
   }
 
   pages.people = function () {
-    var pi = { name: PI.name, role: "Principal Investigator", photo: PI.photo, bio: PI.title, email: "", links: {} };
-    var cur = [personCard(pi, true)].concat((P.current || []).map(function (m) { return personCard(m); })).join("");
+    var cur = (P.current || []).map(function (m) { return personCard(m); }).join("");
     var alumni = (P.alumni || []).length
       ? '<table class="alumni"><thead><tr><th>Name</th><th>Role in the lab</th><th>Years</th><th>Now</th></tr></thead><tbody>' +
         P.alumni.map(function (a) {
@@ -231,7 +236,8 @@
         }).join("") + "</tbody></table>"
       : '<p class="muted">No alumni yet.</p>';
     return head("People", "The people who make the lab.") +
-      '<div class="wrap section"><h2>Current members</h2><div class="grid grid-4 people-grid">' + cur + "</div>" +
+      '<div class="wrap section">' + piProfile() +
+      '<h2>Current members</h2>' + (cur ? '<div class="grid grid-4 people-grid">' + cur + "</div>" : '<p class="muted">New members will be listed here.</p>') +
       "<h2>Alumni</h2>" + alumni + "</div>";
   };
 

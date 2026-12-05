@@ -154,6 +154,21 @@ p { margin: 0 0 1em; }
 .pi-photo { border-radius: var(--radius); border: 1px solid var(--line); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--accent-soft); }
 .pi-role { font-size: 1.05rem; margin: 0; }
 .pi-aff { color: var(--muted); margin-bottom: 1em; }
+
+/* PI profile at the top of the People page */
+.pi-profile { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 14px; padding: 26px 30px 22px; margin: 34px 0 10px; scroll-margin-top: 90px; }
+.pi-profile .eyebrow { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.pi-profile .pi-top { margin-top: 14px; }
+.pi-profile .pi-name { margin: 0 0 .2em; font-size: 1.9rem; }
+.pi-cv { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
+.pi-cv summary { cursor: pointer; display: inline-block; font-weight: 600; color: var(--accent); padding: 6px 14px; border: 1px solid var(--accent); border-radius: 8px; background: #fff; list-style: none; }
+.pi-cv summary::-webkit-details-marker { display: none; }
+.pi-cv summary::after { content: " ▾"; }
+.pi-cv[open] summary::after { content: " ▴"; }
+.pi-cv[open] summary { background: var(--accent-soft); }
+.pi-cv summary:hover { background: var(--accent-soft); }
+.pi-cv-body h3 { font-size: 1.15rem; margin: 1.3em 0 .5em; color: var(--accent-dark); }
+@media (max-width: 640px) { .pi-profile { padding: 18px 16px; } .pi-profile .pi-name { font-size: 1.5rem; } }
 .icon-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 .icon-links a { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 4px 13px; font-size: .9rem; text-decoration: none; }
 .icon-links a:hover { border-color: var(--accent); background: var(--accent-soft); }
