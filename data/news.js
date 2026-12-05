@@ -13,6 +13,12 @@
 //    location: "City, Country", text: "Title of the talk." },
 // =====================================================================
 window.NEWS = [
+  { date: "2026-09-15", type: "news", title: "Press release: how single cells ‘surf’ chemical waves to form a collective",
+    text: "Hokkaido University, with the University of Tokyo, the University of Osaka and Tokushima University, highlighted our " +
+          "<em>Scientific Reports</em> paper on how Dictyostelium amoebae move together on waves of the chemical signal cAMP, " +
+          "revealed by combining fluorescence imaging with particle image velocimetry at several levels of image blurring. " +
+          "<a href=\"https://www.global.hokudai.ac.jp/news/27769/\">Read the press release</a> · " +
+          "<a href=\"https://doi.org/10.1038/s41598-026-61774-2\">Read the paper</a>" },
   { date: "2026-06", type: "news", title: "Best Paper Award at ANTS 2026",
     text: "Our paper <em>Decoding Spatial and Temporal Influence in Collective Behavior Using Information Theory</em> " +
           "(Udoy S. Basak, Sulimon Sattari, Iacopo Hachen, Iain D. Couzin, Liang Li) won the Best Paper Award at " +
