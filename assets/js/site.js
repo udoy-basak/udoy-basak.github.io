@@ -259,16 +259,34 @@
     var alumList = (P.alumni || []).slice().sort(function (x, y) {
       return (sessionYear(y) - sessionYear(x)) || ((Number(y.roll) || 0) - (Number(x.roll) || 0));
     });
-    var alumni = alumList.length
-      ? '<table class="alumni"><thead><tr><th><span class="sr-only">Photo</span></th><th>Name</th><th>Roll no.</th><th>Role in the lab</th><th>Session</th><th>Now</th></tr></thead><tbody>' +
-        alumList.map(function (a) {
+    // group alumni by degree level, taken from their role
+    var GROUPS = [
+      { key: "phd", title: "PhD students", test: /ph\.?\s?d|doctor/i },
+      { key: "ms", title: "Master's thesis students", test: /master|m\.?\s?sc|\bms\b/i },
+      { key: "bs", title: "Bachelor thesis students", test: /bachelor|b\.?\s?sc|honou?rs|\bbs\b|4-2/i },
+      { key: "other", title: "Other alumni", test: /./ }
+    ];
+    function groupOf(a) { for (var g = 0; g < GROUPS.length; g++) if (GROUPS[g].test.test(a.role || "")) return GROUPS[g].key; return "other"; }
+    function supervisionText(a) {
+      var s = a.supervision || "", w = a.with || "";
+      return s && w ? s + " (with " + w + ")" : s || (w ? "With " + w : "");
+    }
+    function alumTable(list, showRole) {
+      return '<table class="alumni"><thead><tr><th><span class="sr-only">Photo</span></th><th>Name</th><th>Roll no.</th><th>Session</th><th>Supervision</th><th>Now</th></tr></thead><tbody>' +
+        list.map(function (a) {
           return '<tr><td class="alum-photo-cell">' + alumPhoto(a) + "</td>" +
-            '<td><strong>' + esc(a.name) + "</strong></td>" +
+            '<td><strong>' + esc(a.name) + "</strong>" + (showRole && a.role ? '<br><span class="muted small">' + esc(a.role) + "</span>" : "") + "</td>" +
             '<td data-label="Roll no.">' + esc(a.roll || "") + "</td>" +
-            '<td data-label="Role">' + esc(a.role || "") + "</td>" +
             '<td data-label="Session">' + esc(a.session || a.years || "") + "</td>" +
+            '<td data-label="Supervision">' + esc(supervisionText(a)) + "</td>" +
             '<td data-label="Now">' + esc(a.now || "") + "</td></tr>";
-        }).join("") + "</tbody></table>"
+        }).join("") + "</tbody></table>";
+    }
+    var alumni = alumList.length
+      ? GROUPS.map(function (g) {
+          var list = alumList.filter(function (a) { return groupOf(a) === g.key; });
+          return list.length ? '<h3 class="alum-group">' + g.title + "</h3>" + alumTable(list, g.key === "other") : "";
+        }).join("")
       : '<p class="muted">No alumni yet.</p>';
     return head("People", "The people who make the lab.") +
       '<div class="wrap section">' + piProfile() +
