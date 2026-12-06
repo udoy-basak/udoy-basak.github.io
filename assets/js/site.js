@@ -605,13 +605,38 @@
 
     var TAU = Math.PI * 2, rnd = Math.random, W = 0, H = 0, t = 0;
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var i, cells = [], fish = [], locusts = [];
+    var i, cells = [], fish = [], locusts = [], birds = [];
     for (i = 0; i < 210; i++) cells.push({ r: rnd(), arm: (rnd() * 7) | 0, j: (rnd() - .5) * .16, free: rnd() < .12, a: rnd() * TAU, s: .8 + rnd() * .5 });
     // reef-fish colours: [back, belly, stripe]
     var FISH = [["#1f6fd1", "#8fd3ff", "#0b2f66"], ["#16a8a0", "#9ff0e0", "#0b5a55"], ["#f2b21c", "#fff0a0", "#b06a00"],
                 ["#f0662b", "#ffc29a", "#ffffff"], ["#7a4fd6", "#c8b4ff", "#3a1f80"], ["#2fb85a", "#b8f5a8", "#14602d"]];
     for (i = 0; i < 85; i++) fish.push({ rho: .45 + rnd() * .55, th: rnd() * TAU, ph: rnd() * TAU, s: .8 + rnd() * .45, c: (rnd() * FISH.length) | 0 });
     for (i = 0; i < 115; i++) locusts.push({ x: rnd(), y: rnd(), h: (rnd() - .5) * .3, s: .8 + rnd() * .4, v: .75 + rnd() * .5, c: rnd() });
+    // birds: place in the flock (gaussian), own slow drift and wing-beat phase
+    for (i = 0; i < 55; i++) {
+      var gr = Math.sqrt(-2 * Math.log(1 - rnd() * .97)) * .42, ga = rnd() * TAU;
+      birds.push({ ox: Math.cos(ga) * gr * 1.5, oy: Math.sin(ga) * gr, p: rnd() * TAU, q: rnd() * TAU, f: rnd() * TAU, s: .75 + rnd() * .5 });
+    }
+
+    // Bird (starling-like) seen from below in flight, head at +x: slim body,
+    // head and beak, fanned tail, and swept-back pointed wings. The wing beat
+    // shows as the wings getting shorter and longer (they move up and down).
+    function birdShape(L, flap) {
+      var span = L * (.35 + .75 * Math.abs(Math.cos(flap)));
+      ctx.fillStyle = "rgba(198,208,228,.92)";                                  // wings
+      [-1, 1].forEach(function (sd) {
+        ctx.beginPath(); ctx.moveTo(L * .16, sd * L * .06);
+        ctx.quadraticCurveTo(L * .12, sd * span * .55, -L * .5, sd * span);       // leading edge to the tip (swept back)
+        ctx.quadraticCurveTo(-L * .16, sd * span * .4, -L * .17, sd * L * .06);   // trailing edge back
+        ctx.closePath(); ctx.fill();
+      });
+      ctx.fillStyle = "rgba(232,238,250,.95)";
+      ctx.beginPath(); ctx.ellipse(-L * .02, 0, L * .46, L * .1, 0, 0, TAU); ctx.fill();     // body
+      ctx.beginPath(); ctx.arc(L * .44, 0, L * .095, 0, TAU); ctx.fill();                    // head
+      ctx.beginPath(); ctx.moveTo(L * .5, -L * .035); ctx.lineTo(L * .66, 0); ctx.lineTo(L * .5, L * .035); ctx.fill(); // beak
+      ctx.beginPath(); ctx.moveTo(-L * .4, -L * .05); ctx.lineTo(-L * .72, -L * .15);        // tail fan
+      ctx.quadraticCurveTo(-L * .66, 0, -L * .72, L * .15); ctx.lineTo(-L * .4, L * .05); ctx.closePath(); ctx.fill();
+    }
 
     // Dictyostelium amoeba seen from above: a soft, irregular cell elongated in the
     // direction of motion (+x), with a leading pseudopod and a dark nucleus.
@@ -723,6 +748,7 @@
         if (c.r < .05) { c.r = .95 + rnd() * .1; c.free = rnd() < .12; }
       });
       fish.forEach(function (f) { f.th += .55 * dt / Math.pow(f.rho, .4); f.ph += 1.3 * dt; });
+      birds.forEach(function (b) { b.f += 7 * dt * b.s; });
       locusts.forEach(function (l) {
         l.h += (rnd() - .5) * 1.2 * dt - l.h * .8 * dt;  // small heading noise around "east"
         l.x += .045 * l.v * Math.cos(l.h) * dt; l.y += .12 * l.v * Math.sin(l.h) * dt;
@@ -737,8 +763,20 @@
       g.addColorStop(0, "#0b1931"); g.addColorStop(1, "#0f2748");
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
+      // bird flock (murmuration) drifting in the upper left
+      var bx = W * (narrow ? .2 : .15) + W * .035 * Math.sin(t * .23), by = H * .2 + H * .03 * Math.sin(t * .37);
+      var BR = Math.min(H * .2, W * (narrow ? .16 : .09));
+      var squeeze = 1 + .25 * Math.sin(t * .3);                       // the flock slowly changes shape
+      var flockHd = -.25 + .35 * Math.sin(t * .3);                       // the flock slowly turns
+      birds.forEach(function (b) {
+        var x = bx + BR * (b.ox * squeeze + .06 * Math.sin(t * .9 + b.p));
+        var y = by + BR * (.75 * b.oy / squeeze + .06 * Math.sin(t * 1.1 + b.q));
+        var hd = flockHd + .12 * Math.sin(t * .7 + b.p);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(hd); birdShape(11 * S * b.s, b.f); ctx.restore();
+      });
+
       // Dictyostelium aggregation
-      var dx = W * (narrow ? .22 : .16), dy = H * .5, R = Math.min(H * .36, W * (narrow ? .2 : .14));
+      var dx = W * (narrow ? .2 : .14), dy = H * .7, R = Math.min(H * .28, W * (narrow ? .18 : .12));
       var k, front = ((t / 6) % 1) * 1.25;
       for (k = 0; k < 3; k++) {
         var rr = (((t / 6) + k / 3) % 1) * 1.25 * R;
@@ -757,7 +795,7 @@
       });
 
       // milling fish school
-      var fx = W * (narrow ? .55 : .46), fy = H * .48, FR = Math.min(H * .3, W * (narrow ? .17 : .1));
+      var fx = W * (narrow ? .8 : .86), fy = H * .3, FR = Math.min(H * .24, W * (narrow ? .15 : .09));
       fish.forEach(function (f) {
         var r = FR * (f.rho + .04 * Math.sin(f.ph)), x = fx + Math.cos(f.th) * r, y = fy + Math.sin(f.th) * r * .8;
         ctx.save(); ctx.translate(x, y); ctx.rotate(f.th + Math.PI / 2 - .12);
@@ -766,7 +804,7 @@
       });
 
       // marching locust band
-      var lx0 = W * (narrow ? .62 : .58), lw = W - lx0, ly0 = H * .52, lh = H * .26;
+      var lx0 = W * (narrow ? .62 : .68), lw = W - lx0, ly0 = H * .6, lh = H * .26;
       ctx.lineCap = "round";
       locusts.forEach(function (l) {
         var x = lx0 + l.x * lw, y = ly0 + l.y * lh, L = 7 * S * l.s;
@@ -778,6 +816,16 @@
         ctx.restore();
       });
       ctx.globalAlpha = 1;
+
+      // darker band in the middle behind the text (the animals at the sides stay
+      // bright); drawn before the wave so the wave stays bright on top
+      if (!narrow) {
+        var band = ctx.createLinearGradient(0, 0, W, 0);
+        [[0, .05], [.18, .08], [.32, .78], [.5, .82], [.68, .78], [.82, .08], [1, .05]].forEach(function (s) {
+          band.addColorStop(s[0], "rgba(6,14,32," + s[1] + ")");
+        });
+        ctx.fillStyle = band; ctx.fillRect(0, 0, W, H);
+      }
 
       // solitary wave travelling along the bottom
       var y0 = H - 16 * S, A = Math.min(34 * S, H * .09), wv = 46 * S, span = W + 6 * wv;
