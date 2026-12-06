@@ -82,6 +82,27 @@ p { margin: 0 0 1em; }
 .hero .mission { font-size: 1.15rem; max-width: 42em; }
 .hero .inst { color: var(--muted); font-size: .95rem; }
 /* logo beside the lab name, as in the top bar */
+/* home page hero with the background picture (cells, fish school, locusts, solitary wave) */
+.hero.hero-photo {
+  color: #fff; border-bottom: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 18, 40, .82) 0%, rgba(8, 18, 40, .62) 55%, rgba(8, 18, 40, .35) 100%),
+    url("../img/hero_background.jpg") center / cover no-repeat, #0b1a35;
+}
+.hero.hero-photo h1, .hero.hero-photo .mission { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+.hero.hero-photo .short-name, .hero.hero-photo .inst { color: #c9d4e6; }
+.hero.hero-photo .tagline { color: #ffc861; }
+.hero.hero-photo .btn.ghost { color: #fff; border-color: rgba(255, 255, 255, .75); background: transparent; }
+.hero.hero-photo .btn.ghost:hover { background: rgba(255, 255, 255, .12); }
+.hero.hero-photo .hero-logo { filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .45)); }
+@media (max-width: 700px) {
+  .hero.hero-photo {
+    background:
+      linear-gradient(180deg, rgba(8, 18, 40, .78), rgba(8, 18, 40, .7)),
+      url("../img/hero_background_small.jpg") 30% center / cover no-repeat, #0b1a35;
+  }
+}
+
 .hero-title { display: flex; align-items: center; gap: 26px; margin-bottom: .9em; }
 .hero .hero-title h1 { margin: 0 0 .15em; font-size: clamp(1.2rem, 4.2vw, 2.6rem); max-width: 12.5em; }
 .hero-title .short-name { margin: 0; }

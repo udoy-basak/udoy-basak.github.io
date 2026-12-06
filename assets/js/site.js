@@ -162,7 +162,7 @@
     }).join("");
     var news = sortedNews().filter(function (n) { return !isEvent(n); }).slice(0, 4).map(newsItem).join("");
     var sel = PUBS.filter(function (p) { return p.selected; }).map(function (p, i) { return pubItem(p, "h" + i); }).join("");
-    return '<section class="hero"><div class="wrap">' +
+    return '<section class="hero hero-photo"><div class="wrap">' +
       '<div class="hero-title">' +
       (S.logo ? '<img class="hero-logo" src="' + esc(S.logo) + '" alt="Lab logo: a leader and followers moving together, linked by interactions">' : "") +
       "<div><h1>" + esc(S.labName) + "</h1>" +
