@@ -85,9 +85,12 @@ p { margin: 0 0 1em; }
 /* home page hero with the background picture (cells, fish school, locusts, solitary wave) */
 .hero.hero-photo {
   color: #fff; border-bottom: 0;
+  /* the whole picture is shown as a full-width banner (its shape is 4:1),
+     the text sits below it on the same dark blue */
   background:
-    linear-gradient(90deg, rgba(8, 18, 40, .82) 0%, rgba(8, 18, 40, .62) 55%, rgba(8, 18, 40, .35) 100%),
-    url("../img/hero_background.jpg") center / cover no-repeat, #0b1a35;
+    url("../img/hero_background.jpg") top center / 100% auto no-repeat,
+    linear-gradient(90deg, #081023, #0c1f3a);
+  padding-top: calc(25vw + 28px);
 }
 .hero.hero-photo h1, .hero.hero-photo .mission { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
 .hero.hero-photo .short-name, .hero.hero-photo .inst { color: #c9d4e6; }
@@ -98,8 +101,9 @@ p { margin: 0 0 1em; }
 @media (max-width: 700px) {
   .hero.hero-photo {
     background:
-      linear-gradient(180deg, rgba(8, 18, 40, .78), rgba(8, 18, 40, .7)),
-      url("../img/hero_background_small.jpg") 30% center / cover no-repeat, #0b1a35;
+      url("../img/hero_background_small.jpg") top center / 100% auto no-repeat,
+      linear-gradient(90deg, #081023, #0c1f3a);
+    padding-top: calc(25vw + 20px);
   }
 }
 
