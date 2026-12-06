@@ -583,6 +583,234 @@
   $("content").innerHTML = pages[page] ? pages[page]() : "";
   $("site-footer").outerHTML = footer();
   wire();
+  heroAnimation();
+
+  // ---------- moving background of the home page ----------
+  // Four collective systems from our research, drawn live in the browser:
+  // Dictyostelium cells streaming into an aggregate on outgoing cAMP waves (left),
+  // a milling fish school (middle), a marching locust band (right), and a
+  // solitary wave travelling along the bottom. If the visitor's device asks for
+  // reduced motion, one still frame is drawn. Without JavaScript the still
+  // picture assets/img/hero_background.jpg is shown instead.
+  function heroAnimation() {
+    var sec = document.querySelector(".hero-photo");
+    if (!sec || !window.HTMLCanvasElement) return;
+    var cv = document.createElement("canvas");
+    var ctx = cv.getContext && cv.getContext("2d");
+    if (!ctx) return;
+    cv.className = "hero-anim";
+    cv.setAttribute("aria-hidden", "true");
+    sec.insertBefore(cv, sec.firstChild);
+    sec.classList.add("animated");
+
+    var TAU = Math.PI * 2, rnd = Math.random, W = 0, H = 0, t = 0;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var i, cells = [], fish = [], locusts = [];
+    for (i = 0; i < 210; i++) cells.push({ r: rnd(), arm: (rnd() * 7) | 0, j: (rnd() - .5) * .16, free: rnd() < .12, a: rnd() * TAU, s: .8 + rnd() * .5 });
+    // reef-fish colours: [back, belly, stripe]
+    var FISH = [["#1f6fd1", "#8fd3ff", "#0b2f66"], ["#16a8a0", "#9ff0e0", "#0b5a55"], ["#f2b21c", "#fff0a0", "#b06a00"],
+                ["#f0662b", "#ffc29a", "#ffffff"], ["#7a4fd6", "#c8b4ff", "#3a1f80"], ["#2fb85a", "#b8f5a8", "#14602d"]];
+    for (i = 0; i < 85; i++) fish.push({ rho: .45 + rnd() * .55, th: rnd() * TAU, ph: rnd() * TAU, s: .8 + rnd() * .45, c: (rnd() * FISH.length) | 0 });
+    for (i = 0; i < 115; i++) locusts.push({ x: rnd(), y: rnd(), h: (rnd() - .5) * .3, s: .8 + rnd() * .4, v: .75 + rnd() * .5, c: rnd() });
+
+    // Dictyostelium amoeba seen from above: a soft, irregular cell elongated in the
+    // direction of motion (+x), with a leading pseudopod and a dark nucleus.
+    function amoeba(a, b, ph) {
+      ctx.beginPath();
+      for (var n = 0; n <= 18; n++) {
+        var q = n / 18 * TAU, w = 1 + .1 * Math.sin(3 * q + ph) + .07 * Math.sin(5 * q - ph * 1.3);
+        var px = Math.cos(q) * a * w * (Math.cos(q) > 0 ? 1.15 : 1), py = Math.sin(q) * b * w;
+        if (n) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "rgba(238,170,95,.82)"; ctx.fill();
+      ctx.strokeStyle = "rgba(255,222,170,.75)"; ctx.lineWidth = Math.max(.6, b * .22); ctx.stroke();
+      ctx.fillStyle = "rgba(120,62,28,.85)";
+      ctx.beginPath(); ctx.ellipse(-a * .22, 0, b * .42, b * .36, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = "rgba(255,240,215,.5)";                                     // nucleolus highlight
+      ctx.beginPath(); ctx.arc(-a * .26, -b * .1, b * .12, 0, TAU); ctx.fill();
+    }
+
+    // Fish seen from above, head at +x: tapered body with counter-shading, a dark
+    // stripe along the back, beating forked tail, pectoral fins and eyes.
+    function fishShape(L, col, beat) {
+      var w = L * .3, tail = beat * L * .22;
+      ctx.beginPath();
+      ctx.moveTo(L, 0);
+      ctx.quadraticCurveTo(L * .75, -w, L * .1, -w);
+      ctx.quadraticCurveTo(-L * .5, -w * .8, -L * .78, -w * .18 + tail * .3);
+      ctx.lineTo(-L * .78, w * .18 + tail * .3);
+      ctx.quadraticCurveTo(-L * .5, w * .8, L * .1, w);
+      ctx.quadraticCurveTo(L * .75, w, L, 0);
+      var g = ctx.createLinearGradient(0, -w, 0, w);
+      g.addColorStop(0, col[1]); g.addColorStop(.5, col[0]); g.addColorStop(1, col[1]);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = col[2]; ctx.globalAlpha *= .8; ctx.lineWidth = Math.max(.7, w * .28);   // stripe along the back
+      ctx.beginPath(); ctx.moveTo(L * .7, 0); ctx.lineTo(-L * .7, tail * .25); ctx.stroke(); ctx.globalAlpha /= .8;
+      ctx.fillStyle = col[0];                                                             // forked tail
+      ctx.beginPath(); ctx.moveTo(-L * .74, tail * .3);
+      ctx.quadraticCurveTo(-L * 1.05, tail - w * .4, -L * 1.32, tail - w * 1.05);
+      ctx.quadraticCurveTo(-L * 1.12, tail, -L * 1.32, tail + w * 1.05);
+      ctx.quadraticCurveTo(-L * 1.05, tail + w * .4, -L * .74, tail * .3); ctx.fill();
+      ctx.globalAlpha *= .5;                                                              // pectoral fins (small, soft)
+      ctx.beginPath(); ctx.moveTo(L * .36, -w * .85); ctx.quadraticCurveTo(L * .16, -w * 1.5, L * .08, -w * 1.25); ctx.lineTo(L * .16, -w * .8);
+      ctx.moveTo(L * .36, w * .85); ctx.quadraticCurveTo(L * .16, w * 1.5, L * .08, w * 1.25); ctx.lineTo(L * .16, w * .8); ctx.fill();
+      ctx.globalAlpha /= .5;
+      ctx.fillStyle = "#fff";                                                             // eyes
+      ctx.beginPath(); ctx.arc(L * .7, -w * .5, w * .17, 0, TAU); ctx.arc(L * .7, w * .5, w * .17, 0, TAU); ctx.fill();
+      ctx.fillStyle = "#081020";
+      ctx.beginPath(); ctx.arc(L * .73, -w * .5, w * .1, 0, TAU); ctx.arc(L * .73, w * .5, w * .1, 0, TAU); ctx.fill();
+    }
+
+    // Desert locust (gregarious phase) seen from above, head at +x: long abdomen
+    // under folded wings, saddle-shaped pronotum, head with eyes and antennae,
+    // big hind legs and two pairs of small walking legs.
+    function locustShape(L, step, shade) {
+      var body = "hsl(" + (44 + shade * 10) + ",78%," + (50 + shade * 8) + "%)", dark = "rgba(40,24,6,.9)";
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      // legs
+      ctx.strokeStyle = body; ctx.lineWidth = Math.max(.6, L * .05);
+      ctx.beginPath();
+      [[.32, .6], [.12, .45]].forEach(function (p, k) {
+        var sw = (k ? -step : step) * .12;
+        ctx.moveTo(L * p[0], -L * .07); ctx.lineTo(L * (p[0] + .12 + sw), -L * p[1] * .45); ctx.lineTo(L * (p[0] + .18 + sw), -L * p[1] * .55);
+        ctx.moveTo(L * p[0], L * .07); ctx.lineTo(L * (p[0] + .12 - sw), L * p[1] * .45); ctx.lineTo(L * (p[0] + .18 - sw), L * p[1] * .55);
+      });
+      ctx.stroke();
+      // big hind legs: thick femur back along the body, tibia folded beneath
+      var kick = step * .08;
+      [-1, 1].forEach(function (sd) {
+        ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.lineWidth = Math.max(.4, L * .02);
+        ctx.beginPath(); ctx.ellipse(-L * (.22 + kick), sd * L * .14, L * .32, L * .065, sd * -.28, 0, TAU); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = "rgba(120,60,20,.9)"; ctx.lineWidth = Math.max(.5, L * .035);
+        ctx.beginPath(); ctx.moveTo(-L * (.5 + kick), sd * L * .22); ctx.lineTo(-L * (.12 + kick), sd * L * .27); ctx.stroke();
+      });
+      // abdomen
+      ctx.fillStyle = body;
+      ctx.beginPath(); ctx.ellipse(-L * .22, 0, L * .55, L * .1, 0, 0, TAU); ctx.fill();
+      // folded wings (translucent, with dark spots)
+      ctx.fillStyle = "rgba(135,105,60,.85)";
+      ctx.beginPath(); ctx.moveTo(L * .2, -L * .07);
+      ctx.quadraticCurveTo(-L * .4, -L * .11, -L * .85, -L * .015); ctx.lineTo(-L * .85, L * .015);
+      ctx.quadraticCurveTo(-L * .4, L * .11, L * .2, L * .07); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(40,22,5,.7)";
+      [-.1, -.35, -.6].forEach(function (p) { ctx.beginPath(); ctx.arc(L * p, 0, L * .028, 0, TAU); ctx.fill(); });
+      // pronotum (saddle) and head
+      ctx.fillStyle = body; ctx.strokeStyle = dark; ctx.lineWidth = Math.max(.4, L * .02);
+      ctx.beginPath(); ctx.ellipse(L * .3, 0, L * .13, L * .1, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(L * .48, 0, L * .09, L * .08, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = dark;                                                               // eyes
+      ctx.beginPath(); ctx.arc(L * .5, -L * .06, L * .03, 0, TAU); ctx.arc(L * .5, L * .06, L * .03, 0, TAU); ctx.fill();
+      ctx.strokeStyle = "rgba(110,70,25,.9)"; ctx.lineWidth = Math.max(.4, L * .02);    // antennae
+      ctx.beginPath(); ctx.moveTo(L * .55, -L * .03); ctx.quadraticCurveTo(L * .7, -L * .1, L * .78, -L * .2);
+      ctx.moveTo(L * .55, L * .03); ctx.quadraticCurveTo(L * .7, L * .1, L * .78, L * .2); ctx.stroke();
+    }
+
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = sec.clientWidth; H = sec.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function sech2(x) { var c = Math.cosh(x); return 1 / (c * c); }
+
+    function step(dt) {
+      t += dt;
+      var front = ((t / 6) % 1) * 1.25;                  // outgoing cAMP wave front (0..1.25 of radius)
+      cells.forEach(function (c) {
+        if (c.free) { c.a += (rnd() - .5) * .4 * dt; c.r -= .015 * dt; }
+        else c.r -= (.025 + .55 * Math.exp(-Math.pow((c.r - front) / .08, 2))) * dt;   // cells step in as the wave passes
+        if (c.r < .05) { c.r = .95 + rnd() * .1; c.free = rnd() < .12; }
+      });
+      fish.forEach(function (f) { f.th += .55 * dt / Math.pow(f.rho, .4); f.ph += 1.3 * dt; });
+      locusts.forEach(function (l) {
+        l.h += (rnd() - .5) * 1.2 * dt - l.h * .8 * dt;  // small heading noise around "east"
+        l.x += .045 * l.v * Math.cos(l.h) * dt; l.y += .12 * l.v * Math.sin(l.h) * dt;
+        if (l.x > 1.05) { l.x = -.05; l.y = rnd(); }
+        if (l.y < 0) l.y = 0; if (l.y > 1) l.y = 1;
+      });
+    }
+
+    function draw() {
+      var narrow = W < 700, S = Math.max(.6, Math.min(1.4, H / 420));
+      var g = ctx.createLinearGradient(0, 0, W, 0);
+      g.addColorStop(0, "#0b1931"); g.addColorStop(1, "#0f2748");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+      // Dictyostelium aggregation
+      var dx = W * (narrow ? .22 : .16), dy = H * .5, R = Math.min(H * .36, W * (narrow ? .2 : .14));
+      var k, front = ((t / 6) % 1) * 1.25;
+      for (k = 0; k < 3; k++) {
+        var rr = (((t / 6) + k / 3) % 1) * 1.25 * R;
+        ctx.strokeStyle = "rgba(255,170,80," + (.16 * (1 - rr / (1.25 * R))).toFixed(3) + ")";
+        ctx.lineWidth = 6 * S; ctx.beginPath(); ctx.arc(dx, dy, rr, 0, TAU); ctx.stroke();
+      }
+      var glow = ctx.createRadialGradient(dx, dy, 0, dx, dy, R * .22);
+      glow.addColorStop(0, "rgba(255,200,120,.75)"); glow.addColorStop(1, "rgba(255,200,120,0)");
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(dx, dy, R * .22, 0, TAU); ctx.fill();
+      cells.forEach(function (c) {
+        var ang = c.free ? c.a : c.arm * TAU / 7 + 1.7 * (1 - c.r) + c.j * (.4 + c.r);
+        var x = dx + Math.cos(ang) * c.r * R, y = dy + Math.sin(ang) * c.r * R;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(ang + Math.PI);   // +x points where the cell is heading (inwards)
+        amoeba(5 * S * c.s, 2.9 * S * c.s, c.a * 3 + t * 2.2);
+        ctx.restore();
+      });
+
+      // milling fish school
+      var fx = W * (narrow ? .55 : .46), fy = H * .48, FR = Math.min(H * .3, W * (narrow ? .17 : .1));
+      fish.forEach(function (f) {
+        var r = FR * (f.rho + .04 * Math.sin(f.ph)), x = fx + Math.cos(f.th) * r, y = fy + Math.sin(f.th) * r * .8;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(f.th + Math.PI / 2 - .12);
+        fishShape(8.5 * S * f.s, FISH[f.c], Math.sin(f.ph * 3));
+        ctx.restore();
+      });
+
+      // marching locust band
+      var lx0 = W * (narrow ? .62 : .58), lw = W - lx0, ly0 = H * .52, lh = H * .26;
+      ctx.lineCap = "round";
+      locusts.forEach(function (l) {
+        var x = lx0 + l.x * lw, y = ly0 + l.y * lh, L = 7 * S * l.s;
+        var edge = Math.min(1, l.x / .12, (1.05 - l.x) / .12);
+        if (edge <= 0) return;
+        ctx.globalAlpha = edge * .9;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(l.h);
+        locustShape(L * 1.25, Math.sin(t * 9 + l.x * 40), l.c);
+        ctx.restore();
+      });
+      ctx.globalAlpha = 1;
+
+      // solitary wave travelling along the bottom
+      var y0 = H - 16 * S, A = Math.min(34 * S, H * .09), wv = 46 * S, span = W + 6 * wv;
+      var xc = ((t * W / 10) % span) - 3 * wv;
+      for (k = 3; k >= 0; k--) {
+        var c0 = xc - k * 55 * S;
+        ctx.strokeStyle = k ? "rgba(255,200,70," + (.22 - k * .05) + ")" : "rgba(255,205,70,.95)";
+        ctx.lineWidth = k ? 1.4 * S : 2.4 * S;
+        ctx.beginPath();
+        for (var x = 0; x <= W; x += 4) {
+          var y = y0 - A * sech2((x - c0) / wv) + (k ? 0 : 1.2 * Math.sin(x / 37 + t * 2));
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    var last = 0, visible = true;
+    function frame(ms) {
+      var dt = last ? Math.min(.05, (ms - last) / 1000) : 0;
+      last = ms;
+      if (visible) { step(dt); draw(); }
+      requestAnimationFrame(frame);
+    }
+    size();
+    window.addEventListener("resize", function () { size(); if (still) draw(); });
+    if (still) { for (i = 0; i < 240; i++) step(1 / 30); draw(); return; }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(sec);
+    }
+    for (i = 0; i < 60; i++) step(1 / 30);   // start with the systems already in motion
+    requestAnimationFrame(frame);
+  }
 
   // private visitor statistics (GoatCounter: no cookies, only the site owner sees the numbers)
   var gc = String(S.goatcounter || "").trim();
