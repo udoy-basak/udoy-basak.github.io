@@ -169,7 +169,6 @@
       (S.labShortName ? '<p class="short-name">' + esc(S.labShortName) + "</p>" : "") + "</div></div>" +
       '<p class="tagline">' + esc(S.tagline) + "</p>" +
       '<p class="mission">' + esc(S.mission) + "</p>" +
-      
       '<a class="btn" href="research.html">Our research</a><a class="btn ghost" href="join.html">Join us</a>' +
       "</div></section>" +
       '<div class="wrap section">' +

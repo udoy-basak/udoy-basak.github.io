@@ -83,27 +83,30 @@ p { margin: 0 0 1em; }
 .hero .inst { color: var(--muted); font-size: .95rem; }
 /* logo beside the lab name, as in the top bar */
 /* home page hero with the background picture (cells, fish school, locusts, solitary wave) */
+/* Picture behind the text. "--hero-zoom" sets how big the picture is,
+   as a share of the page width: smaller = more zoomed out (shows more of it). */
 .hero.hero-photo {
+  --hero-zoom: 120%;
   color: #fff; border-bottom: 0;
-  /* the whole picture is shown as a full-width banner (its shape is 4:1),
-     the text sits below it on the same dark blue */
   background:
-    url("../img/hero_background.jpg") top center / 100% auto no-repeat,
-    linear-gradient(90deg, #081023, #0c1f3a);
-  padding-top: calc(25vw + 28px);
+    linear-gradient(90deg, rgba(6, 14, 32, .88) 0%, rgba(6, 14, 32, .78) 42%, rgba(6, 14, 32, .4) 68%, rgba(6, 14, 32, .12) 100%),
+    url("../img/hero_background.jpg") center bottom / var(--hero-zoom) auto no-repeat,
+    linear-gradient(90deg, #0b1931, #0f2748);
 }
-.hero.hero-photo h1, .hero.hero-photo .mission { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+.hero.hero-photo h1, .hero.hero-photo .mission { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 0, 0, .6); }
+.hero.hero-photo .tagline { text-shadow: 0 1px 3px rgba(0, 0, 0, .9); }
 .hero.hero-photo .short-name, .hero.hero-photo .inst { color: #c9d4e6; }
 .hero.hero-photo .tagline { color: #ffc861; }
 .hero.hero-photo .btn.ghost { color: #fff; border-color: rgba(255, 255, 255, .75); background: transparent; }
 .hero.hero-photo .btn.ghost:hover { background: rgba(255, 255, 255, .12); }
 .hero.hero-photo .hero-logo { filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .45)); }
+@media (min-width: 1300px) { .hero.hero-photo { --hero-zoom: 108%; } }
 @media (max-width: 700px) {
   .hero.hero-photo {
     background:
-      url("../img/hero_background_small.jpg") top center / 100% auto no-repeat,
-      linear-gradient(90deg, #081023, #0c1f3a);
-    padding-top: calc(25vw + 20px);
+      linear-gradient(180deg, rgba(8, 18, 40, .7), rgba(8, 18, 40, .6)),
+      url("../img/hero_background_small.jpg") center bottom / 260% auto no-repeat,
+      linear-gradient(90deg, #0b1931, #0f2748);
   }
 }
 
