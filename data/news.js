@@ -48,9 +48,73 @@ window.NEWS = [
     text: "An introduction to information-theoretic measures, from Shannon entropy to transfer entropy, and their use in " +
           "detecting interactions, leader–follower dynamics and information flow in collective animal behaviour. " +
           "<a href=\"https://www.geschichte.uni-konstanz.de/en/research/koenig/news-1/translate-to-englisch-veranstaltungen/translate-to-englisch-kalender-detail/event/scyphy-seminar-decoding-collective-migration-with-information-theory/\">Seminar details</a>" },
-  { date: "2023", type: "news",  title: "Paper in Scientific Reports",
-    text: "Comparison of particle image velocimetry and the underlying agent dynamics in collectively moving self-propelled particles. " +
-          "<a href=\"https://doi.org/10.1038/s41598-023-39635-z\">Read the paper</a>." },
+  // ----- one item per published paper (date = online publication date) -----
+  { date: "2026-07-18", type: "news", title: "Paper published in Scientific Reports",
+    text: "<em>Collective surfing of single cells on a chemo-attractant wave using multiscale Eulerian velocity vector field</em>, " +
+          "by Sulimon Sattari, Md. Motaleb Hossain, Udoy S. Basak, Mikito Toda, Takeharu Nagai, Satoshi Sawai, Kazuki Horikawa and Tamiki Komatsuzaki, " +
+          "is published in <em>Scientific Reports</em> 16, 26488 (2026). <a href=\"https://doi.org/10.1038/s41598-026-61774-2\">Read the paper</a>" },
+  { date: "2026-05-22", type: "news", title: "Paper published in the ANTS 2026 proceedings",
+    text: "<em>Decoding Spatial and Temporal Influence in Collective Behavior Using Information Theory</em>, " +
+          "by Udoy S. Basak, Sulimon Sattari, Iacopo Hachen, Iain D. Couzin and Liang Li, is published in " +
+          "<em>Swarm Intelligence: ANTS 2026</em>, Lecture Notes in Computer Science 16515, 95–108 (Springer, 2026). " +
+          "<a href=\"https://doi.org/10.1007/978-3-032-26123-6_8\">Read the paper</a>" },
+  { date: "2025-09-17", type: "news", title: "Paper published in the Journal of Ocean Engineering and Science",
+    text: "<em>Phase plane bifurcation analysis of water wave dynamics in the simplified modified Camassa–Holm model with friction and wind effects</em>, " +
+          "by Md. Ekramul Islam, Md. Abde Mannaf, Mst. Tania Khatun, Md. Azizur Rahman, M. Ali Akbar and Udoy S. Basak, " +
+          "is published in the <em>Journal of Ocean Engineering and Science</em> 11(1), 1–12. " +
+          "<a href=\"https://doi.org/10.1016/j.joes.2025.08.008\">Read the paper</a>" },
+  { date: "2025-07-01", type: "news", title: "Paper published in Scientific Reports",
+    text: "<em>Detecting existence of a hidden mediator between a pair of individual time series</em>, " +
+          "by M. Mohiuddin, Udoy S. Basak, Md. Motaleb Hossain, Sulimon Sattari, Mikito Toda and Tamiki Komatsuzaki, " +
+          "is published in <em>Scientific Reports</em> 15, 21610 (2025). <a href=\"https://doi.org/10.1038/s41598-025-04436-z\">Read the paper</a>" },
+  { date: "2024-03-21", type: "news", title: "Paper published in Biophysics and Physicobiology",
+    text: "<em>Inferring the roles of individuals in collective systems using information-theoretic measures of influence</em>, " +
+          "by Sulimon Sattari, Udoy S. Basak, M. Mohiuddin, Mikito Toda and Tamiki Komatsuzaki, " +
+          "is published in <em>Biophysics and Physicobiology</em> 21, e211014 (2024). <a href=\"https://doi.org/10.2142/biophysico.bppb-v21.s014\">Read the paper</a>" },
+  { date: "2024-01-05", type: "news", title: "Paper published in Results in Physics",
+    text: "<em>Dynamic behavior of optical self-control soliton in a liquid crystal model</em>, " +
+          "by Md. Abde Mannaf, Md. Ekramul Islam, Habibul Bashar, Udoy S. Basak and M. Ali Akbar, " +
+          "is published in <em>Results in Physics</em> 57, 107324 (2024). <a href=\"https://doi.org/10.1016/j.rinp.2024.107324\">Read the paper</a>" },
+  { date: "2023-12-02", type: "news", title: "Paper published in Optical and Quantum Electronics",
+    text: "<em>Optical solitons of SMCH model in mathematical physics: impact of wind and friction on wave</em>, " +
+          "by Md. Abde Mannaf, Rajandra Chadra Bhowmik, Mst. Tania Khatun, Md. Ekramul Islam, Udoy S. Basak and M. Ali Akbar, " +
+          "is published in <em>Optical and Quantum Electronics</em> 56, 71 (2024). <a href=\"https://doi.org/10.1007/s11082-023-05641-8\">Read the paper</a>" },
+  { date: "2023-11-08", type: "news", title: "Paper published in Partial Differential Equations in Applied Mathematics",
+    text: "<em>Unveiling parametric effects on optical solitons of the Phi-4 model in mathematical physics</em>, " +
+          "by Md. Abde Mannaf, Rajandra Chadra Bhowmik, Mst. Tania Khatun, Md. Ekramul Islam, Udoy S. Basak and M. Ali Akbar, " +
+          "is published in <em>Partial Differential Equations in Applied Mathematics</em> 8, 100588 (2023). " +
+          "<a href=\"https://doi.org/10.1016/j.padiff.2023.100588\">Read the paper</a>" },
+  { date: "2023-09-24", type: "news", title: "Paper published in Partial Differential Equations in Applied Mathematics",
+    text: "<em>On traveling wave solutions with bifurcation analysis for the nonlinear potential Kadomtsev–Petviashvili and Calogero–Degasperis equations</em>, " +
+          "by S. M. Rayhanul Islam and Udoy S. Basak, is published in <em>Partial Differential Equations in Applied Mathematics</em> 8, 100561 (2023). " +
+          "<a href=\"https://doi.org/10.1016/j.padiff.2023.100561\">Read the paper</a>" },
+  { date: "2023-08-02", type: "news", title: "Paper published in Scientific Reports",
+    text: "<em>Comparison of particle image velocimetry and the underlying agents dynamics in collectively moving self propelled particles</em>, " +
+          "by Udoy S. Basak, Sulimon Sattari, Md. Motaleb Hossain, Kazuki Horikawa, Mikito Toda and Tamiki Komatsuzaki, " +
+          "is published in <em>Scientific Reports</em> 13, 12566 (2023). <a href=\"https://doi.org/10.1038/s41598-023-39635-z\">Read the paper</a>" },
+  { date: "2023-05-26", type: "news", title: "Paper published in the Arab Journal of Basic and Applied Sciences",
+    text: "<em>Solitary wave analysis of the Kadomtsev–Petviashvili model in mathematical physics</em>, " +
+          "by Md. Ekramul Islam, Md. Motaleb Hossain, Khalifa Mohammad Helal, Udoy S. Basak, Rajandra Chadra Bhowmik and M. A. Akbar, " +
+          "is published in the <em>Arab Journal of Basic and Applied Sciences</em> 30(1), 329–340 (2023). " +
+          "<a href=\"https://doi.org/10.1080/25765299.2023.2216536\">Read the paper</a>" },
+  { date: "2023-03-07", type: "news", title: "Paper published in AIP Advances",
+    text: "<em>Inferring interaction domains of collectively moving agents with varying radius of influence</em>, " +
+          "by Udoy S. Basak, Md. Ekramul Islam and Sulimon Sattari, is published in <em>AIP Advances</em> 13(3), 035312 (2023). " +
+          "<a href=\"https://doi.org/10.1063/5.0135053\">Read the paper</a>" },
+  { date: "2021-05-14", type: "news", title: "Paper published in Biophysics and Physicobiology",
+    text: "<em>Transfer entropy dependent on distance among agents in quantifying leader-follower relationships</em>, " +
+          "by Udoy S. Basak, Sulimon Sattari, Md. Motaleb Hossain, Kazuki Horikawa and Tamiki Komatsuzaki, " +
+          "is published in <em>Biophysics and Physicobiology</em> 18, 131–144 (2021). <a href=\"https://doi.org/10.2142/biophysico.bppb-v18.015\">Read the paper</a>" },
+  { date: "2021-01-15", type: "news", title: "Paper published in The Journal of Chemical Physics",
+    text: "<em>An information-theoretic approach to infer the underlying interaction domain among elements from finite length trajectories in a noisy environment</em>, " +
+          "by Udoy S. Basak, Sulimon Sattari, Md. Motaleb Hossain, Kazuki Horikawa and Tamiki Komatsuzaki, " +
+          "is published in <em>The Journal of Chemical Physics</em> 154(3), 034901 (2021). <a href=\"https://doi.org/10.1063/5.0034467\">Read the paper</a>" },
+  { date: "2015", type: "news", title: "Paper published in the American Journal of Mathematics and Statistics",
+    text: "<em>Mathematical analysis of an HIV/AIDS epidemic model</em>, by Udoy S. Basak, Bimal Kumar Datta and Prodip Kumar Ghose, " +
+          "is published in the <em>American Journal of Mathematics and Statistics</em> 5(5), 253–258 (2015)." },
+  { date: "2015", type: "news", title: "Paper published in the American Journal of Mathematics and Statistics",
+    text: "<em>Mathematical study of HIV and HSV-2 co-infection</em>, by Udoy S. Basak, J. Nayeem and C. Podder, " +
+          "is published in the <em>American Journal of Mathematics and Statistics</em> 5(1), 15–23 (2015)." },
   { date: "2025-02-07", type: "news", title: "Presenter Award at the 3rd National Mathematics Conference 2024",
     location: "A. F. Mujibur Rahman Foundation – Bangladesh Mathematical Society 3rd National Mathematics Conference 2024, " +
               "Department of Mathematics, BUET, Dhaka, 6–7 February 2025",
@@ -80,7 +144,7 @@ window.NEWS = [
           "leaders influence followers, and followers also influence each other. Credit: Tamiki Komatsuzaki.</span>",
     image: "assets/img/news/sciadv2022_information_flow.webp",
     imageAlt: "Graphic of cells as leaders (red) and followers (blue) connected by lines of information flow" },
-  { date: "2022-02-09", type: "news", title: "Paper in Science Advances",
+  { date: "2022-02-09", type: "news", title: "Paper published in Science Advances",
     text: "<em>Modes of information flow in collective cohesion</em>, by Sulimon Sattari, Udoy S. Basak, Ryan G. James, " +
           "Louis W. Perrin, James P. Crutchfield and Tamiki Komatsuzaki, is published in <em>Science Advances</em> 8(6), eabj1720. " +
           "<a href=\"https://doi.org/10.1126/sciadv.abj1720\">Read the paper</a>" },
@@ -104,7 +168,7 @@ window.NEWS = [
     text: "Presented our research on detecting leaders in collectively moving groups using information flow.",
     image: "assets/img/news/hiroshima2019_talk.jpg",
     imageAlt: "Udoy S. Basak presenting research on leaders and information flow at Hiroshima University" },
-  { date: "2020-07-09", type: "news", title: "Paper in Physical Review E",
+  { date: "2020-07-09", type: "news", title: "Paper published in Physical Review E",
     text: "<em>Inferring domain of interactions among particles from ensemble of trajectories</em>, by Udoy S. Basak, Sulimon Sattari, " +
           "Kazuki Horikawa and Tamiki Komatsuzaki, is published in <em>Physical Review E</em> 102, 012404. " +
           "<a href=\"https://doi.org/10.1103/physreve.102.012404\">Read the paper</a>" }

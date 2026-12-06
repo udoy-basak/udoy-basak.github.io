@@ -32,9 +32,9 @@ window.PUBLICATIONS = [
   {
     title: "Decoding Spatial and Temporal Influence in Collective Behavior Using Information Theory",
     authors: ["Udoy S. Basak", "Sulimon Sattari", "Iacopo Hachen", "Iain D. Couzin", "Liang Li"],
-    journal: "Swarm Intelligence (International Conference on Swarm Intelligence, ICSI)",
+    journal: "Swarm Intelligence: 15th International Conference, ANTS 2026",
     series: "Lecture Notes in Computer Science", publisher: "Springer",
-    year: 2026, volume: "", number: "", pages: "95–108",
+    year: 2026, volume: "16515", number: "", pages: "95–108",
     doi: "10.1007/978-3-032-26123-6_8",
     pdf: "", code: "", status: "published", type: "conference"
   },
