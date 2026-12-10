@@ -24,7 +24,7 @@ window.NEWS = [
           "bottom row: Sulimon Sattari, Mikito Toda, Udoy S. Basak, Kazuki Horikawa.</span>",
     image: "assets/img/news/hokudai2026_press_researchers.webp",
     imageAlt: "Illustrated portraits of the eight researchers of the study as surfers in the sea" },
-  { date: "2026-06", type: "news", title: "Best Paper Award at ANTS 2026",
+  { date: "2026-06", type: "news", pinned: true, title: "Best Paper Award at ANTS 2026",
     text: "Our paper <em>Decoding Spatial and Temporal Influence in Collective Behavior Using Information Theory</em> " +
           "(Udoy S. Basak, Sulimon Sattari, Iacopo Hachen, Iain D. Couzin, Liang Li) won the Best Paper Award at " +
           "ANTS 2026, the 15th International Conference on Swarm Intelligence, held in Darmstadt, Germany, on 8–10 June 2026. " +

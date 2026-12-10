@@ -160,7 +160,16 @@
         '<img class="thumb" src="' + esc(r.image) + '" alt="">' +
         '<div class="card-body"><h3>' + esc(r.title) + '</h3><p class="muted small">' + esc(r.summary) + "</p></div></a>";
     }).join("");
-    var news = sortedNews().filter(function (n) { return !isEvent(n); }).slice(0, 4).map(newsItem).join("");
+    // news with "pinned: true" always comes first on the home page
+    var allNews = sortedNews().filter(function (n) { return !isEvent(n); });
+    var news = allNews.filter(function (n) { return n.pinned; }).concat(allNews.filter(function (n) { return !n.pinned; }))
+      .slice(0, 4).map(newsItem).join("");
+    var highlights = (S.highlights || []).length
+      ? '<div class="wrap"><div class="highlights">' + S.highlights.map(function (h) {
+          return '<a class="highlight" href="' + esc(h.link || "#") + '"><span class="hl-label">' + esc(h.label) + "</span>" +
+            '<span class="hl-title">' + esc(h.title) + '</span><span class="hl-text">' + esc(h.text || "") + "</span></a>";
+        }).join("") + "</div></div>"
+      : "";
     var sel = PUBS.filter(function (p) { return p.selected; }).map(function (p, i) { return pubItem(p, "h" + i); }).join("");
     return '<section class="hero hero-photo"><div class="wrap">' +
       '<div class="hero-title">' +
@@ -170,7 +179,7 @@
       '<p class="tagline">' + esc(S.tagline) + "</p>" +
       '<p class="mission">' + esc(S.mission) + "</p>" +
       '<a class="btn" href="research.html">Our research</a><a class="btn ghost" href="join.html">Join us</a>' +
-      "</div></section>" +
+      "</div></section>" + highlights +
       '<div class="wrap section">' +
       "<h2>Research focus</h2><div class=\"grid grid-topics\">" + areas + "</div>" +
       '<div class="grid grid-2" style="margin-top:10px">' +
@@ -201,7 +210,9 @@
 
   pages.research = function () {
     return head("Research", esc(S.researchIntro || "")) +
-      '<div class="wrap section">' + R.map(function (r, i) {
+      '<div class="wrap section">' +
+      (S.missionFull ? '<p class="research-overview">' + esc(S.missionFull) + "</p>" : "") +
+      R.map(function (r, i) {
         return '<article class="project" id="topic-' + (i + 1) + '"><figure class="project-fig"><img src="' + esc(r.image) + '" alt="Figure: ' + esc(r.title) + '">' +
           (r.credit ? "<figcaption>" + esc(r.credit) + "</figcaption>" : "") + "</figure>" +
           "<div><h2 style=\"margin-top:0\">" + esc(r.title) + '</h2><p class="summary">' + esc(r.summary) + "</p><p>" + r.text + "</p>" +

@@ -34,7 +34,7 @@ window.PI = {
     "physics, particularly nonlinear wave equations, solitary waves, and bifurcation analysis."
   ],
 
-  interests: ["Collective behavior", "Information theory and causal inference", "Biophysics", "Fluid dynamics",
+  interests: ["Collective behaviour", "Information theory and causal inference", "Biophysics", "Fluid dynamics",
               "Time-series analysis", "Nonlinear waves and solitons"],
 
   // Newest first. "years" is free text.

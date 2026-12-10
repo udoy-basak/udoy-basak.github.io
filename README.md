@@ -181,6 +181,16 @@ In `data/news.js`, add a line anywhere (the page sorts by date):
 ```
 
 `type` is `"news"` or `"event"`. The home page shows the 4 newest items.
+Add `pinned: true` to an item to keep it first on the home page (the ANTS 2026 award is pinned now).
+
+### Home page text and highlight cards
+In `data/site.js`: `mission` is the short text on the home page (keep it to two sentences),
+`missionFull` is the longer paragraph at the top of the Research page, and `highlights` are the
+three cards under the moving picture (label, title, text, link).
+
+### Text size
+At the top of `assets/css/style.css`: `html { font-size: 17px }` sets headings, buttons and menus,
+`body { font-size: 18.5px }` sets normal text.
 
 ### Add a research area
 In `data/research.js`, copy a block and edit it. Put the picture in `assets/img/research/`.
