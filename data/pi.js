@@ -13,6 +13,14 @@ window.PI = {
 
   cv: "assets/pdf/Udoy_Basak_CV.pdf",
 
+  // Short "Background" box under the name: [what, where]. No years here.
+  background: [
+    ["Postdoctoral Researcher", "Max Planck Institute of Animal Behavior and University of Konstanz, Konstanz, Germany"],
+    ["PhD in Life Science", "Hokkaido University, Sapporo, Japan"],
+    ["MSc in Applied Mathematics", "Department of Mathematics, University of Dhaka, Bangladesh"],
+    ["BSc (Honours) in Mathematics", "Department of Mathematics, University of Dhaka, Bangladesh"]
+  ],
+
   bio: [
     "How do simple interactions between individuals give rise to complex collective behaviour? I am interested in " +
     "understanding the mathematical principles of self-organization in biological systems, using mathematics, statistics, " +

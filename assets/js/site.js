@@ -235,6 +235,8 @@
     return '<section class="pi-profile" id="pi"><p class="eyebrow">Principal Investigator</p>' +
       '<div class="pi-top"><div>' + photo + "</div><div>" +
       "<h2 class=\"pi-name\">" + esc(PI.name) + '</h2><p class="pi-role">' + esc(PI.title) + '</p><p class="pi-aff">' + esc(PI.affiliation) + "</p>" +
+      ((PI.background || []).length ? '<div class="pi-background"><h3>Background</h3><ul>' +
+        PI.background.map(function (b) { return "<li><strong>" + esc(b[0]) + "</strong>, " + esc(b[1]) + "</li>"; }).join("") + "</ul></div>" : "") +
       (PI.bio || []).map(function (p) { return "<p>" + p + "</p>"; }).join("") + linkHtml + "</div></div>" +
       '<details class="pi-cv"><summary>Show full CV</summary><div class="pi-cv-body">' + cvDetails + "</div></details></section>";
   }
@@ -481,9 +483,10 @@
     var open = (S.openings || []).length
       ? '<div class="openings">' + S.openings.map(function (o) {
           return '<article class="opening"><h2>' + esc(o.title) + "</h2><p>" + o.text + "</p>" +
-            ((o.points || []).length ? '<ul class="opening-points">' + o.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" : "") +
+            ((o.points || []).length ? '<ul class="opening-points">' + o.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" : "") +
+            (o.after || []).map(function (p) { return "<p>" + p + "</p>"; }).join("") +
             (o.funding ? '<p class="opening-funding"><strong>Possible funding:</strong> ' + o.funding + "</p>" : "") +
-            (c.email ? '<p class="opening-apply"><a class="btn" href="' + mailto(o.subject) + '">Apply by email</a>' +
+            (c.email ? '<p class="opening-apply"><a class="btn" href="' + mailto(o.subject) + '">' + esc(o.button || "Apply by email") + "</a>" +
               (o.subject ? '<span class="muted small">Subject: “' + esc(o.subject) + "”</span>" : "") + "</p>" : "") +
             "</article>";
         }).join("") + "</div>"

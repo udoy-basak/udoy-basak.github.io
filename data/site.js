@@ -87,6 +87,25 @@ window.SITE = {
       funding: "PUST Research and Technology Transfer Cell, or the government " +
                "<a href=\"https://most.gov.bd/\">National Science and Technology (NST) Fellowship</a> (Ministry of Science and Technology).",
       subject: "MSc thesis"
+    },
+    {
+      title: "Collaborations",
+      text: "We welcome collaborations with researchers studying <strong>collective motion</strong> who want to apply information theory " +
+            "to their data: for example, to detect interactions, leader–follower relations, causal influence or information flow. " +
+            "Systems we can work with include:",
+      points: [
+        "<strong>animal groups:</strong> fish schools, bird flocks, insects such as locusts, ants and bees, and mammals",
+        "<strong>cells and microorganisms:</strong> amoebae such as <em>Dictyostelium</em>, bacteria, migrating cells and tissues",
+        "<strong>humans:</strong> crowds, pedestrians and social groups",
+        "<strong>robot and drone swarms</strong>, and other self-propelled agents",
+        "<strong>any time series</strong> from interacting units, such as neural, physiological or ecological recordings"
+      ],
+      after: [
+        "We are also happy to collaborate on modelling collective motion and on nonlinear waves.",
+        "If you are interested, please email the PI with a short description of your system and data."
+      ],
+      button: "Email the PI",
+      subject: "Collaboration"
     }
   ],
   howToApply:
