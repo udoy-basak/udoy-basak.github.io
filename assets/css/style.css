@@ -402,3 +402,6 @@ img.zoomable:hover { transform: scale(1.04); }
 .hl-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: var(--accent-dark); line-height: 1.3; }
 .hl-text { font-size: .92rem; color: var(--muted); line-height: 1.45; }
 @media (max-width: 800px) { .highlights { grid-template-columns: 1fr; margin-top: 18px; } }
+/* white text on the home page: narrower column, so shorter lines */
+.hero-photo.animated .mission { max-width: 23em; }
+.hero-photo.animated .tagline { max-width: 28em; margin-left: auto; margin-right: auto; }
