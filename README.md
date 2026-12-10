@@ -1,5 +1,8 @@
 # Lab website
 
+**Step-by-step editing guide (PDF): [guide/Website_Guide.pdf](guide/Website_Guide.pdf)**. It covers every section:
+which file to open, how to add / change / delete, and tips.
+
 A simple lab website for GitHub Pages. No build tools needed.
 All the content lives in the **`data/`** folder. You edit those files; the pages fill themselves in.
 

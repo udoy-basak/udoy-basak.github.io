@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How to update the lab website – step-by-step guide</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1f2933; }
+  h1 { font-family: Georgia, serif; color: #0e4a39; font-size: 22pt; margin: 0 0 4px; }
+  h2 { font-family: Georgia, serif; color: #fff; background: #1c5a41; font-size: 14pt; padding: 6px 10px; border-radius: 5px; margin: 22px 0 8px; page-break-after: avoid; }
+  h3 { color: #1c5a41; font-size: 11.5pt; margin: 12px 0 4px; page-break-after: avoid; }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  code, .file { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #eef3f1; padding: 1px 4px; border-radius: 3px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f4f7f6; border: 1px solid #d5e2dd; border-left: 4px solid #1c5a41; padding: 7px 9px; border-radius: 4px; white-space: pre-wrap; page-break-inside: avoid; margin: 5px 0 8px; }
+  .where { background: #fff7e0; border: 1px solid #f0d58a; border-radius: 5px; padding: 5px 9px; margin: 6px 0; }
+  .tip { background: #e9f5ef; border: 1px solid #b8dccb; border-radius: 5px; padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+  .tip b:first-child { color: #1c5a41; }
+  .warn { background: #fdecec; border: 1px solid #f1b8b8; border-radius: 5px; padding: 6px 10px; margin: 8px 0; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.8pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #cfdcd6; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #e3efe9; }
+  .sub { color: #52606d; margin-bottom: 14px; }
+  .toc { columns: 2; font-size: 10pt; }
+  .toc li { break-inside: avoid; }
+  .newpage { page-break-before: always; }
+</style></head>
+<body>
+
+<h1>How to update the lab website</h1>
+<p class="sub">Collective &amp; Nonlinear Dynamics Lab (Basak Lab) · <b>https://udoy-basak.github.io</b><br>
+Step-by-step guide: for each section of the website, which file to open, how to add / change / delete, and important tips.</p>
+
+<h3>Contents</h3>
+<ol class="toc">
+  <li>How editing works (read this first)</li>
+  <li>Golden rules (so nothing breaks)</li>
+  <li>Home page and general settings</li>
+  <li>Research</li>
+  <li>People – your own profile (PI)</li>
+  <li>People – current members</li>
+  <li>People – alumni</li>
+  <li>Publications</li>
+  <li>News and events</li>
+  <li>Gallery</li>
+  <li>Blog</li>
+  <li>Teaching</li>
+  <li>Join us (positions, collaborations, contact)</li>
+  <li>Photos and PDF files</li>
+  <li>Logo and banner (MATLAB)</li>
+  <li>Visitor statistics and Google</li>
+  <li>If something goes wrong</li>
+  <li>Quick reference table</li>
+</ol>
+
+<!-- ===================================================== -->
+<h2>1. How editing works (read this first)</h2>
+<p>All the content of the website is in small text files in the folder <span class="file">data/</span>. You change those files on GitHub; the website updates itself in about 1–2 minutes. You do not need to install anything.</p>
+
+<h3>To change a text file</h3>
+<ol>
+  <li>Go to <b>https://github.com/udoy-basak/udoy-basak.github.io</b> and sign in.</li>
+  <li>Click the folder (for example <span class="file">data</span>), then the file (for example <span class="file">news.js</span>).</li>
+  <li>Click the <b>pencil icon</b> (top right of the file: "Edit this file").</li>
+  <li>Make your change.</li>
+  <li>Click the green <b>Commit changes…</b> button, then <b>Commit changes</b> again in the window that opens.</li>
+  <li>Wait 1–2 minutes, open the website and press <b>Ctrl + F5</b> (forces the browser to show the newest version).</li>
+</ol>
+
+<h3>To upload a photo or PDF</h3>
+<ol>
+  <li>Open the folder where it belongs (for example <span class="file">assets/img/people</span>).</li>
+  <li>Click <b>Add file → Upload files</b>, drag your file in, click <b>Commit changes</b>.</li>
+  <li>Then write the file's path in the data file, for example <code>photo: "assets/img/people/jane_doe.jpg"</code>.</li>
+</ol>
+
+<h3>To delete a file (photo, PDF)</h3>
+<ol>
+  <li>Open the file on GitHub, click the <b>three dots (…)</b> at the top right → <b>Delete file</b> → <b>Commit changes</b>.</li>
+  <li>Also remove the line that mentions it in the data file, otherwise the website shows a broken picture.</li>
+</ol>
+
+<div class="tip"><b>Tip:</b> the easiest way to add anything (a paper, a person, a news item) is to <b>copy an existing block, paste it, and change the text</b>. Then you automatically have the right format.</div>
+
+<!-- ===================================================== -->
+<h2>2. Golden rules (so nothing breaks)</h2>
+<ol>
+  <li><b>Text goes between straight double quotes:</b> <code>"like this"</code>. If your text itself contains a double quote, write <code>\"</code> (or use single quotes ' inside).</li>
+  <li><b>Blocks <code>{ … }</code> in a list are separated by a comma.</b> A missing or extra comma is the most common mistake.</li>
+  <li><b>Do not delete the brackets</b> <code>[ ]</code> and <code>{ }</code> or the field names (the words before the colon, like <code>title:</code>).</li>
+  <li><b>Lines starting with <code>//</code> are notes.</b> They are ignored by the website. To "switch on" an example, remove the <code>//</code>.</li>
+  <li><b>Dates:</b> <code>"2027-03-15"</code> (year-month-day), or <code>"2027-03"</code>, or just <code>"2027"</code>.</li>
+  <li><b>File names:</b> small letters, no spaces, no special characters: <code>jane_doe.jpg</code> (not <code>Jane Doe (1).JPG</code>).</li>
+  <li><b>Long text</b> can be split over several lines like this:<pre>text: "First part of the sentence, " +
+      "second part of the sentence.",</pre></li>
+  <li><b>One change at a time:</b> commit, check the website, then do the next change. If something breaks, you know which change caused it.</li>
+</ol>
+<div class="warn"><b>If a page becomes blank after an edit:</b> a comma or quote is missing in the file you just edited. See section 17 to undo the change in one click.</div>
+
+<!-- ===================================================== -->
+<h2 class="newpage">3. Home page and general settings</h2>
+<div class="where">File: <span class="file">data/site.js</span></div>
+<table>
+  <tr><th>What you see on the website</th><th>Field in <span class="file">site.js</span></th></tr>
+  <tr><td>Lab name (top of every page and home page)</td><td><code>labName</code></td></tr>
+  <tr><td>Short name ("Basak Lab")</td><td><code>labShortName</code></td></tr>
+  <tr><td>Department line in the top bar</td><td><code>institutionShort</code> (and <code>institution</code>)</td></tr>
+  <tr><td>Yellow keywords on the home page</td><td><code>tagline</code></td></tr>
+  <tr><td>White text on the home page (keep it to 2 sentences)</td><td><code>mission</code></td></tr>
+  <tr><td>Long paragraph at the top of the Research page</td><td><code>missionFull</code></td></tr>
+  <tr><td>Sentence under "Research" title</td><td><code>researchIntro</code></td></tr>
+  <tr><td>Your name in bold in author lists</td><td><code>highlightAuthor</code> (must match exactly, e.g. "Udoy S. Basak")</td></tr>
+  <tr><td>Email and postal address (footer, Join us, contact)</td><td><code>contact: { email, address }</code></td></tr>
+  <tr><td>Google Scholar, ORCID, ResearchGate, GitHub, LinkedIn buttons</td><td><code>links: { … }</code> (write <code>""</code> to hide one)</td></tr>
+  <tr><td>Logo picture</td><td><code>logo</code> (<code>""</code> hides it)</td></tr>
+  <tr><td>Visitor statistics code</td><td><code>goatcounter</code> (do not change)</td></tr>
+</table>
+<h3>The home page also shows automatically</h3>
+<ul>
+  <li><b>Research focus</b> cards: research areas with <code>home: true</code> (section 4).</li>
+  <li><b>Latest news</b>: the 4 newest news items (section 9). Events are not shown there.</li>
+  <li><b>Selected publications</b>: papers with <code>selected: true</code> (section 8).</li>
+</ul>
+<div class="tip"><b>Tip:</b> the moving background (birds, cells, fish, locusts, wave) is drawn by the program itself (<span class="file">assets/js/site.js</span>, function <code>heroAnimation</code>). You do not need to touch it. If a visitor's computer is set to "reduce motion", it shows a still picture.</div>
+<div class="tip"><b>Tip:</b> after changing the lab name, also update the name in the page titles for Google: the files <span class="file">index.html</span>, <span class="file">people.html</span>, … (lines starting with <code>&lt;title&gt;</code> and <code>&lt;meta</code>). Ask for help if unsure; the website works even if you do not.</div>
+
+<!-- ===================================================== -->
+<h2>4. Research</h2>
+<div class="where">File: <span class="file">data/research.js</span> · Pictures: <span class="file">assets/img/research/</span></div>
+<p>Each block <code>{ … }</code> is one research area (one card on the home page, one section on the Research page).</p>
+<pre>{
+  title: "Inferring Causal Interactions in Collective Behaviour",
+  image: "assets/img/research/interaction.svg",
+  credit: "Figure from Basak et al., Scientific Reports (2023), CC BY 4.0.",
+  home: true,
+  summary: "One short question or sentence for the card.",
+  text: "The longer description shown on the Research page.",
+  papers: [ "10.1126/sciadv.abj1720", "10.1103/physreve.102.012404" ]
+},</pre>
+<ul>
+  <li><b>Add an area:</b> copy a block, paste it, edit it. Upload its picture to <span class="file">assets/img/research/</span>.</li>
+  <li><b>Change the order:</b> move the whole block up or down (with its comma).</li>
+  <li><b>Remove from the home page only:</b> set <code>home: false</code>.</li>
+  <li><b>Delete an area:</b> delete the whole block from <code>{</code> to <code>},</code>.</li>
+  <li><b>Related papers:</b> write each paper's DOI exactly as in <span class="file">publications.js</span>. For a paper without DOI, write the beginning of its title. The title, journal and buttons are filled in automatically.</li>
+  <li><b>credit:</b> optional small line under the picture (source and licence). Leave it out if the figure is your own drawing.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2 class="newpage">5. People – your own profile (PI)</h2>
+<div class="where">File: <span class="file">data/pi.js</span> · Photo: <span class="file">assets/img/people/udoy_basak.jpg</span> · CV: <span class="file">assets/pdf/Udoy_Basak_CV.pdf</span></div>
+<table>
+  <tr><th>Part of your profile</th><th>Field</th><th>How to change</th></tr>
+  <tr><td>Name, job title, university</td><td><code>name</code>, <code>title</code>, <code>affiliation</code></td><td>Edit the text.</td></tr>
+  <tr><td>Photo</td><td><code>photo</code></td><td>Upload a new photo with the <b>same file name</b> <code>udoy_basak.jpg</code> (GitHub replaces the old one), or upload a new name and change <code>photo</code>.</td></tr>
+  <tr><td>CV (PDF button)</td><td><code>cv</code></td><td>Upload your new CV as <code>Udoy_Basak_CV.pdf</code> into <span class="file">assets/pdf/</span>; it replaces the old one.</td></tr>
+  <tr><td>Green "Background" box</td><td><code>background</code></td><td>Each line is <code>["What", "Where"]</code>, no years.</td></tr>
+  <tr><td>Biography paragraphs</td><td><code>bio</code></td><td>Each paragraph is one text between quotes, separated by commas.</td></tr>
+  <tr><td>Research interest tags</td><td><code>interests</code></td><td>A list of short words: <code>["Collective behaviour", "Biophysics"]</code>.</td></tr>
+  <tr><td>"Show full CV": positions</td><td><code>positions</code></td><td><code>{ years: "2022 – present", role: "…", place: "…" }</code>, newest first.</td></tr>
+  <tr><td>"Show full CV": education</td><td><code>education</code></td><td><code>{ years: "…", degree: "…", place: "…" }</code>.</td></tr>
+  <tr><td>Grants, memberships</td><td><code>grants</code>, <code>memberships</code></td><td>Simple lists of text.</td></tr>
+</table>
+<div class="tip"><b>Tip:</b> a square-ish, recent, professional photo (plain background) looks best. Keep it under 500 KB.</div>
+
+<!-- ===================================================== -->
+<h2>6. People – current members</h2>
+<div class="where">File: <span class="file">data/people.js</span>, the list <code>current: [ … ]</code> · Photos: <span class="file">assets/img/people/</span></div>
+<p>While the list is empty, the "Current members" part is hidden and visitors see a link to "Join us".</p>
+<h3>Add a member</h3>
+<ol>
+  <li>Upload the photo to <span class="file">assets/img/people/</span> (e.g. <code>jane_doe.jpg</code>).</li>
+  <li>In <code>current: [ … ]</code>, add a block (there is an example with <code>//</code> in the file; remove the <code>//</code>):</li>
+</ol>
+<pre>{
+  name: "Jane Doe",
+  role: "MSc thesis student",
+  photo: "assets/img/people/jane_doe.jpg",
+  bio: "Works on information-theoretic analysis of animal trajectories.",
+  email: "",
+  links: { scholar: "", github: "", website: "" }
+},</pre>
+<ul>
+  <li><b>No photo?</b> write <code>photo: ""</code>; the person's initials are shown in a circle.</li>
+  <li><b>Remove a member:</b> delete their block (from <code>{</code> to <code>},</code>).</li>
+  <li><b>Member finished?</b> delete them from <code>current</code> and add them to <code>alumni</code> (section 7).</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2>7. People – alumni</h2>
+<div class="where">File: <span class="file">data/people.js</span>, the list <code>alumni: [ … ]</code></div>
+<pre>{
+  name: "Misha Tasfia",
+  photo: "assets/img/people/misha_tasfia.jpeg",
+  roll: "190329",
+  session: "2018–19",
+  role: "Bachelor thesis student",
+  thesis: "",
+  supervisor: "Udoy S. Basak",
+  coSupervisor: "",
+  now: "Master's student, Pabna University of Science and Technology"
+},</pre>
+<ul>
+  <li><b>role</b> decides the group: words with <i>PhD</i>, <i>Master</i>/<i>MSc</i>, <i>Bachelor</i>/<i>BSc</i> go into those tables; anything else goes to "Other".</li>
+  <li><b>Order does not matter:</b> the website sorts each group by session (newest first), then roll number.</li>
+  <li><b>thesis</b> is shown for Master's and PhD students.</li>
+  <li><b>If you co-supervised:</b> main supervisor in <code>supervisor</code>, <code>"Udoy S. Basak"</code> in <code>coSupervisor</code>. Optional <code>supervisorLink: "https://…"</code> makes the name clickable.</li>
+  <li><b>now:</b> where the person is now (job or study). <code>""</code> leaves it empty.</li>
+  <li>A photo works whether it ends in <code>.jpg</code> or <code>.jpeg</code>.</li>
+</ul>
+<div class="warn"><b>Privacy:</b> photos and roll numbers are public on the internet. Ask each student before adding their photo.</div>
+
+<!-- ===================================================== -->
+<h2 class="newpage">8. Publications</h2>
+<div class="where">File: <span class="file">data/publications.js</span> · PDFs: <span class="file">assets/pdf/</span></div>
+<h3>Add a paper</h3>
+<p>Copy the first block, paste it <b>at the top</b> of the list (newest first), and edit:</p>
+<pre>{
+  title: "Paper title",
+  authors: ["Udoy S. Basak", "Second Author", "Third Author"],
+  journal: "Journal name",
+  year: 2027, volume: "12", number: "3", pages: "100–110",
+  doi: "10.xxxx/xxxxx",
+  pdf: "", code: "", status: "published"
+},</pre>
+<ul>
+  <li><b>authors:</b> each name between quotes, separated by commas. Your name is shown in bold automatically if written exactly as in <code>highlightAuthor</code> ("Udoy S. Basak").</li>
+  <li><b>doi:</b> only the DOI itself (starting with <code>10.</code>), not the full https address. The DOI button and BibTeX are made automatically.</li>
+  <li><b>pdf:</b> upload the PDF to <span class="file">assets/pdf/</span> (e.g. <code>Basak2027_JournalName.pdf</code>) and write <code>pdf: "assets/pdf/Basak2027_JournalName.pdf"</code>.</li>
+  <li><b>status:</b> <code>"published"</code>, <code>"submitted"</code> or <code>"in preparation"</code>.</li>
+  <li><b>selected: true</b> also shows the paper on the home page under "Selected publications".</li>
+  <li><b>Conference paper:</b> add <code>type: "conference"</code>, and <code>series</code> / <code>publisher</code> if you like.</li>
+  <li><b>Delete a paper:</b> delete its whole block.</li>
+</ul>
+<div class="warn"><b>PDF copyright:</b> only upload PDFs you are allowed to share: open-access articles (CC BY, CC BY-NC-ND, …) or your accepted manuscript where the publisher allows it. Do not upload the publisher's final PDF of a paywalled article (e.g. Springer LNCS).</div>
+<div class="tip"><b>Tip:</b> when you add a paper, also add a news item "Paper published in …" (section 9) and, if it belongs to a research area, its DOI in <span class="file">research.js</span> (section 4).</div>
+
+<!-- ===================================================== -->
+<h2>9. News and events</h2>
+<div class="where">File: <span class="file">data/news.js</span> · Photos: <span class="file">assets/img/news/</span></div>
+<p>Add a block anywhere in the list; the website sorts everything by date.</p>
+<h3>A news item (paper, award, announcement)</h3>
+<pre>{ date: "2027-03-15", type: "news", title: "Paper published in Physical Review E",
+  text: "&lt;em&gt;Paper title&lt;/em&gt;, by A, B and C, is published in &lt;em&gt;Physical Review E&lt;/em&gt; 115, 012345 (2027). " +
+        "&lt;a href=\"https://doi.org/10.xxxx/xxxxx\"&gt;Read the paper&lt;/a&gt;" },</pre>
+<h3>An event (talk, conference, workshop)</h3>
+<pre>{ date: "2027-05-20", type: "event", title: "Invited talk at …",
+  location: "University of …, City, Country",
+  text: "Title of the talk.",
+  image: "assets/img/news/talk_2027.jpg",
+  imageAlt: "Udoy S. Basak giving a talk at …" },</pre>
+<ul>
+  <li><b>type:</b> <code>"news"</code> → "News" list. <code>"event"</code> → "Upcoming events" until the date has passed, then automatically "Past events".</li>
+  <li><b>image</b> (optional): upload the photo to <span class="file">assets/img/news/</span>. It appears with the item and in the Gallery automatically. <b>imageAlt</b> describes the photo (for blind visitors and Google).</li>
+  <li><b>Links in the text:</b> <code>&lt;a href=\"https://…\"&gt;Read the paper&lt;/a&gt;</code> (note the <code>\"</code>). Italic: <code>&lt;em&gt;…&lt;/em&gt;</code>. Small line: <code>&lt;span class=\"small\"&gt;…&lt;/span&gt;</code>.</li>
+  <li><b>pinned: true</b> keeps an item first on the home page.</li>
+  <li><b>Delete:</b> remove the whole block.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2 class="newpage">10. Gallery</h2>
+<div class="where">File: <span class="file">data/gallery.js</span> · Photos: <span class="file">assets/img/gallery/</span></div>
+<ul>
+  <li>Photos attached to <b>news items</b> appear in the Gallery <b>automatically</b>; nothing to do.</li>
+  <li><b>Other photos</b> (lab dinner, visitors, field trips): upload to <span class="file">assets/img/gallery/</span>, then add one line:
+  <pre>{ image: "assets/img/gallery/lab_dinner_2027.jpg", caption: "Lab dinner after the semester", date: "2027-01-20" },</pre></li>
+  <li><b>Delete a photo:</b> remove its line (and the file, if you like).</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2>11. Blog</h2>
+<div class="where">Files: <span class="file">blog/posts/</span> (the posts) and <span class="file">data/blog.js</span> (the list) · Pictures: <span class="file">blog/images/</span></div>
+<h3>Step 1 – write the post</h3>
+<p>In <span class="file">blog/posts</span>, click <b>Add file → Create new file</b>, name it with date and short title, e.g. <code>2027-01-15-why-locusts-swarm.md</code>, and write:</p>
+<pre># Why do locusts swarm?
+
+A normal paragraph. Leave an empty line between paragraphs.
+
+## A section heading
+
+Some **bold** text, some *italic* text, and a [link](https://example.org).
+
+- a list item
+- another item
+
+![A picture](blog/images/swarm.jpg)
+
+&gt; A quotation.</pre>
+<h3>Step 2 – list the post</h3>
+<p>In <span class="file">data/blog.js</span>, copy the existing block and edit it:</p>
+<pre>{
+  slug: "why-locusts-swarm",
+  title: "Why do locusts swarm?",
+  date: "2027-01-15",
+  summary: "One or two sentences that make people want to read it.",
+  image: "",
+  file: "blog/posts/2027-01-15-why-locusts-swarm.md"
+},</pre>
+<ul>
+  <li><b>slug:</b> short name for the post's web address: small letters and dashes only, different for each post.</li>
+  <li><b>Delete a post:</b> remove its block in <span class="file">blog.js</span> (and the .md file if you like).</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2>12. Teaching</h2>
+<div class="where">File: <span class="file">data/teaching.js</span> · Lecture PDFs: <span class="file">teaching/&lt;course&gt;/</span></div>
+<ol>
+  <li>Put the PDFs in one folder per course, e.g. <span class="file">teaching/MATH2201/</span>. Easiest way: on your computer make a folder <code>MATH2201</code> with the PDFs inside, open <span class="file">teaching</span> on GitHub, click <b>Add file → Upload files</b>, and <b>drag the whole folder</b> in. GitHub keeps the folder name. (Later lectures: open <span class="file">teaching/MATH2201</span> and upload into it.)</li>
+  <li>Add a course block (an example with <code>//</code> is in the file):</li>
+</ol>
+<pre>{
+  code: "MATH 2201",
+  title: "Ordinary Differential Equations",
+  level: "Undergraduate, 2nd year",
+  semester: "Spring 2027",
+  current: true,
+  description: "One or two sentences about the course.",
+  syllabus: "teaching/MATH2201/syllabus.pdf",
+  notes: [
+    { title: "Lecture 1: Introduction", file: "teaching/MATH2201/lecture01.pdf" },
+    { title: "Lecture 2: First-order equations", file: "teaching/MATH2201/lecture02.pdf" }
+  ]
+},</pre>
+<ul>
+  <li><b>current: true</b> → shown under "Current courses"; <code>false</code> → "Previous courses".</li>
+  <li><b>Add a lecture:</b> upload the PDF, add one line to <code>notes</code> (comma between lines).</li>
+  <li><b>Guest lecture</b> (like the VTK lecture): same format, with <code>syllabus: ""</code>.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2 class="newpage">13. Join us (positions, collaborations, contact)</h2>
+<div class="where">File: <span class="file">data/site.js</span>, fields <code>joinIntro</code>, <code>openings</code>, <code>howToApply</code>, <code>joinContactNote</code></div>
+<p>Each box on the Join us page (PhD positions, MSc thesis, Collaborations) is one block in <code>openings: [ … ]</code>:</p>
+<pre>{
+  title: "PhD positions",
+  text: "Potential PhD candidates are advised to contact the PI.",
+  points: [ "first bullet point", "second bullet point" ],
+  after: [ "Paragraph after the list." ],
+  funding: "PUST Research and Technology Transfer Cell, or …",
+  button: "Apply by email",
+  subject: "PhD application"
+},</pre>
+<ul>
+  <li><b>title, text:</b> heading and first paragraph of the box.</li>
+  <li><b>points</b> (optional): bullet list. <b>after</b> (optional): paragraphs after the list.</li>
+  <li><b>funding</b> (optional): shown as "Possible funding: …". Links allowed: <code>&lt;a href=\"https://…\"&gt;name&lt;/a&gt;</code>.</li>
+  <li><b>button</b>: the button text (default "Apply by email"). <b>subject</b>: the email subject that is filled in automatically.</li>
+  <li><b>Order of boxes</b> = order of blocks. <b>Remove a box:</b> delete its block. <b>No positions at all:</b> <code>openings: []</code>.</li>
+  <li><b>Contact box</b> uses <code>contact.email</code> and <code>contact.address</code> (top of <span class="file">site.js</span>).</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2>14. Photos and PDF files</h2>
+<table>
+  <tr><th>What</th><th>Folder</th><th>Good size</th></tr>
+  <tr><td>People photos</td><td><span class="file">assets/img/people/</span></td><td>square, about 600 × 600 px, &lt; 500 KB</td></tr>
+  <tr><td>News / event photos</td><td><span class="file">assets/img/news/</span></td><td>about 1200 px wide, &lt; 500 KB</td></tr>
+  <tr><td>Gallery photos</td><td><span class="file">assets/img/gallery/</span></td><td>about 1600 px wide, &lt; 1 MB</td></tr>
+  <tr><td>Research figures</td><td><span class="file">assets/img/research/</span></td><td>about 1200 px wide; PNG for diagrams</td></tr>
+  <tr><td>Paper PDFs</td><td><span class="file">assets/pdf/</span></td><td>&lt; 10 MB</td></tr>
+  <tr><td>Lecture PDFs</td><td><span class="file">teaching/&lt;course&gt;/</span></td><td>&lt; 20 MB</td></tr>
+  <tr><td>Blog pictures</td><td><span class="file">blog/images/</span></td><td>about 1200 px wide</td></tr>
+</table>
+<ul>
+  <li><b>Phone photos are very large</b> (4–8 MB). Make them smaller before uploading: in Windows, open with <b>Photos → … → Resize image</b>, or use <b>squoosh.app</b> in the browser.</li>
+  <li><b>Replace a picture</b> without editing any text: upload a new file with <b>exactly the same name</b>.</li>
+  <li>GitHub limits: 100 MB per file, about 1 GB for the whole site (now about 30 MB, so plenty of room).</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2>15. Logo and banner (MATLAB)</h2>
+<ul>
+  <li><b>Logo:</b> <span class="file">assets/img/logo.svg</span> (website) and <span class="file">assets/img/favicon.svg</span> (browser tab). One-colour versions: <span class="file">assets/img/logo-versions/</span>. MATLAB code: folder <span class="file">logo_matlab/</span> (<code>make_logo</code>, <code>make_letterhead_logo</code> for the letter-pad badge).</li>
+  <li><b>LinkedIn banner and movie:</b> folder <span class="file">banner/</span>. In MATLAB, run <code>make_banner_png</code> (still picture for LinkedIn) or <code>make_banner_movie</code> (MP4). Change the text at the top of those two files. See <span class="file">banner/README.md</span>.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2 class="newpage">16. Visitor statistics and Google</h2>
+<h3>Visitor statistics (private, only you)</h3>
+<ul>
+  <li>Open <b>https://basaklab.goatcounter.com</b> and log in with your GoatCounter email and password (or click "Site statistics" at the very bottom of the website).</li>
+  <li>Shows visitors per day, pages, countries and where visitors came from. No cookies are used.</li>
+</ul>
+<h3>Google search</h3>
+<ul>
+  <li>Open <b>https://search.google.com/search-console</b> (property https://udoy-basak.github.io/).</li>
+  <li>After a <b>big change</b> (new lab name, new page): paste the page address into the top bar "Inspect any URL", press Enter, then <b>Request indexing</b>. Google updates within a few days to 2 weeks.</li>
+  <li><b>Do not delete</b> the files <span class="file">google41dd6020569eb3ec.html</span> and <span class="file">google6928d662d4855235.html</span>: they prove to Google that you own the site.</li>
+  <li><span class="file">sitemap.xml</span> lists all pages for Google. If you ever add a new page, add its address there too.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2>17. If something goes wrong</h2>
+<table>
+  <tr><th>Problem</th><th>What to do</th></tr>
+  <tr><td>A page is blank after my edit</td><td>A comma, quote or bracket is missing in the file you just edited. Open the file → <b>History</b> (top right) → open your last change to see what changed, and fix it. Or undo it: edit the file again and paste back the old text.</td></tr>
+  <tr><td>My change does not show</td><td>Wait 2 minutes, then press <b>Ctrl + F5</b>. Still old? Open the <b>Actions</b> tab of the repository: a green tick means published; a red cross means it failed (see next row).</td></tr>
+  <tr><td>Actions shows a red cross</td><td>Usually a temporary GitHub problem. Click the failed run → <b>Re-run all jobs</b>.</td></tr>
+  <tr><td>A photo does not appear</td><td>Check the file name and path letter by letter (<code>.jpg</code> vs <code>.JPG</code> matters, spaces are not allowed).</td></tr>
+  <tr><td>Bold name missing in publications</td><td>The author name must be written exactly as <code>highlightAuthor</code> in <span class="file">site.js</span>.</td></tr>
+  <tr><td>I want an older version back</td><td>Every change is saved. Open the file → <b>History</b> → choose a version → copy its text back.</td></tr>
+</table>
+<div class="tip"><b>Tip:</b> to test an edit safely, you can also preview the website on your computer: download the repository (Code → Download ZIP), unzip, and double-click <span class="file">index.html</span>. All pages work this way except opening a single blog post (that only works on the real website).</div>
+<div class="tip"><b>Safety net:</b> nothing can be lost for good. GitHub keeps every version of every file, so any mistake can be undone (see "History" above). If you are stuck, the website keeps showing the last working version until you fix the file.</div>
+
+<!-- ===================================================== -->
+<h2>18. Quick reference table</h2>
+<table>
+  <tr><th>I want to change…</th><th>File</th><th>Section</th></tr>
+  <tr><td>Lab name, home text, keywords, email, links</td><td><span class="file">data/site.js</span></td><td>3</td></tr>
+  <tr><td>Research areas, figures, related papers</td><td><span class="file">data/research.js</span></td><td>4</td></tr>
+  <tr><td>My profile, photo, CV, background, bio</td><td><span class="file">data/pi.js</span></td><td>5</td></tr>
+  <tr><td>Current members, alumni</td><td><span class="file">data/people.js</span></td><td>6, 7</td></tr>
+  <tr><td>Papers, PDFs, selected papers</td><td><span class="file">data/publications.js</span></td><td>8</td></tr>
+  <tr><td>News, awards, talks, events</td><td><span class="file">data/news.js</span></td><td>9</td></tr>
+  <tr><td>Extra photos</td><td><span class="file">data/gallery.js</span></td><td>10</td></tr>
+  <tr><td>Blog posts</td><td><span class="file">blog/posts/*.md</span> + <span class="file">data/blog.js</span></td><td>11</td></tr>
+  <tr><td>Courses and lecture notes</td><td><span class="file">data/teaching.js</span></td><td>12</td></tr>
+  <tr><td>PhD / MSc / collaboration boxes</td><td><span class="file">data/site.js</span> (<code>openings</code>)</td><td>13</td></tr>
+  <tr><td>Colours, text size</td><td><span class="file">assets/css/style.css</span> (top: <code>--accent</code>, <code>font-size</code>)</td><td>–</td></tr>
+  <tr><td>Logo, LinkedIn banner</td><td><span class="file">logo_matlab/</span>, <span class="file">banner/</span></td><td>15</td></tr>
+</table>
+<p style="margin-top:14px;color:#52606d">This guide is saved in the repository as <span class="file">guide/Website_Guide.pdf</span> (and <span class="file">guide/website_guide.html</span>, which you can edit).</p>
+
+</body></html>
