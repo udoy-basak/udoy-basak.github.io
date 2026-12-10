@@ -405,3 +405,7 @@ img.zoomable:hover { transform: scale(1.04); }
 /* white text on the home page: narrower column, so shorter lines */
 .hero-photo.animated .mission { max-width: 23em; }
 .hero-photo.animated .tagline { max-width: 28em; margin-left: auto; margin-right: auto; }
+/* home page: slightly larger keywords and white text */
+.hero-photo.animated .tagline { font-size: 1.12rem; }
+.hero-photo.animated .mission { font-size: 1.3rem; }
+@media (max-width: 700px) { .hero-photo.animated .mission { font-size: 1.15rem; } }
