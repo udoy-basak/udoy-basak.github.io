@@ -32,16 +32,6 @@ window.SITE = {
     "We study how simple interactions between individuals create collective behaviour, in animal groups, " +
     "cells and nonlinear waves. We combine data, information theory and mathematical models.",
 
-  // Three highlight cards under the moving picture on the home page
-  highlights: [
-    { label: "Award", title: "Best Paper Award, ANTS 2026",
-      text: "15th International Conference on Swarm Intelligence, Darmstadt", link: "news.html" },
-    { label: "Publication", title: "Science Advances (2022)",
-      text: "Modes of information flow in collective cohesion", link: "https://doi.org/10.1126/sciadv.abj1720" },
-    { label: "Press", title: "Hokkaido University press release (2026)",
-      text: "How single cells ‘surf’ chemical waves to form a collective", link: "https://www.global.hokudai.ac.jp/news/27769/" }
-  ],
-
   // The full paragraph, shown at the top of the Research page
   missionFull:
     "Our research lies at the intersection of mathematical biology and complex systems. " +
