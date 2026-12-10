@@ -29,8 +29,8 @@ window.SITE = {
 
   // Short mission shown on the home page (keep it to two sentences)
   mission:
-    "We study how simple interactions between individuals create collective behaviour, in animal groups, " +
-    "cells and nonlinear waves. We combine data, information theory and mathematical models.",
+    "We study how simple interactions between individuals create collective behaviour in animal groups and cells. " +
+    "We also study nonlinear waves and the spread of infectious diseases, combining data, information theory and mathematical models.",
 
   // The full paragraph, shown at the top of the Research page
   missionFull:
