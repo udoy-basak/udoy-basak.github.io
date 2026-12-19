@@ -294,7 +294,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
 </section>
 
 <script>
-{
+(function(){'use strict';
 const g=9.81,SLOW=5,N=1200,BN='০১২৩৪৫৬৭৮৯',bn=s=>String(s).replace(/\d/g,d=>BN[d]);
 const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
 const svg=$('stage'),sl=$('xb'),wh=$('wh'),go=$('go'),msg=$('msg');
@@ -430,7 +430,7 @@ fetch('https://basaklab.goatcounter.com/counter/'+encodeURIComponent('/blog/brac
  .then(r=>r.ok?r.json():null)
  .then(d=>{if(!d||d.count==null)return;const e=$('reads');e.textContent=`পড়া হয়েছে ${bn(String(d.count))} বার`;e.hidden=false})
  .catch(()=>{});
-}
+})();
 </script>
 <script>
 /* compatibility: move fill/stroke var() colours from SVG attributes into style (older Safari/WebViews ignore var() in attributes) */
