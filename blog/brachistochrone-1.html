@@ -136,6 +136,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 .parts .soon{opacity:.55}
 a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font:600 15px "Anek Bangla",sans-serif;color:var(--red)}
 @supports not (aspect-ratio:1/1){svg[id]{height:62vw;max-height:520px}}
+/* phones: controls directly under the animation, captions and code links after them */
+@media(max-width:860px){
+ .race>figure,.race>.panel,.lab>figure,.lab>.panel,.story>figure,.story>.scap{display:contents}
+ .race,.lab,.story{row-gap:12px}
+ .race>figure>*,.lab>figure>*,.story>figure>*{order:5}
+ .race>figure>figcaption,.lab>figure>figcaption,.story>figure>figcaption{order:20}
+ .panel>*,.scap>*{order:6}
+ .panel>h3,.panel>h2,.panel>.kick,.panel>.q,.panel>p:not(.msg){order:1}
+ .panel>.guess,.panel>button,.panel>.btns,.panel>.ctl,.panel>.chk,.scap>.tabs,.scap>.nav2{order:5}
+ .panel>.msg,.panel>#msg{order:7}
+}
 </style>
 </head>
 <body>
