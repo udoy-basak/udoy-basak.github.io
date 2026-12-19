@@ -474,7 +474,31 @@
           }).catch(function () {});
       });
     }, 0);
+    // posts with the same "series" are shown together as one card, parts listed in order
+    var SERIES = window.BLOG_SERIES || {}, shown = {};
+    function readsSpan(p) {
+      return '<span class="blog-reads" data-path="' + esc(p.url ? "/" + p.url : "/post.html?p=" + p.slug) + '" data-bn="' + (/[\u0980-\u09FF]/.test(p.title) ? "1" : "0") + '"></span>';
+    }
+    function seriesCard(key) {
+      var s = SERIES[key] || {}, parts = BLOG.filter(function (q) { return q.series === key; })
+        .sort(function (a, b) { return (a.part || 0) - (b.part || 0); });
+      var first = parts[0], bn = function (n) { return String(n).replace(/\d/g, function (x) { return "০১২৩৪৫৬৭৮৯"[x]; }); };
+      return '<article class="blog-item blog-series">' +
+        (s.image ? '<a href="' + esc(postUrl(first)) + '" class="blog-thumb"><img src="' + esc(s.image) + '" alt=""></a>' : "") +
+        '<div class="blog-text">' +
+        (s.topic ? '<p class="blog-topic">' + esc(s.topic) + " · " + bn(parts.length) + " পর্বের সিরিজ</p>" : "") +
+        '<h2><a href="' + esc(postUrl(first)) + '">' + esc(s.title || first.title) + "</a></h2>" +
+        (s.summary ? "<p>" + esc(s.summary) + "</p>" : "") +
+        '<ol class="series-parts">' + parts.map(function (q) {
+          return '<li><a href="' + esc(postUrl(q)) + '"><b>পর্ব ' + bn(q.part) + "</b><span>" + esc(q.short || q.title) + "</span></a>" + readsSpan(q) + "</li>";
+        }).join("") + "</ol></div></article>";
+    }
     return '<div class="wrap section blog-page">' + (posts.length ? '<div class="blog-list">' + posts.map(function (p) {
+        if (p.series) {
+          if (shown[p.series]) return "";
+          shown[p.series] = true;
+          return seriesCard(p.series);
+        }
         return '<article class="blog-item">' +
           (p.image ? '<a href="' + esc(postUrl(p)) + '" class="blog-thumb"><img src="' + esc(p.image) + '" alt=""></a>' : "") +
           '<div class="blog-text"><p class="blog-date">' + fmtDate(p.date) +

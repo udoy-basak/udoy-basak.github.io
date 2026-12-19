@@ -15,10 +15,24 @@
 //  url    : optional — use instead of "file" when the post is its own web page
 //           (for example an interactive page in blog/), e.g. "blog/brachistochrone-1.html"
 //  more   : optional text for the button, e.g. "পড়ুন →" (default "Read more →")
+//
+//  Series: posts with the same "series" name are shown together as one card.
+//  Give each of them "series", "part" (1, 2, 3, ...) and "short" (the part's short title),
+//  and describe the series once in BLOG_SERIES below.
 // =====================================================================
+window.BLOG_SERIES = {
+  brachistochrone: {
+    topic: "ব্র্যাকিস্টোক্রোন সমস্যা",
+    title: "সবচেয়ে ছোট পথ, নাকি সবচেয়ে দ্রুত পথ?",
+    summary: "একটি বলের দ্রুততম পথ খুঁজতে গিয়ে কীভাবে জন্ম নিল গণিতের এক নতুন শাখা। প্রতিটি পর্বে আছে নিজে চালিয়ে দেখার মতো অ্যানিমেশন আর MATLAB কোড।",
+    image: "blog/images/brachistochrone.svg"
+  }
+};
+
 window.BLOG = [
   {
     slug: "brachistochrone-3",
+    series: "brachistochrone", part: 3, short: "একটি প্রশ্ন, একটি নতুন শাখা",
     title: "সবচেয়ে ছোট পথ, নাকি সবচেয়ে দ্রুত পথ? (পর্ব ৩)",
     date: "2026-12-19",
     summary: "একটি প্রশ্ন, একটি নতুন শাখা: সাইক্লয়েডকে হারানোর চেষ্টা করুন, দেখুন কেন তা অসম্ভব, আর জানুন কীভাবে জন্ম নিল ক্যালকুলাস অব ভেরিয়েশনস (Calculus of Variations)। সঙ্গে টটোক্রোনের চমক আর MATLAB কোড।",
@@ -28,6 +42,7 @@ window.BLOG = [
   },
   {
     slug: "brachistochrone-2",
+    series: "brachistochrone", part: 2, short: "সিংহের থাবা: নিউটনের এক রাত",
     title: "সবচেয়ে ছোট পথ, নাকি সবচেয়ে দ্রুত পথ? (পর্ব ২)",
     date: "2026-12-19",
     summary: "সিংহের থাবা: নিউটন (Newton) কীভাবে এক রাতে সমাধান করলেন, উত্তর কেন সাইক্লয়েড, আর আলোর পথ ধরে ইয়োহান বার্নুলির (Johann Bernoulli) চমৎকার সমাধান। সঙ্গে আছে অ্যানিমেশন আর MATLAB কোড।",
@@ -37,6 +52,7 @@ window.BLOG = [
   },
   {
     slug: "brachistochrone",
+    series: "brachistochrone", part: 1, short: "সমস্যা ও ইউরোপের প্রতি চ্যালেঞ্জ",
     title: "সবচেয়ে ছোট পথ, নাকি সবচেয়ে দ্রুত পথ? (পর্ব ১)",
     date: "2026-12-19",
     summary: "ব্র্যাকিস্টোক্রোন সমস্যা: একটি বলের দ্রুততম পথ খুঁজতে গিয়ে কীভাবে জন্ম নিল গণিতের এক নতুন শাখা। আগে অনুমান করুন, তারপর বলের দৌড় চালিয়ে মিলিয়ে নিন।",
