@@ -455,24 +455,25 @@
     slug = slug ? decodeURIComponent(slug) : "";
     return BLOG.filter(function (p) { return p.slug === slug; })[0] || null;
   }
-  function postUrl(p) { return "post.html?p=" + encodeURIComponent(p.slug); }
+  // A post with "url" is its own page (e.g. an interactive one); others are Markdown read by post.html
+  function postUrl(p) { return p.url ? p.url : "post.html?p=" + encodeURIComponent(p.slug); }
 
   pages.blog = function () {
     var posts = sortedPosts();
-    return head("Blog", "Ideas, stories and explanations from our research, in plain language.") +
-      '<div class="wrap section">' + (posts.length ? '<div class="blog-list">' + posts.map(function (p) {
+    return '<div class="wrap section blog-page">' + (posts.length ? '<div class="blog-list">' + posts.map(function (p) {
         return '<article class="blog-item">' +
-          (p.image ? '<a href="' + postUrl(p) + '" class="blog-thumb"><img src="' + esc(p.image) + '" alt=""></a>' : "") +
-          '<div><p class="blog-date">' + fmtDate(p.date) + "</p>" +
-          '<h2><a href="' + postUrl(p) + '">' + esc(p.title) + "</a></h2>" +
+          (p.image ? '<a href="' + esc(postUrl(p)) + '" class="blog-thumb"><img src="' + esc(p.image) + '" alt=""></a>' : "") +
+          '<div class="blog-text"><p class="blog-date">' + fmtDate(p.date) + "</p>" +
+          '<h2><a href="' + esc(postUrl(p)) + '">' + esc(p.title) + "</a></h2>" +
           (p.summary ? "<p>" + esc(p.summary) + "</p>" : "") +
-          '<a class="more" href="' + postUrl(p) + '">Read more →</a></div></article>';
+          '<a class="more" href="' + esc(postUrl(p)) + '">' + esc(p.more || "Read more →") + '</a></div></article>';
       }).join("") + "</div>" : '<p class="muted">The first posts are coming soon.</p>') + "</div>";
   };
 
   pages.post = function () {
     var p = currentPost;
     if (!p) return '<div class="wrap section"><h1>Post not found</h1><p><a href="blog.html">← All blog posts</a></p></div>';
+    if (p.url) { location.replace(p.url); return ""; }
     setTimeout(function () {
       var box = $("post-body");
       fetch(p.file + "?v=" + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })

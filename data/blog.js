@@ -12,22 +12,18 @@
 //  summary: one or two sentences shown in the list
 //  image  : optional picture shown in the list, e.g. "blog/images/swarm.jpg" ("" for none)
 //  file   : the post's text file
+//  url    : optional — use instead of "file" when the post is its own web page
+//           (for example an interactive page in blog/), e.g. "blog/brachistochrone.html"
+//  more   : optional text for the button, e.g. "পড়ুন →" (default "Read more →")
 // =====================================================================
 window.BLOG = [
   {
     slug: "brachistochrone",
     title: "সবচেয়ে ছোট পথ, নাকি সবচেয়ে দ্রুত পথ?",
     date: "2026-12-19",
-    summary: "ব্র্যাকিস্টোক্রোন সমস্যা: একটি বলের দ্রুততম পথ খুঁজতে গিয়ে কীভাবে জন্ম নিল গণিতের এক নতুন শাখা। সঙ্গে আছে বলের দৌড়ের ইন্টারেক্টিভ অ্যানিমেশন।",
-    image: "",
-    file: "blog/posts/2026-12-19-brachistochrone.md"
-  },
-  {
-    slug: "welcome",
-    title: "Welcome to our blog",
-    date: "2026-12-05",
-    summary: "Why we are starting this blog, and what you can expect to read here.",
-    image: "",
-    file: "blog/posts/2026-12-05-welcome.md"
+    summary: "ব্র্যাকিস্টোক্রোন সমস্যা: একটি বলের দ্রুততম পথ খুঁজতে গিয়ে কীভাবে জন্ম নিল গণিতের এক নতুন শাখা। আগে অনুমান করুন, তারপর বলের দৌড় চালিয়ে মিলিয়ে নিন।",
+    image: "blog/images/brachistochrone.svg",
+    url: "blog/brachistochrone.html",
+    more: "পড়ুন ও দৌড় চালিয়ে দেখুন →"
   }
 ];

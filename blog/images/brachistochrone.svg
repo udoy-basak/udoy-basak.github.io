@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2547"/><stop offset="1" stop-color="#0f162c"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ff6b4c" stop-opacity=".55"/><stop offset="1" stop-color="#ff6b4c" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="750" fill="url(#sky)"/>
+<line x1="0" y1="110" x2="1200" y2="110" stroke="#3a4566" stroke-width="3" stroke-dasharray="10 10"/>
+<circle cx="747.6" cy="348.3" r="238.3" fill="none" stroke="#ff6b4c" stroke-opacity=".28" stroke-width="3"/>
+<line x1="747.6" y1="348.3" x2="557.8" y2="492.2" stroke="#ff6b4c" stroke-opacity=".35" stroke-width="3"/>
+<circle cx="747.6" cy="348.3" r="6" fill="#ff6b4c" fill-opacity=".5"/>
+<path d="M218.9 110.0L981.1 586.4" fill="none" stroke="#b9b9c4" stroke-width="7" stroke-linecap="round"/>
+<path d="M218.9 110.0L219.9 142.2L222.8 174.2L227.6 206.0L234.4 237.5L243.1 268.5L253.7 298.9L266.1 328.6L280.2 357.5L296.1 385.5L313.6 412.5L332.8 438.3L353.5 463.0L375.7 486.3L399.2 508.3L424.0 528.8L450.0 547.7L477.1 565.0L505.3 580.7L534.3 594.6L564.1 606.7L594.6 617.0L625.6 625.5L657.1 632.0L689.0 636.6L721.1 639.3L753.2 640.0L785.4 638.7L817.4 635.5L849.2 630.4L880.6 623.4L911.5 614.4L941.8 603.6L971.4 591.0L981.1 586.4" fill="none" stroke="#86a2ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218.9 110.0L219.0 113.0L219.8 119.6L221.6 130.0L224.0 140.0L227.4 151.9L232.0 165.6L238.0 181.0L245.6 197.9L254.8 216.1L265.8 235.5L278.7 256.0L293.6 277.3L310.5 299.2L329.6 321.5L350.8 344.1L374.1 366.8L399.6 389.3L427.2 411.4L456.9 432.9L488.6 453.7L522.3 473.5L557.8 492.2L594.9 509.5L633.7 525.5L673.9 539.8L715.4 552.4L758.0 563.1L801.6 571.9L845.8 578.7L890.6 583.4L935.8 586.0L966.0 586.5L981.1 586.4" fill="none" stroke="#ff6b4c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="481.9" cy="274.4" r="20" fill="#b9b9c4" stroke="#0f162c" stroke-width="5"/>
+<circle cx="491.1" cy="573.1" r="20" fill="#86a2ff" stroke="#0f162c" stroke-width="5"/>
+<circle cx="557.8" cy="492.2" r="70" fill="url(#glow)"/>
+<circle cx="557.8" cy="492.2" r="24" fill="#ff6b4c" stroke="#0f162c" stroke-width="5"/>
+<circle cx="218.9" cy="110" r="12" fill="#f3efe4"/>
+<circle cx="981.1" cy="586.4" r="12" fill="#f3efe4"/>
+<text x="196" y="96" fill="#f3efe4" font-family="Georgia, serif" font-size="56" font-weight="700" text-anchor="end">A</text>
+<text x="1004" y="606" fill="#f3efe4" font-family="Georgia, serif" font-size="56" font-weight="700">B</text>
+</svg>
