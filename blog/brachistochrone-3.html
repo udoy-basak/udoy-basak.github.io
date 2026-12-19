@@ -16,7 +16,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700;800&family=Noto+Serif+Bengali:wght@400;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
-<style>
+<script>
+/* diagnostics: show script errors on the page; add ?debug to the address for size details */
+(function(){
+ function box(msg){var b=document.createElement('div');b.style.cssText='background:#fff1ee;color:#8a1c00;border:2px solid #e2401f;padding:10px;margin:8px;font:13px/1.4 monospace;white-space:pre-wrap;word-break:break-all';b.textContent=msg;(document.body||document.documentElement).insertBefore(b,(document.body||document.documentElement).firstChild)}
+ window.addEventListener('error',function(e){box('Error: '+e.message+'\nline '+e.lineno+':'+e.colno)});
+ if(location.search.indexOf('debug')>=0)window.addEventListener('load',function(){setTimeout(function(){
+  var s=[].map.call(document.querySelectorAll('svg[id]'),function(v){var r=v.getBoundingClientRect();return v.id+': '+Math.round(r.width)+'x'+Math.round(r.height)+', '+v.childNodes.length+' parts'}).join('\n');
+  box(navigator.userAgent+'\n'+s)},1500)});
+})();
+</script><style>
 /* fallback for browsers without light-dark() */
 :root{--bg:#ffffff;--ink:#16161a;--mute:#5b5b66;--rule:#e4e4e9;--soft:#f4f4f6;--red:#e2401f;--blue:#2350c8;--gray:#6e6e7a;--deep:#131c34}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1014;--ink:#ecebe7;--mute:#a5a5b0;--rule:#272a33;--soft:#171a21;--red:#ff6b4c;--blue:#86a2ff;--gray:#b9b9c4}}
