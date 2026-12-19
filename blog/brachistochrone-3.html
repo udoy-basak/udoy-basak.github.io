@@ -17,11 +17,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700;800&family=Noto+Serif+Bengali:wght@400;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
+/* fallback for browsers without light-dark() */
+:root{--bg:#ffffff;--ink:#16161a;--mute:#5b5b66;--rule:#e4e4e9;--soft:#f4f4f6;--red:#e2401f;--blue:#2350c8;--gray:#6e6e7a;--deep:#131c34}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1014;--ink:#ecebe7;--mute:#a5a5b0;--rule:#272a33;--soft:#171a21;--red:#ff6b4c;--blue:#86a2ff;--gray:#b9b9c4}}
+:root[data-theme=dark]{--bg:#0e1014;--ink:#ecebe7;--mute:#a5a5b0;--rule:#272a33;--soft:#171a21;--red:#ff6b4c;--blue:#86a2ff;--gray:#b9b9c4}
+@supports (color:light-dark(#000,#fff)){
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#16161a,#ecebe7);--mute:light-dark(#5b5b66,#a5a5b0);
  --rule:light-dark(#e4e4e9,#272a33);--soft:light-dark(#f4f4f6,#171a21);
  --red:light-dark(#e2401f,#ff6b4c);--blue:light-dark(#2350c8,#86a2ff);--gray:light-dark(#6e6e7a,#b9b9c4);
  --deep:#131c34}
+}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
@@ -120,6 +126,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
 .parts small{font-size:14px;font-weight:500;color:var(--mute);margin-top:3px}
 .parts a:hover{border-color:var(--red);color:var(--red)}
 .parts [aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.parts [aria-current] small{color:var(--bg);opacity:.75}
+@supports not (aspect-ratio:1/1){svg[id]{height:62vw;max-height:520px}}
 </style>
 </head>
 <body>
