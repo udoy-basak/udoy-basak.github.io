@@ -138,12 +138,12 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
  <div class="wrap lab">
   <figure>
    <svg id="beat" class="stg" role="img" aria-label="A থেকে B পর্যন্ত একটি ঢাল, যার তিনটি বিন্দু টেনে সরানো যায়; পাশে সাইক্লয়েডের সঙ্গে সময়ের তুলনা"></svg>
-   <figcaption>লাল বিন্দু তিনটি টেনে ঢালের আকৃতি বদলান। ঘর্ষণ নেই; A থেকে B-এর উচ্চতার পার্থক্য ১ মিটার। সময়গুলো হিসাব করা হচ্ছে সঙ্গে সঙ্গে।
+   <figcaption>লাল বিন্দু তিনটি টেনে ঢালের আকৃতি বদলান। ঘর্ষণ নেই। A থেকে B: ১ মিটার নিচে, ১.২ মিটার পাশে। সময়গুলো হিসাব করা হচ্ছে সঙ্গে সঙ্গে।
     <a class="code" href="code/brachistochrone_beat_cycloid.m" download>এই অ্যানিমেশনের MATLAB কোড ডাউনলোড করুন (brachistochrone_beat_cycloid.m)</a></figcaption>
   </figure>
   <div class="panel">
    <h3>সাইক্লয়েডকে হারাতে পারবেন?</h3>
-   <div class="q">লাল বিন্দুগুলো টেনে নিজের মতো ঢাল বানান। আপনার ঢালে বল কি সাইক্লয়েডের চেয়ে আগে B-তে পৌঁছাতে পারবে?</div>
+   <div class="q">পর্ব ১ ও ২-এ দেখেছি, দ্রুততম পথ হলো সাইক্লয়েড (Cycloid)। এবার নিজে পরীক্ষা করুন। লাল বিন্দুগুলো টেনে নিজের মতো ঢাল বানান। আপনার ঢালে বল কি সাইক্লয়েডের চেয়ে আগে B-তে পৌঁছাতে পারবে?</div>
    <div class="rows" id="rows"></div>
    <div class="msg" id="msg" aria-live="polite"></div>
    <div class="btns"><button type="button" class="pri" id="race">বল ছাড়ো</button><button type="button" id="reset">সরলরেখায় ফেরাও</button><button type="button" id="snap">সাইক্লয়েডে বসাও</button></div>
@@ -156,7 +156,8 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
  <div class="wrap">
   <div class="kick">নতুন ধরনের প্রশ্ন</div>
   <h2>সেরা সংখ্যা নয়, সেরা বক্ররেখা</h2>
-  <p>স্কুলের ক্যালকুলাসে আমরা শিখি, কোনো ফাংশনের সবচেয়ে ছোট মান কোথায়। যেমন f(x) = x² − 4x + 5। এখানে প্রশ্ন একটাই: কোন সংখ্যা x নিলে f(x) সবচেয়ে ছোট? উত্তর একটি সংখ্যা, x = 2। কিন্তু ব্র্যাকিস্টোক্রোন জিজ্ঞেস করে একেবারে অন্য জিনিস।</p>
+  <p>কলেজে (উচ্চমাধ্যমিকে) ক্যালকুলাস পড়তে গিয়ে আমরা শিখি, কোনো ফাংশনের সবচেয়ে ছোট মান কোথায়। যেমন f(x) = x² − 4x + 5। এখানে প্রশ্ন: কোন সংখ্যা x নিলে f(x) সবচেয়ে ছোট হবে? উত্তর একটি সংখ্যা, x = 2।</p>
+  <p>ব্র্যাকিস্টোক্রোনের প্রশ্নটা আলাদা: A থেকে B পর্যন্ত কোন বক্ররেখা বেছে নিলে বল সবচেয়ে কম সময়ে নামবে? এখানে উত্তর কোনো একটি সংখ্যা নয়, একটি পুরো বক্ররেখা। সম্ভাব্য বক্ররেখা অসংখ্য, তাদের সবার মধ্য থেকে সেরাটি খুঁজতে হবে।</p>
   <div class="vs">
    <figure class="card">
     <svg viewBox="0 0 300 190" role="img" aria-label="একটি পরাবৃত্ত, যার সবচেয়ে নিচু বিন্দু x = 2">
@@ -164,11 +165,11 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
      <path id="parab" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>
      <line x1="150" y1="170" x2="150" y2="140" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="4 4"/>
      <circle cx="150" cy="140" r="8" fill="var(--red)"/>
-     <text x="150" y="186" text-anchor="middle" class="lb" style="font-size:15px">x = ২</text>
+     <text x="150" y="186" text-anchor="middle" class="lb" style="font-size:15px">x = 2</text>
      <text x="160" y="128" class="sm">সবচেয়ে নিচু</text>
     </svg>
     <h3>সাধারণ ক্যালকুলাস</h3>
-    <p>সব সংখ্যার মধ্যে সেরা <b>একটি সংখ্যা</b> খোঁজে। উত্তর: x = ২।</p>
+    <p>সব সংখ্যার মধ্যে সেরা <b>একটি সংখ্যা</b> খোঁজে। উত্তর: x = 2।</p>
    </figure>
    <figure class="card">
     <svg viewBox="0 0 300 190" role="img" aria-label="A থেকে B পর্যন্ত অনেকগুলো ধূসর বক্ররেখা, তার মধ্যে একটি লাল সাইক্লয়েড">
@@ -200,6 +201,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
    </figure>
    <div>
     <label for="eps" style="font:700 17px 'Anek Bangla',sans-serif">কতটা নাড়াবেন: <span id="epsv"></span></label>
+    <div style="font:14px 'Anek Bangla',sans-serif;color:var(--mute)">স্লাইডার ডানে টানলে পথ নিচে নামে, বাঁয়ে টানলে ওপরে ওঠে। মাঝখানে শূন্য, অর্থাৎ আসল সাইক্লয়েড।</div>
     <input type="range" id="eps" min="-0.2" max="0.2" step="0.005" value="0.1">
     <svg id="wchart" class="stg" role="img" aria-label="নাড়ানোর পরিমাণের সঙ্গে সময়ের লেখচিত্র; সবচেয়ে কম সময় শূন্যে"></svg>
     <p class="msg" id="wmsg" style="margin-top:10px"></p>
@@ -212,7 +214,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
  <div class="wrap">
   <div class="kick">১৬৯৭ থেকে ১৭৬৬</div>
   <h2>একটি প্রশ্ন থেকে একটি নতুন শাখা</h2>
-  <p>ইয়োহানের আলোর কৌশল সুন্দর, কিন্তু শুধু এই একটি সমস্যায় খাটে। ইয়াকবের “নাড়িয়ে দেখো” পদ্ধতি ধীর আর ভারী হলেও যেকোনো “সেরা বক্ররেখা” খোঁজার সমস্যায় খাটে। পরের সত্তর বছরে সেই ধারণাই একটি পূর্ণাঙ্গ শাখা হয়ে উঠল।</p>
+  <p>পর্ব ২-এ দেখেছি, ইয়োহান বার্নুলি (Johann Bernoulli) আলোর প্রতিসরণের সঙ্গে তুলনা করে সমস্যাটি সমাধান করেছিলেন। কৌশলটি সুন্দর, কিন্তু শুধু এই একটি সমস্যায় খাটে। ইয়াকবের “নাড়িয়ে দেখো” পদ্ধতি ধীর আর ভারী হলেও যেকোনো “সেরা বক্ররেখা” খোঁজার সমস্যায় খাটে। পরের সত্তর বছরে সেই ধারণাই একটি পূর্ণাঙ্গ শাখা হয়ে উঠল।</p>
   <ol class="steps">
    <li><div class="d">১৬৯৭</div><div class="w">ইয়াকব বার্নুলি (Jakob Bernoulli)</div><div class="e">বক্ররেখাকে একটু একটু নাড়িয়ে সেরাটি খোঁজার পদ্ধতি। নতুন শাখার বীজ।</div></li>
    <li><div class="d">১৭৪৪</div><div class="w">লিওনার্ড অয়লার (Leonhard Euler)</div><div class="e">সুইস গণিতবিদ, ইয়োহান বার্নুলির ছাত্র। এমন সব সমস্যা সমাধানের একটি সাধারণ পদ্ধতি নিয়ে বই লিখলেন।</div></li>
@@ -234,7 +236,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
  <div class="wrap lab">
   <figure>
    <svg id="bowl" class="stg" role="img" aria-label="উল্টানো সাইক্লয়েডের একটি বাটি, তিনটি বল তিন উচ্চতা থেকে ছাড়া হয়েছে এবং একসঙ্গে তলায় পৌঁছায়"></svg>
-   <figcaption>বাটিটি উল্টানো সাইক্লয়েড। ঘর্ষণ নেই। দেখানো হচ্ছে ৩ গুণ ধীরে।
+   <figcaption>বাটিটি উল্টানো সাইক্লয়েড, গভীরতা ২ মিটার। ঘর্ষণ নেই। দেখানো হচ্ছে ৩ গুণ ধীরে, তবে সময়গুলো আসল। ফাঁপা বৃত্তগুলো দেখায় কোন বল কোথা থেকে ছাড়া হয়েছে।
     <a class="code" href="code/brachistochrone_tautochrone.m" download>এই অ্যানিমেশনের MATLAB কোড ডাউনলোড করুন (brachistochrone_tautochrone.m)</a></figcaption>
   </figure>
   <div class="panel">
@@ -254,7 +256,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
   <div class="kick">আজকের পৃথিবীতে</div>
   <h2>“সেরা পথ” খোঁজার গণিত কোথায় কাজে লাগে</h2>
   <ul class="uses">
-   <li><b>পদার্থবিজ্ঞানের মূল নিয়ম</b><span>প্রকৃতি অনেক সময় এমনভাবে চলে, যেন একটি বিশেষ রাশি (অ্যাকশন, Action) সবচেয়ে কম রাখতে চায়। এই “ন্যূনতম ক্রিয়ার নীতি” (Principle of Least Action) থেকেই আসে নিউটনের গতিসূত্র, আলোর পথ, এমনকি আধুনিক পদার্থবিজ্ঞানের অনেক সমীকরণ।</span></li>
+   <li><b>পদার্থবিজ্ঞানের মূল নিয়ম</b><span>প্রকৃতি অনেক সময় এমনভাবে চলে, যেন একটি বিশেষ রাশি (অ্যাকশন, Action) সবচেয়ে কম রাখতে চায়। এই “ন্যূনতম ক্রিয়ার নীতি” (Principle of Least Action) থেকে নিউটনের গতিসূত্রও বের করা যায়, আর আধুনিক পদার্থবিজ্ঞানের অনেক সমীকরণ এভাবেই লেখা হয়।</span></li>
    <li><b>আলোর পথ</b><span>পর্ব ২-এ দেখেছি, আলো সবচেয়ে কম সময়ের পথ ধরে চলে (Fermat's principle)। লেন্স, চশমা, ক্যামেরার নকশায় এই ধারণা কাজে লাগে।</span></li>
    <li><b>সাবানের বুদবুদ</b><span>তারের ফ্রেমে সাবানের পর্দা নিজে থেকেই এমন আকার নেয়, যাতে তার ক্ষেত্রফল সবচেয়ে কম হয়। এটিও একটি “সেরা আকৃতি” খোঁজার সমস্যা।</span></li>
    <li><b>রকেট আর রোবট</b><span>মহাকাশযান কোন পথে গেলে সবচেয়ে কম জ্বালানি লাগবে, রোবটের হাত কীভাবে নড়লে সবচেয়ে দ্রুত কাজ হবে, এসব হিসাবের মূলেও আছে এই শাখার উত্তরসূরি, অপটিমাল কন্ট্রোল (Optimal control)।</span></li>
