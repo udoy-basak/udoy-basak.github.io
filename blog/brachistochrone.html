@@ -387,7 +387,7 @@ sl.addEventListener('input',()=>{X=+sl.value;build();reset();draw()});
 wh.addEventListener('change',place);
 
 build();
-const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+const ro=new (window.ResizeObserver||function(cb){this.observe=function(){window.addEventListener("resize",function(){cb()});setTimeout(function(){cb()},100)}})(()=>draw());ro.observe(svg);
 draw();clocks();
 
 // rolling wheel that traces a cycloid (three-paths section)
@@ -413,7 +413,7 @@ draw();clocks();
  }
  wdraw(2*Math.PI);
  $('roll').addEventListener('click',roll);
- const wio=new IntersectionObserver(es=>{if(es[0].isIntersecting){wio.disconnect();roll()}},{threshold:.5});wio.observe(W);
+ const wio=new (window.IntersectionObserver||function(cb){this.observe=function(){setTimeout(function(){cb([{isIntersecting:true}])},300)};this.disconnect=function(){}})(es=>{if(es[0].isIntersecting){wio.disconnect();roll()}},{threshold:.5});wio.observe(W);
 }
 
 // read count from GoatCounter (shows only when public counts are allowed in its settings)
@@ -423,5 +423,13 @@ fetch('https://basaklab.goatcounter.com/counter/'+encodeURIComponent('/blog/brac
  .catch(()=>{});
 }
 </script>
-</body>
+<script>
+/* compatibility: move fill/stroke var() colours from SVG attributes into style (older Safari/WebViews ignore var() in attributes) */
+(function(){
+ function one(n){['fill','stroke'].forEach(function(a){var v=n.getAttribute(a);if(v&&v.indexOf('var(')===0){n.style.setProperty(a,v);n.removeAttribute(a)}})}
+ function fix(n){if(!n||n.nodeType!==1)return;one(n);var c=n.querySelectorAll('[fill^="var("],[stroke^="var("]');for(var i=0;i<c.length;i++)one(c[i])}
+ fix(document.body);
+ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.length;j++)for(var i=0;i<ms[j].addedNodes.length;i++)fix(ms[j].addedNodes[i])}).observe(document.body,{childList:true,subtree:true});
+})();
+</script></body>
 </html>

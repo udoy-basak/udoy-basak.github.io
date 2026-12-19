@@ -354,7 +354,7 @@ $('race').addEventListener('click',()=>{
  if(reduce.matches){bdraw([[C[C.length-1],'var(--red)'],[CYC[600],'var(--ink)']]);return}
  const t0=performance.now(),f=now=>{const t=Math.min(end,(now-t0)/1000/4);bdraw([[pos(CYC,TcA,t),'var(--ink)'],[pos(C,T,t),'var(--red)']]);if(t<end)rraf=requestAnimationFrame(f)};rraf=requestAnimationFrame(f);
 });
-const bro=new ResizeObserver(()=>bdraw());bro.observe(sv);
+const bro=new (window.ResizeObserver||function(cb){this.observe=function(){window.addEventListener("resize",function(){cb()});setTimeout(function(){cb()},100)}})(()=>bdraw());bro.observe(sv);
 bupdate();
 
 // ---------- 2. number vs curve (static pictures) ----------
@@ -396,7 +396,7 @@ function wdraw(){
   :`সময় ${bn(te.toFixed(4))} সে, সাইক্লয়েডের চেয়ে ${bn(((te/Tc-1)*100).toFixed(2))}% বেশি। যেদিকেই নাড়ান, সময় বাড়ে। তলায় লেখচিত্রটি সমতল, ঠিক যেমন f(x)-এর সবচেয়ে নিচু বিন্দুতে।`;
 }
 eps.addEventListener('input',wdraw);
-const wro=new ResizeObserver(()=>wdraw());wro.observe(wc);wro.observe(wch);
+const wro=new (window.ResizeObserver||function(cb){this.observe=function(){window.addEventListener("resize",function(){cb()});setTimeout(function(){cb()},100)}})(()=>wdraw());wro.observe(wc);wro.observe(wch);
 wdraw();
 
 // ---------- 4. tautochrone ----------
@@ -423,8 +423,8 @@ function tplay(){
   if(tt>quarter*4)tt=quarter*4;tdraw();if(tt<quarter*4)traf=requestAnimationFrame(f)};traf=requestAnimationFrame(f);
 }
 $('tgo').addEventListener('click',tplay);
-const tro=new ResizeObserver(()=>tdraw());tro.observe(bw);tdraw();
-const tio=new IntersectionObserver(es=>{if(es[0].isIntersecting){tio.disconnect();tplay()}},{threshold:.5});tio.observe(bw);
+const tro=new (window.ResizeObserver||function(cb){this.observe=function(){window.addEventListener("resize",function(){cb()});setTimeout(function(){cb()},100)}})(()=>tdraw());tro.observe(bw);tdraw();
+const tio=new (window.IntersectionObserver||function(cb){this.observe=function(){setTimeout(function(){cb([{isIntersecting:true}])},300)};this.disconnect=function(){}})(es=>{if(es[0].isIntersecting){tio.disconnect();tplay()}},{threshold:.5});tio.observe(bw);
 
 fetch('https://basaklab.goatcounter.com/counter/'+encodeURIComponent('/blog/brachistochrone-3.html')+'.json')
  .then(r=>r.ok?r.json():null)
@@ -432,5 +432,13 @@ fetch('https://basaklab.goatcounter.com/counter/'+encodeURIComponent('/blog/brac
  .catch(()=>{});
 }
 </script>
-</body>
+<script>
+/* compatibility: move fill/stroke var() colours from SVG attributes into style (older Safari/WebViews ignore var() in attributes) */
+(function(){
+ function one(n){['fill','stroke'].forEach(function(a){var v=n.getAttribute(a);if(v&&v.indexOf('var(')===0){n.style.setProperty(a,v);n.removeAttribute(a)}})}
+ function fix(n){if(!n||n.nodeType!==1)return;one(n);var c=n.querySelectorAll('[fill^="var("],[stroke^="var("]');for(var i=0;i<c.length;i++)one(c[i])}
+ fix(document.body);
+ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.length;j++)for(var i=0;i<ms[j].addedNodes.length;i++)fix(ms[j].addedNodes[i])}).observe(document.body,{childList:true,subtree:true});
+})();
+</script></body>
 </html>

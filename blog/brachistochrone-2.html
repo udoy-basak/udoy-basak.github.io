@@ -334,7 +334,7 @@ go.addEventListener('click',()=>{
 nl.addEventListener('input',()=>{stop();N=+nl.value;update()});
 cyb.addEventListener('change',draw);
 
-const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+const ro=new (window.ResizeObserver||function(cb){this.observe=function(){window.addEventListener("resize",function(){cb()});setTimeout(function(){cb()},100)}})(()=>draw());ro.observe(svg);
 update();
 
 // ---- four-step story ----
@@ -399,9 +399,9 @@ function play(i){
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(+b.dataset.i)});
 $('nx').addEventListener('click',()=>play((cur+1)%4));
 $('again').addEventListener('click',()=>play(cur));
-const sro=new ResizeObserver(()=>sdraw());sro.observe(st);
+const sro=new (window.ResizeObserver||function(cb){this.observe=function(){window.addEventListener("resize",function(){cb()});setTimeout(function(){cb()},100)}})(()=>sdraw());sro.observe(st);
 play(0);p=1;sdraw();
-const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();play(cur)}},{threshold:.4});io.observe(st);
+const io=new (window.IntersectionObserver||function(cb){this.observe=function(){setTimeout(function(){cb([{isIntersecting:true}])},300)};this.disconnect=function(){}})(es=>{if(es[0].isIntersecting){io.disconnect();play(cur)}},{threshold:.4});io.observe(st);
 
 fetch('https://basaklab.goatcounter.com/counter/'+encodeURIComponent('/blog/brachistochrone-2.html')+'.json')
  .then(r=>r.ok?r.json():null)
@@ -409,5 +409,13 @@ fetch('https://basaklab.goatcounter.com/counter/'+encodeURIComponent('/blog/brac
  .catch(()=>{});
 }
 </script>
-</body>
+<script>
+/* compatibility: move fill/stroke var() colours from SVG attributes into style (older Safari/WebViews ignore var() in attributes) */
+(function(){
+ function one(n){['fill','stroke'].forEach(function(a){var v=n.getAttribute(a);if(v&&v.indexOf('var(')===0){n.style.setProperty(a,v);n.removeAttribute(a)}})}
+ function fix(n){if(!n||n.nodeType!==1)return;one(n);var c=n.querySelectorAll('[fill^="var("],[stroke^="var("]');for(var i=0;i<c.length;i++)one(c[i])}
+ fix(document.body);
+ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.length;j++)for(var i=0;i<ms[j].addedNodes.length;i++)fix(ms[j].addedNodes[i])}).observe(document.body,{childList:true,subtree:true});
+})();
+</script></body>
 </html>
