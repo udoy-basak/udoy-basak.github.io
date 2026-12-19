@@ -460,10 +460,25 @@
 
   pages.blog = function () {
     var posts = sortedPosts();
+    // read counts from GoatCounter (shown only when public counts are allowed in its settings)
+    setTimeout(function () {
+      var gc = String(S.goatcounter || "").trim();
+      if (!/^[a-z0-9-]+$/i.test(gc)) return;
+      document.querySelectorAll(".blog-reads").forEach(function (el) {
+        fetch("https://" + gc + ".goatcounter.com/counter/" + encodeURIComponent(el.getAttribute("data-path")) + ".json")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || d.count == null) return;
+            var n = String(d.count), bn = el.getAttribute("data-bn") === "1";
+            el.textContent = bn ? " · পড়া হয়েছে " + n.replace(/\d/g, function (x) { return "০১২৩৪৫৬৭৮৯"[x]; }) + " বার" : " · " + n + " reads";
+          }).catch(function () {});
+      });
+    }, 0);
     return '<div class="wrap section blog-page">' + (posts.length ? '<div class="blog-list">' + posts.map(function (p) {
         return '<article class="blog-item">' +
           (p.image ? '<a href="' + esc(postUrl(p)) + '" class="blog-thumb"><img src="' + esc(p.image) + '" alt=""></a>' : "") +
-          '<div class="blog-text"><p class="blog-date">' + fmtDate(p.date) + "</p>" +
+          '<div class="blog-text"><p class="blog-date">' + fmtDate(p.date) +
+          '<span class="blog-reads" data-path="' + esc(p.url ? "/" + p.url : "/post.html?p=" + p.slug) + '" data-bn="' + (/[\u0980-\u09FF]/.test(p.title) ? "1" : "0") + '"></span></p>' +
           '<h2><a href="' + esc(postUrl(p)) + '">' + esc(p.title) + "</a></h2>" +
           (p.summary ? "<p>" + esc(p.summary) + "</p>" : "") +
           '<a class="more" href="' + esc(postUrl(p)) + '">' + esc(p.more || "Read more →") + '</a></div></article>';

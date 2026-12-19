@@ -10,6 +10,7 @@
 <meta property="og:title" content="সবচেয়ে ছোট পথ, নাকি সবচেয়ে দ্রুত পথ? (পর্ব ১)">
 <meta property="og:description" content="ব্র্যাকিস্টোক্রোন সমস্যা: একটি বলের দ্রুততম পথ খুঁজতে গিয়ে কীভাবে জন্ম নিল গণিতের এক নতুন শাখা।">
 <meta property="og:url" content="https://udoy-basak.github.io/blog/brachistochrone.html">
+<link rel="canonical" href="https://udoy-basak.github.io/blog/brachistochrone.html">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <script data-goatcounter="https://basaklab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +36,7 @@ p{margin:0 0 1em;max-width:66ch}
 .kick{font-family:"Anek Bangla",sans-serif;font-weight:700;color:var(--red);font-size:17px;margin-bottom:10px}
 h1 .part{color:var(--red);font-size:.6em;white-space:nowrap}
 .dek{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:16px;max-width:52ch}
+.reads{margin:10px 0 0;font:600 15px "Anek Bangla",sans-serif;color:var(--mute)}
 header.band{padding-bottom:20px;padding-top:12px}
 .top{padding-block:14px;border-bottom:1px solid var(--rule)}
 .top a{font:600 16px "Anek Bangla",sans-serif;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
@@ -118,6 +120,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
   <div class="kick">গণিতের গল্প · ব্র্যাকিস্টোক্রোন</div>
   <h1>সবচেয়ে ছোট পথ, নাকি সবচেয়ে দ্রুত পথ? <span class="part">(পর্ব ১)</span></h1>
   <p class="dek">একটি বলের দ্রুততম পথ খুঁজতে গিয়ে কীভাবে জন্ম নিল গণিতের এক নতুন শাখা</p>
+  <p class="reads" id="reads" hidden></p>
  </div>
 </header>
 
@@ -323,6 +326,12 @@ wh.addEventListener('change',place);
 build();
 const ro=new ResizeObserver(()=>draw());ro.observe(svg);
 draw();clocks();
+
+// read count from GoatCounter (shows only when public counts are allowed in its settings)
+fetch('https://basaklab.goatcounter.com/counter/'+encodeURIComponent('/blog/brachistochrone.html')+'.json')
+ .then(r=>r.ok?r.json():null)
+ .then(d=>{if(!d||d.count==null)return;const e=$('reads');e.textContent=`পড়া হয়েছে ${bn(String(d.count))} বার`;e.hidden=false})
+ .catch(()=>{});
 }
 </script>
 </body>
