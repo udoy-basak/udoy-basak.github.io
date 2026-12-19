@@ -318,7 +318,7 @@ const rows=[{n:'আপনার ঢাল',c:'var(--red)'},{n:'সাইক্�
 $('rows').innerHTML=rows.map((r,i)=>`<div class="row"><b style="color:${r.c}">${r.n}</b><div class="bar"><i id="b${i}" style="background:${r.c}"></i></div><div class="tm" id="t${i}"></div></div>`).join('');
 const Tl=cumT([[0,0],[X,Y]])[1];
 function bdraw(ball){
- const w=sv.clientWidth,h=sv.clientHeight;if(!w)return;
+ const w=sv.getBoundingClientRect().width,h=sv.getBoundingClientRect().height;if(!w)return;
  sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.innerHTML='';
  const pad=Math.max(36,w*.07),Ymax=1.45,s=Math.min((w-2*pad)/(X+.3),(h-2*pad)/Ymax),ox=pad+.1*s,oy=pad*.8;
  map=q=>[ox+q[0]*s,oy+q[1]*s];inv=(x,y)=>[(x-ox)/s,(y-oy)/s];
@@ -373,14 +373,14 @@ const EG=[];for(let e=-.2;e<=.2001;e+=.01)EG.push([e,Teps(e)]);
 function wdraw(){
  const e=+eps.value,te=Teps(e);
  $('epsv').textContent=(e>0?'+':e<0?'−':'')+bn(Math.abs(e).toFixed(3))+' মি';
- {const w=wc.clientWidth,h=wc.clientHeight;if(w){wc.setAttribute('viewBox',`0 0 ${w} ${h}`);wc.innerHTML='';
+ {const w=wc.getBoundingClientRect().width,h=wc.getBoundingClientRect().height;if(w){wc.setAttribute('viewBox',`0 0 ${w} ${h}`);wc.innerHTML='';
   const pad=30,s=Math.min((w-2*pad)/X,(h-2*pad)/1.25),ox=(w-X*s)/2,oy=pad,m=q=>[ox+q[0]*s,oy+q[1]*s];
   const d=a=>a.map((q,i)=>{const[x,y]=m(q);return(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join('');
   el(wc,'path',{d:d(CYC),fill:'none',stroke:'var(--ink)','stroke-width':2.5,'stroke-dasharray':'7 6'});
   el(wc,'path',{d:d(wig(e)),fill:'none',stroke:'var(--red)','stroke-width':4});
   [[0,0,'A',-10,'end'],[X,Y,'B',12,'start']].forEach(([a,b,t,dx,anc])=>{const[x,y]=m([a,b]);el(wc,'circle',{cx:x,cy:y,r:5,fill:'var(--ink)'});txt(wc,t,x+dx,y+6,'var(--ink)',anc,17,800)});
   txt(wc,'কালো দাগ: সাইক্লয়েড · লাল: নাড়ানো পথ',w-10,h-10,'var(--mute)','end',13,600)}}
- {const w=wch.clientWidth,h=wch.clientHeight;if(w){wch.setAttribute('viewBox',`0 0 ${w} ${h}`);wch.innerHTML='';
+ {const w=wch.getBoundingClientRect().width,h=wch.getBoundingClientRect().height;if(w){wch.setAttribute('viewBox',`0 0 ${w} ${h}`);wch.innerHTML='';
   const pl=50,pr=14,pt=16,pb=48,ys=EG.map(q=>q[1]),y0=Math.min(...ys),y1=Math.max(...ys);
   const mx=e=>pl+(e+.2)/.4*(w-pl-pr),my=t=>pt+(1-(t-y0)/(y1-y0))*(h-pt-pb);
   el(wch,'line',{x1:pl,y1:h-pb,x2:w-pr,y2:h-pb,stroke:'var(--rule)','stroke-width':2});
@@ -404,7 +404,7 @@ const bw=$('bowl'),RB=1,OM=Math.sqrt(g/(4*RB)),S0=[3.7,2.4,1.1].map(s=>s*RB),COL
 const onBowl=s=>{const th=2*Math.acos(Math.max(-1,Math.min(1,s/(4*RB))));return[RB*(th-Math.sin(th)),RB*(1-Math.cos(th))]};
 let tt=0,traf=0,tstart=0;
 function tdraw(){
- const w=bw.clientWidth,h=bw.clientHeight;if(!w)return;
+ const w=bw.getBoundingClientRect().width,h=bw.getBoundingClientRect().height;if(!w)return;
  bw.setAttribute('viewBox',`0 0 ${w} ${h}`);bw.innerHTML='';
  const pad=24,s=Math.min((w-2*pad)/(2*Math.PI*RB),(h-2*pad-20)/(2*RB)),ox=(w-2*Math.PI*RB*s)/2,oy=pad,m=q=>[ox+q[0]*s,oy+q[1]*s];
  const B=[];for(let i=0;i<=200;i++){const th=2*Math.PI*i/200;B.push([RB*(th-Math.sin(th)),RB*(1-Math.cos(th))])}

@@ -294,7 +294,7 @@ const P=[{n:'সরলরেখা',c:'var(--gray)'},{n:'আলোর পথ',c:
 $('rows').innerHTML=P.map((p,i)=>`<div class="row"><b style="color:${p.c}">${p.n}</b><div class="bar"><i id="b${i}" style="background:${p.c}"></i></div><div class="tm" id="t${i}"></div></div>`).join('');
 
 function draw(){
- const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;
+ const w=svg.getBoundingClientRect().width,h=svg.getBoundingClientRect().height;if(!w)return;
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML='';
  const padX=Math.max(40,w*.08),padY=Math.max(30,h*.09),s=Math.min((w-2*padX)/X,(h-2*padY)/Y),ox=(w-X*s)/2-8,oy=padY;
  const m=q=>[ox+q[0]*s,oy+q[1]*s],fs=Math.max(13,Math.min(16,w/44));
@@ -347,7 +347,7 @@ let cur=0,p=1,sraf=0;
 $('tabs').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" aria-label="ধাপ ${bn(i+1)}">${bn(i+1)}</button>`).join('');
 
 function sdraw(){
- const w=st.clientWidth,h=st.clientHeight;if(!w)return;
+ const w=st.getBoundingClientRect().width,h=st.getBoundingClientRect().height;if(!w)return;
  st.setAttribute('viewBox',`0 0 ${w} ${h}`);st.innerHTML='';
  const E=(n,a)=>el(n,a,st),fs=Math.max(13,Math.min(16,w/40));
  const T=(t,x,y,c,anc,wt=700)=>{const e=E('text',{x,y,fill:c,'font-size':fs,'font-weight':wt,'text-anchor':anc,'font-family':'Anek Bangla, sans-serif'});e.textContent=t};

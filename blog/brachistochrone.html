@@ -321,7 +321,7 @@ const dstr=pts=>pts.filter((_,i)=>i%4==0||i==N).map((q,i)=>{const[x,y]=map(q);re
 let balls=[],wheelG=null;
 
 function draw(){
- const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;
+ const w=svg.getBoundingClientRect().width,h=svg.getBoundingClientRect().height;if(!w)return;
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML='';
  let maxY=1;paths.forEach(p=>p.pts.forEach(q=>{if(q[1]>maxY)maxY=q[1]}));
  const pad=Math.max(28,w*.06);s=Math.min((w-2*pad)/X,(h-2*pad)/maxY);
