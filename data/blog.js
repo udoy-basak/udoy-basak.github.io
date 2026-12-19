@@ -36,7 +36,7 @@ window.BLOG = [
     title: "সবচেয়ে ছোট পথ, নাকি সবচেয়ে দ্রুত পথ? (পর্ব ৩)",
     date: "2026-12-19",
     summary: "একটি প্রশ্ন, একটি নতুন শাখা: সাইক্লয়েডকে হারানোর চেষ্টা করুন, দেখুন কেন তা অসম্ভব, আর জানুন কীভাবে জন্ম নিল ক্যালকুলাস অব ভেরিয়েশনস (Calculus of Variations)। সঙ্গে টটোক্রোনের চমক আর MATLAB কোড।",
-    image: "blog/images/brachistochrone-3.svg",
+    image: "",
     url: "blog/brachistochrone-3.html",
     more: "বিস্তারিত পড়ুন →"
   },
@@ -46,7 +46,7 @@ window.BLOG = [
     title: "সবচেয়ে ছোট পথ, নাকি সবচেয়ে দ্রুত পথ? (পর্ব ২)",
     date: "2026-12-19",
     summary: "সিংহের থাবা: নিউটন (Newton) কীভাবে এক রাতে সমাধান করলেন, উত্তর কেন সাইক্লয়েড, আর আলোর পথ ধরে ইয়োহান বার্নুলির (Johann Bernoulli) চমৎকার সমাধান। সঙ্গে আছে অ্যানিমেশন আর MATLAB কোড।",
-    image: "blog/images/brachistochrone-2.svg",
+    image: "",
     url: "blog/brachistochrone-2.html",
     more: "বিস্তারিত পড়ুন →"
   },
