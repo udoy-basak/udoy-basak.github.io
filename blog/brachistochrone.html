@@ -72,6 +72,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 .chk input{width:20px;height:20px;accent-color:var(--red)}
 @media (prefers-reduced-motion:reduce){.row .bar i{transition:none}}
 
+/* three paths */
+.shapes{background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(14px,2vw,24px)}
+.card{background:var(--bg);border-radius:16px;padding:14px 18px 18px;margin:0}
+.card svg{width:100%;display:block}
+.card h3{margin:10px 0 6px}
+.card p{font-size:16px;margin-bottom:.6em}
+.card .lb{font:800 20px "Anek Bangla",sans-serif;fill:var(--ink)}
+.card .sm{font:600 13px "Anek Bangla",sans-serif;fill:var(--mute)}
+#roll{margin-right:10px}
+
 /* problem */
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -110,6 +121,14 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
 .next{border-top:1px solid var(--rule)}
 .next .disp{font-size:clamp(22px,2.6vw,28px);font-weight:700}
 .next p{color:var(--mute);margin-top:8px}
+.next .disp a{color:var(--ink);text-decoration:none}.next .disp a:hover{color:var(--red)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:720px}
+.parts a,.parts span{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 16px;border-radius:12px;border:2px solid var(--rule);font:700 19px/1.2 "Anek Bangla",sans-serif;color:var(--ink);text-decoration:none}
+.parts small{font-size:14px;font-weight:500;color:var(--mute);margin-top:3px}
+.parts a:hover{border-color:var(--red);color:var(--red)}
+.parts [aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.parts [aria-current] small{color:var(--bg);opacity:.75}
+.parts .soon{opacity:.55}
+a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font:600 15px "Anek Bangla",sans-serif;color:var(--red)}
 </style>
 </head>
 <body>
@@ -128,7 +147,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
  <div class="wrap race">
   <figure>
    <svg id="stage" role="img" aria-label="A বিন্দু থেকে B বিন্দু পর্যন্ত তিনটি ঢাল: সরলরেখা, বৃত্তের চাপ ও সাইক্লয়েড, প্রতিটিতে একটি বল"></svg>
-   <figcaption>ঘর্ষণ ও বাতাসের বাধা নেই ধরে নেওয়া হয়েছে। A থেকে B-এর উচ্চতার পার্থক্য ১ মিটার। দৌড় দেখানো হচ্ছে ৫ গুণ ধীরে, তবে সময়গুলো আসল।</figcaption>
+   <figcaption>ঘর্ষণ ও বাতাসের বাধা নেই ধরে নেওয়া হয়েছে। A থেকে B-এর উচ্চতার পার্থক্য ১ মিটার। দৌড় দেখানো হচ্ছে ৫ গুণ ধীরে, তবে সময়গুলো আসল। সাইক্লয়েড (Cycloid, চক্রজ রেখা): গড়ানো চাকার কিনারার একটি বিন্দু যে পথ আঁকে।
+    <a class="code" href="code/brachistochrone_race.m" download>এই অ্যানিমেশনের MATLAB কোড ডাউনলোড করুন (brachistochrone_race.m)</a></figcaption>
   </figure>
   <div class="panel">
    <h3>আগে অনুমান করুন</h3>
@@ -146,6 +166,41 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
  </div>
 </section>
 
+<section class="band shapes" id="paths">
+ <div class="wrap">
+  <div class="kick">দৌড়ের তিন প্রতিযোগী</div>
+  <h2>তিনটি পথ চিনে নিই</h2>
+  <div class="cards">
+   <figure class="card">
+    <svg viewBox="0 0 300 190" role="img" aria-label="A থেকে B পর্যন্ত একটি সোজা দাগ">
+     <line x1="40" y1="30" x2="262" y2="160" stroke="var(--gray)" stroke-width="5" stroke-linecap="round"/>
+     <circle cx="40" cy="30" r="6" fill="var(--ink)"/><circle cx="262" cy="160" r="6" fill="var(--ink)"/>
+     <text x="28" y="26" text-anchor="end" class="lb">A</text><text x="272" y="166" class="lb">B</text>
+    </svg>
+    <figcaption><h3>১. সরলরেখা (Straight line)</h3><p>A আর B-কে একটা সোজা দাগে জুড়ে দিলে পাই সরলরেখা। দুটি বিন্দুর মধ্যে এটাই সবচেয়ে ছোট পথ। কিন্তু এর ঢাল সব জায়গায় সমান আর খুব একটা খাড়া নয়, তাই বল শুরুতে ধীরে ধীরে গতি তোলে।</p></figcaption>
+   </figure>
+   <figure class="card">
+    <svg id="wheel" viewBox="0 0 300 190" role="img" aria-label="মাটির ওপর একটি চাকা গড়িয়ে যাচ্ছে, তার কিনারার লাল বিন্দু সাইক্লয়েড আঁকছে"></svg>
+    <figcaption><h3>২. সাইক্লয়েড (Cycloid)</h3><p>একটি চাকার কিনারায় একটা লাল বিন্দু আঁকুন। চাকাটি মাটির ওপর দিয়ে গড়িয়ে চললে বিন্দুটি যে পথ আঁকে, সেটিই সাইক্লয়েড। বাংলায় একে চক্রজ রেখাও বলা হয়, অর্থাৎ চাকা থেকে জন্ম নেওয়া রেখা। এই পথটিকে উল্টে দিলেই পাই আমাদের ঢাল: শুরুতে একেবারে খাড়া, শেষে প্রায় সমতল।</p>
+     <button type="button" id="roll">আবার গড়াও</button>
+     <a class="code" href="code/brachistochrone_cycloid_wheel.m" download>MATLAB কোড ডাউনলোড করুন (brachistochrone_cycloid_wheel.m)</a></figcaption>
+   </figure>
+   <figure class="card">
+    <svg viewBox="0 0 300 190" role="img" aria-label="একটি বৃত্তের অংশ, A থেকে খাড়া নেমে B-তে পৌঁছেছে">
+     <circle cx="186" cy="30" r="146" fill="none" stroke="var(--blue)" stroke-opacity=".25" stroke-width="2" stroke-dasharray="5 6"/>
+     <path d="M40 30 A146 146 0 0 0 262 154.8" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round"/>
+     <line x1="186" y1="30" x2="40" y2="30" stroke="var(--blue)" stroke-opacity=".5" stroke-width="1.5"/>
+     <circle cx="186" cy="30" r="4" fill="var(--blue)"/><text x="186" y="22" text-anchor="middle" class="sm">কেন্দ্র</text>
+     <text x="113" y="24" text-anchor="middle" class="sm">ব্যাসার্ধ</text>
+     <circle cx="40" cy="30" r="6" fill="var(--ink)"/><circle cx="262" cy="154.8" r="6" fill="var(--ink)"/>
+     <text x="28" y="26" text-anchor="end" class="lb">A</text><text x="272" y="160" class="lb">B</text>
+    </svg>
+    <figcaption><h3>৩. বৃত্তের চাপ (Circular arc)</h3><p>একটি বৃত্তের পরিধির একটা অংশকে বলে চাপ। এখানে এমন একটি বৃত্ত নেওয়া হয়েছে, যার চাপ A থেকে খাড়া নেমে B-তে পৌঁছায়। এটিও শুরুতে খাড়া, তবে নিচে অনেক গভীরে নেমে যায়, তাই পথটা বেশ লম্বা।</p></figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="problem">
  <div class="wrap two">
   <div>
@@ -154,7 +209,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
    <p>ধরুন, দুটি বিন্দু A ও B আছে। A আছে B-এর চেয়ে উঁচুতে, তবে ঠিক মাথার ওপরে নয়, একটু পাশে সরে। A থেকে B পর্যন্ত একটি মসৃণ ঢাল বানাতে হবে। ঢালের মাথায় একটি ছোট বল স্থির অবস্থা থেকে ছেড়ে দেওয়া হলো। মাধ্যাকর্ষণের টানে বলটি নেমে আসবে। কোনো ঘর্ষণ নেই, বাতাসের বাধাও নেই।</p>
    <p class="ask">ঢালটির আকৃতি কেমন হলে বলটি সবচেয়ে কম সময়ে B-তে পৌঁছাবে?</p>
    <p>প্রথমেই মনে হয়, উত্তর তো সরলরেখা। দুটি বিন্দুর মধ্যে সবচেয়ে ছোট পথ সেটাই। কিন্তু ছোট পথ আর দ্রুত পথ এক জিনিস নয়। খাড়া ঢালে বল শুরুতেই অনেক বেগ পায়, আর সেই বেগ নিয়ে বাকি পথ দ্রুত পার হয়ে যায়। আবার বেশি খাড়া হলে পথ অনেক লম্বা হয়ে যায়। দূরত্ব আর বেগের এই টানাপোড়েনের মধ্যে কোথাও লুকিয়ে আছে সবচেয়ে ভালো আকৃতিটি। ওপরের অ্যানিমেশনটি চালিয়ে দেখুন, B-কে আরও পাশে সরালে কী হয়।</p>
-   <p>বার্নুলি নিজেও পাঠকদের সাবধান করেছিলেন: সরলরেখা AB সবচেয়ে ছোট পথ ঠিকই, কিন্তু সবচেয়ে কম সময়ের পথ নয়। আর আসল বক্ররেখাটি জ্যামিতিবিদদের খুব চেনা।</p>
+   <p>প্রশ্নকর্তা ইয়োহান বার্নুলি (Johann Bernoulli) নিজেও পাঠকদের সাবধান করেছিলেন: সরলরেখা AB সবচেয়ে ছোট পথ ঠিকই, কিন্তু সবচেয়ে কম সময়ের পথ নয়। আর আসল বক্ররেখাটি জ্যামিতিবিদদের খুব চেনা।</p>
   </div>
   <div>
    <h3 style="margin-bottom:10px">নামটা এল গ্রিক থেকে</h3>
@@ -169,7 +224,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
     <h3 style="margin-bottom:8px">বার্নুলির মূল বিবৃতি</h3>
     <div class="lat">“Datis in plano verticali duobus punctis A &amp; B, assignare Mobili M viam AMB, per quam gravitate sua descendens, &amp; moveri incipiens a puncto A, brevissimo tempore perveniat ad alterum punctum B.”</div>
     <p>বাংলায়: একটি উল্লম্ব তলে দুটি বিন্দু A ও B দেওয়া আছে। একটি চলমান বস্তু M-এর জন্য এমন পথ AMB নির্ধারণ করো, যে পথে বস্তুটি নিজের ভারে A থেকে নামতে শুরু করে সবচেয়ে কম সময়ে B-তে পৌঁছাবে।</p>
-    <div class="src">Acta Eruditorum, লাইপজিগ, জুন ১৬৯৬, পৃ. ২৬৯</div>
+    <div class="src">সূত্র: <i>Acta Eruditorum</i> (জার্মানির লাইপজিগ শহরের একটি বিজ্ঞান-পত্রিকা), জুন ১৬৯৬, পৃষ্ঠা ২৬৯</div>
    </div>
   </div>
  </div>
@@ -181,15 +236,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
   <h2>ইউরোপের সেরা গণিতবিদদের প্রতি খোলা আমন্ত্রণ</h2>
   <div class="cgrid">
    <div>
-    <p>ইয়োহান বার্নুলি ছিলেন সুইস, বাসেলের মানুষ। তবে ১৬৯৬ সালে তিনি নেদারল্যান্ডসের গ্রোনিঙেন বিশ্ববিদ্যালয়ে গণিত পড়াতেন। সে বছরের জুনে লাইপজিগের বিজ্ঞান-পত্রিকা <i>Acta Eruditorum</i>-এ তিনি সমস্যাটি ছাপালেন। শিরোনাম ছিল <i>Problema novum ad cujus solutionem Mathematici invitantur</i>, অর্থাৎ “একটি নতুন সমস্যা, যার সমাধানে গণিতবিদদের আমন্ত্রণ জানানো হচ্ছে।”</p>
-    <p>উদ্দেশ্য শুধু একটি উত্তর পাওয়া ছিল না। তিনি দেখতে চেয়েছিলেন, সে সময়ের সেরা মাথাগুলোর মধ্যে কে সবচেয়ে সুন্দর সমাধান দিতে পারেন। পেছনে ছিল দুটি প্রতিদ্বন্দ্বিতাও। একটি নিজের বড় ভাই ইয়াকবের সঙ্গে। অন্যটি ক্যালকুলাসের আবিষ্কার নিয়ে নিউটন আর লাইবনিজের বিরোধ, যেখানে ইয়োহান ছিলেন লাইবনিজের পক্ষে।</p>
+    <p>ইয়োহান বার্নুলি (Johann Bernoulli) ছিলেন সুইজারল্যান্ডের (Switzerland) বাসেল (Basel) শহরের মানুষ। তবে ১৬৯৬ সালে তিনি নেদারল্যান্ডসের (Netherlands) গ্রোনিঙেন (Groningen) বিশ্ববিদ্যালয়ে গণিত পড়াতেন। সে বছরের জুনে তিনি সমস্যাটি ছাপালেন <i>Acta Eruditorum</i> পত্রিকায়। নামটি লাতিন, অর্থ “পণ্ডিতদের বিবরণী”। এটি ছিল জার্মানির লাইপজিগ (Leipzig) শহর থেকে বের হওয়া জার্মানির প্রথম বিজ্ঞান-পত্রিকা, যেখানে সে সময়ের গণিতবিদেরা তাঁদের নতুন আবিষ্কার ছাপাতেন। শিরোনাম ছিল <i>Problema novum ad cujus solutionem Mathematici invitantur</i>, অর্থাৎ “একটি নতুন সমস্যা, যার সমাধানে গণিতবিদদের আমন্ত্রণ জানানো হচ্ছে।”</p>
+    <p>উদ্দেশ্য শুধু একটি উত্তর পাওয়া ছিল না। তিনি দেখতে চেয়েছিলেন, সে সময়ের সেরা মাথাগুলোর মধ্যে কে সবচেয়ে সুন্দর সমাধান দিতে পারেন। পেছনে ছিল দুটি প্রতিদ্বন্দ্বিতাও। একটি নিজের বড় ভাই ইয়াকব বার্নুলির (Jakob Bernoulli) সঙ্গে। অন্যটি ক্যালকুলাসের আবিষ্কার নিয়ে নিউটন (Isaac Newton) আর লাইবনিজের (Gottfried Leibniz) বিরোধ, যেখানে ইয়োহান ছিলেন লাইবনিজের পক্ষে।</p>
     <p>প্রথমে সময় দেওয়া হয়েছিল ছয় মাস, ১৬৯৬ সালের শেষ পর্যন্ত। লাইবনিজ কয়েক দিনের মধ্যেই সমাধান করে চিঠিতে পাঠিয়ে দেন। কিন্তু বছর শেষে প্রকাশ্যে আর কারও সমাধান আসেনি। তাই লাইবনিজের পরামর্শে সময় বাড়ানো হলো ১৬৯৭ সালের ইস্টার পর্যন্ত, যাতে দূরের দেশের গণিতবিদেরাও সুযোগ পান।</p>
     <h3 style="color:#fff;margin:26px 0 4px">যাঁদের দিকে সবার চোখ ছিল</h3>
     <ul class="who">
-     <li><b>আইজ্যাক নিউটন</b><span>ইংল্যান্ড</span><em>ক্যালকুলাসের দাবিদারদের একজন, তখন রাজকীয় টাঁকশালের ওয়ার্ডেন</em></li>
-     <li><b>গটফ্রিড লাইবনিজ</b><span>জার্মানি</span><em>ক্যালকুলাসের অন্য দাবিদার, বার্নুলিদের গুরু ও মিত্র</em></li>
-     <li><b>ইয়াকব বার্নুলি</b><span>সুইজারল্যান্ড</span><em>ইয়োহানের বড় ভাই, বাসেলের অধ্যাপক, আবার কঠিন প্রতিদ্বন্দ্বীও</em></li>
-     <li><b>গিয়োম দ্য লপিতাল</b><span>ফ্রান্স</span><em>ইয়োহানের ছাত্র, ক্যালকুলাসের প্রথম পাঠ্যবইয়ের লেখক</em></li>
+     <li><b>আইজ্যাক নিউটন (Isaac Newton)</b><span>ইংল্যান্ড (England)</span><em>ক্যালকুলাসের দাবিদারদের একজন, তখন রাজকীয় টাঁকশালের (Royal Mint) ওয়ার্ডেন</em></li>
+     <li><b>গটফ্রিড লাইবনিজ (Gottfried Leibniz)</b><span>জার্মানি (Germany)</span><em>ক্যালকুলাসের অন্য দাবিদার, বার্নুলিদের গুরু ও মিত্র</em></li>
+     <li><b>ইয়াকব বার্নুলি (Jakob Bernoulli)</b><span>সুইজারল্যান্ড (Switzerland)</span><em>ইয়োহানের বড় ভাই, বাসেলের অধ্যাপক, আবার কঠিন প্রতিদ্বন্দ্বীও</em></li>
+     <li><b>গিয়োম দ্য লপিতাল (Guillaume de l'Hôpital)</b><span>ফ্রান্স (France)</span><em>ইয়োহানের ছাত্র, ক্যালকুলাসের প্রথম পাঠ্যবইয়ের লেখক</em></li>
     </ul>
    </div>
    <div>
@@ -197,10 +252,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
      <div class="t">Programma · Groningae, Kal. Jan. 1697</div>
      <div class="h">পৃথিবীর তীক্ষ্ণতম গণিতবিদদের উদ্দেশে</div>
      <p>বুদ্ধিমান মানুষের কাছে একটি সৎ অথচ কঠিন সমস্যার চেয়ে আকর্ষণীয় আর কিছু নেই। এর সমাধান খ্যাতি এনে দেয়, হয়ে থাকে স্থায়ী স্মারক।</p>
-     <p>পাস্কাল, ফার্মা প্রমুখের দৃষ্টান্ত অনুসরণ করে আমি আশা করি, এমন একটি সমস্যা উপস্থাপন করে গোটা বৈজ্ঞানিক সমাজের কৃতজ্ঞতা অর্জন করব। কেউ সমাধান পাঠালে আমি প্রকাশ্যে ঘোষণা করব যে তিনি প্রশংসার যোগ্য।</p>
+     <p>পাস্কাল (Pascal), ফার্মা (Fermat) প্রমুখের দৃষ্টান্ত অনুসরণ করে আমি আশা করি, এমন একটি সমস্যা উপস্থাপন করে গোটা বৈজ্ঞানিক সমাজের কৃতজ্ঞতা অর্জন করব। কেউ সমাধান পাঠালে আমি প্রকাশ্যে ঘোষণা করব যে তিনি প্রশংসার যোগ্য।</p>
      <p class="sig">— ইয়োহান বার্নুলি</p>
     </div>
-    <p style="font-size:14px;margin-top:22px;color:#aeb5c9">১ জানুয়ারি ১৬৯৭-এর ছাপা আমন্ত্রণপত্রের প্রথম অংশের সংক্ষিপ্ত বাংলা ভাবানুবাদ। এটি সারা ইউরোপের পণ্ডিতদের কাছে পাঠানো হয়, ইংল্যান্ডে নিউটন ও ওয়ালিসের কাছেও। এতে তিনি খোঁচা দিয়ে লিখেছিলেন, যাঁরা নিজেদের বিশেষ পদ্ধতির বড়াই করেন তাঁরাও খুব কমই এমন সমস্যা সমাধান করতে পেরেছেন। অনেকে মনে করেন, খোঁচাটা ছিল নিউটনের দিকে।</p>
+    <p style="font-size:14px;margin-top:22px;color:#aeb5c9">১ জানুয়ারি ১৬৯৭-এর ছাপা আমন্ত্রণপত্রের প্রথম অংশের সংক্ষিপ্ত বাংলা ভাবানুবাদ। এটি সারা ইউরোপের পণ্ডিতদের কাছে পাঠানো হয়, ইংল্যান্ডে নিউটন ও জন ওয়ালিসের (John Wallis) কাছেও। এতে তিনি খোঁচা দিয়ে লিখেছিলেন, যাঁরা নিজেদের বিশেষ পদ্ধতির বড়াই করেন তাঁরাও খুব কমই এমন সমস্যা সমাধান করতে পেরেছেন। অনেকে মনে করেন, খোঁচাটা ছিল নিউটনের দিকে।</p>
    </div>
   </div>
   <ol class="steps">
@@ -208,15 +263,16 @@ input[type=range]{width:100%;height:44px;accent-color:var(--red)}
    <li><div class="d">জুন ১৬৯৬</div><div class="e">লাইবনিজ কয়েক দিনের মধ্যে সমাধান পাঠান।</div></li>
    <li><div class="d">ডিসেম্বর ১৬৯৬</div><div class="e">প্রকাশ্যে আর কোনো সমাধান নেই। সময় বাড়ল ইস্টার ১৬৯৭ পর্যন্ত।</div></li>
    <li><div class="d">১ জানুয়ারি ১৬৯৭</div><div class="e">ছাপা আমন্ত্রণপত্র ছড়িয়ে পড়ল ইউরোপজুড়ে।</div></li>
-   <li class="hot"><div class="d">২৯ জানুয়ারি ১৬৯৭</div><div class="e">চিঠি পৌঁছাল লন্ডনে, নিউটনের হাতে।</div></li>
+   <li class="hot"><div class="d">২৯ জানুয়ারি ১৬৯৭</div><div class="e">চিঠি পৌঁছাল লন্ডনে (London), নিউটনের হাতে।</div></li>
   </ol>
  </div>
 </section>
 
 <section class="band next">
  <div class="wrap">
-  <div class="disp">পরের পর্বে: এক রাতে নিউটনের সমাধান</div>
-  <p>সন্ধ্যায় চিঠি হাতে পেয়ে নিউটন ভোরের আগেই সমাধান করে ফেলেন, তারপর নাম গোপন রেখে পাঠিয়ে দেন। কীভাবে বার্নুলি “থাবা দেখে সিংহ” চিনলেন, সেই গল্প আসছে।</p>
+  <div class="disp"><a href="brachistochrone-2.html">পরের পর্বে: এক রাতে নিউটনের সমাধান →</a></div>
+  <p>সন্ধ্যায় চিঠি হাতে পেয়ে নিউটন ভোরের আগেই সমাধান করে ফেলেন, তারপর নাম গোপন রেখে পাঠিয়ে দেন। কীভাবে বার্নুলি “থাবা দেখে সিংহ” চিনলেন, সেই গল্প পর্ব ২-এ।</p>
+  <nav class="parts" aria-label="সব পর্ব"><span aria-current="page">পর্ব ১<small>সমস্যা ও চ্যালেঞ্জ</small></span><a href="brachistochrone-2.html">পর্ব ২<small>সিংহের থাবা</small></a><span class="soon">পর্ব ৩<small>শীঘ্রই আসছে</small></span></nav>
   <p style="font-size:14px;margin-top:28px">* লেখাটি লিখতে AI-এর সাহায্য নেওয়া হয়েছে।</p>
  </div>
 </section>
@@ -326,6 +382,32 @@ wh.addEventListener('change',place);
 build();
 const ro=new ResizeObserver(()=>draw());ro.observe(svg);
 draw();clocks();
+
+// rolling wheel that traces a cycloid (three-paths section)
+{
+ const W=$('wheel'),R=28,G=168,X0=40;let wr=0;
+ const pt=a=>[X0+R*(a-Math.sin(a)),G-R*(1-Math.cos(a))];
+ function wdraw(a){
+  const tr=[];for(let i=0;i<=80;i++)tr.push(pt(a*i/80));
+  const[px,py]=pt(a),cx=X0+R*a,cy=G-R;
+  W.innerHTML=`<line x1="10" y1="${G}" x2="290" y2="${G}" stroke="var(--ink)" stroke-width="2"/>`+
+   `<text x="290" y="${G+18}" text-anchor="end" class="sm">মাটি</text>`+
+   `<polyline points="${tr.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>`+
+   `<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--soft)" fill-opacity=".6" stroke="var(--ink)" stroke-width="2"/>`+
+   `<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="var(--ink)" stroke-width="1.5"/>`+
+   `<circle cx="${cx}" cy="${cy}" r="3" fill="var(--ink)"/>`+
+   `<circle cx="${px}" cy="${py}" r="7" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`+
+   (a>=2*Math.PI?`<text x="${X0+R*Math.PI}" y="${G-2*R-14}" text-anchor="middle" class="sm">সাইক্লয়েড</text>`:'');
+ }
+ function roll(){
+  cancelAnimationFrame(wr);
+  if(reduce.matches){wdraw(2*Math.PI);return}
+  const t0=performance.now(),f=now=>{const a=Math.min(1,(now-t0)/4000)*2*Math.PI;wdraw(a);if(a<2*Math.PI)wr=requestAnimationFrame(f)};wr=requestAnimationFrame(f);
+ }
+ wdraw(2*Math.PI);
+ $('roll').addEventListener('click',roll);
+ const wio=new IntersectionObserver(es=>{if(es[0].isIntersecting){wio.disconnect();roll()}},{threshold:.5});wio.observe(W);
+}
 
 // read count from GoatCounter (shows only when public counts are allowed in its settings)
 fetch('https://basaklab.goatcounter.com/counter/'+encodeURIComponent('/blog/brachistochrone.html')+'.json')
