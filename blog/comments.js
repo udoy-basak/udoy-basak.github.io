@@ -12,11 +12,12 @@
 //  5. Fill in the values below. While FORM_ID is empty, the comment section stays hidden.
 (function () {
   var CONFIG = {
-    FORM_ID: '',          // the long id in https://docs.google.com/forms/d/e/<FORM_ID>/viewform
-    ENTRY_NAME: '',       // e.g. 'entry.123456789' (from the Form's pre-filled link)
-    ENTRY_COMMENT: '',
-    ENTRY_POST: '',
-    SHEET_CSV: ''         // the published CSV link of the responses sheet
+    FORM_ID: '1FAIpQLScOu0TiL_KJ6yAslwybTDFqh628bLa_BglvUrzTk1jZ-XpPGw',   // Form "Blog comments"
+    ENTRY_NAME: 'entry.610706878',
+    ENTRY_COMMENT: 'entry.1969979734',
+    ENTRY_POST: 'entry.483910284',
+    // published CSV of the "Approved" tab of the sheet "Blog comments (Responses)"
+    SHEET_CSV: 'https://docs.google.com/spreadsheets/d/1ja504tXE9ILoCWPLwJYM0Z3yJX1ZBhKWgGQgEDwwzCM/pub?gid=1082944167&single=true&output=csv'
   };
 
   var box = document.getElementById('comments');
