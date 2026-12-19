@@ -1,27 +1,25 @@
-// Comment box for the blog pages (Cusdis, https://cusdis.com).
-// Anyone can comment with a name only; comments appear after you approve them
-// in the Cusdis dashboard.
+// Comment box for the blog pages (Disqus, https://disqus.com).
+// Readers can comment as a guest (name + email) or with a Google/Facebook account.
 //
-// To turn comments on: paste your Cusdis App ID between the quotes below.
+// To turn comments on: paste your Disqus shortname between the quotes below
+// (Disqus admin > Settings > General > Shortname).
 // While it is empty, the comment section stays hidden.
 (function () {
-  var APP_ID = '';
+  var SHORTNAME = '';
 
   var box = document.getElementById('comments');
-  var thread = document.getElementById('cusdis_thread');
-  if (!box || !thread || !APP_ID) return;
+  if (!box || !document.getElementById('disqus_thread') || !SHORTNAME) return;
 
   var page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
-  thread.setAttribute('data-host', 'https://cusdis.com');
-  thread.setAttribute('data-app-id', APP_ID);
-  thread.setAttribute('data-page-id', page);
-  thread.setAttribute('data-page-url', location.origin + location.pathname);
-  thread.setAttribute('data-page-title', document.title);
-  thread.setAttribute('data-theme', 'auto');
+  window.disqus_config = function () {
+    this.page.url = location.origin + location.pathname;
+    this.page.identifier = page;
+    this.page.title = document.title;
+  };
   box.hidden = false;
 
   var s = document.createElement('script');
-  s.src = 'https://cusdis.com/js/cusdis.es.js';
-  s.async = true;
-  document.body.appendChild(s);
+  s.src = 'https://' + SHORTNAME + '.disqus.com/embed.js';
+  s.setAttribute('data-timestamp', +new Date());
+  (document.head || document.body).appendChild(s);
 })();
