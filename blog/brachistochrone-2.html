@@ -245,7 +245,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
    <li><b>আইজ্যাক নিউটন (Isaac Newton)</b><em>ইংল্যান্ড (England) · এক রাতে</em><span>নাম ছাড়া, প্রমাণ ছাড়া, এক অনুচ্ছেদে সঠিক উত্তর আর আঁকার নিয়ম।</span></li>
    <li><b>গটফ্রিড লাইবনিজ (Gottfried Leibniz)</b><em>জার্মানি (Germany) · কয়েক দিনে</em><span>প্রকাশের কয়েক দিনের মধ্যেই সমাধান করে চিঠিতে জানান। সময় বাড়ানোর পরামর্শও তাঁর।</span></li>
    <li><b>ইয়োহান বার্নুলি (Johann Bernoulli)</b><em>গ্রোনিঙেন (Groningen) · প্রশ্নকর্তা</em><span>আলোর প্রতিসরণের সাদৃশ্য। ছোট, সুন্দর, তবে শুধু এই একটি সমস্যার জন্যই খাটে।</span></li>
-   <li class="hot"><b>ইয়াকব বার্নুলি (Jakob Bernoulli)</b><em>বাসেল (Basel) · বড় ভাই</em><span>পুরো বক্ররেখাটাকে একটু একটু বদলে দেখলেন সময় কীভাবে বদলায়। ধীর, ভারী, কিন্তু অনেক বেশি সাধারণ পদ্ধতি।</span></li>
+   <li class="hot"><b>ইয়াকব বার্নুলি (Jakob Bernoulli)</b><em>বাসেল (Basel) · বড় ভাই</em><span>পুরো বক্ররেখাটাকে একটু একটু বদলে দেখলেন সময় কীভাবে বদলায়। পদ্ধতিটা লম্বা আর জটিল, কিন্তু অনেক বেশি সাধারণ।</span></li>
    <li><b>গিয়োম দ্য লপিতাল (Guillaume de l'Hôpital)</b><em>ফ্রান্স (France) · ইয়োহানের ছাত্র</em><span>তিনিও সঠিক সমাধান দেন। তাঁর সঙ্গে আরও ছিলেন জার্মান গণিতবিদ এহরেনফ্রিড ফন চিরনহাউস (Ehrenfried Walther von Tschirnhaus)।</span></li>
   </ul>
  </div>
@@ -254,7 +254,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
 <section class="band next">
  <div class="wrap">
   <div class="disp"><a href="brachistochrone-3.html" style="color:var(--ink);text-decoration:none">পরের পর্বে: একটি প্রশ্ন, একটি নতুন শাখা →</a></div>
-  <p>ইয়াকবের “ধীর, ভারী” পদ্ধতিটাই শেষ পর্যন্ত গণিতের নতুন পথ দেখাল, কারণ তা যেকোনো “সেরা বক্ররেখা” খোঁজার সমস্যায় খাটে। সেখান থেকে লিওনার্ড অয়লার (Leonhard Euler) আর জোসেফ-লুই লাগ্রাঞ্জ (Joseph-Louis Lagrange) গড়ে তুললেন ক্যালকুলাস অব ভেরিয়েশনস (Calculus of Variations)। আর সাইক্লয়েডের আরেকটি চমক: যেকোনো উচ্চতা থেকে ছাড়লেও বল নিচে পৌঁছায় একই সময়ে।</p>
+  <p>ইয়াকবের লম্বা আর জটিল পদ্ধতিটাই শেষ পর্যন্ত গণিতের নতুন পথ দেখাল, কারণ তা যেকোনো “সেরা বক্ররেখা” খোঁজার সমস্যায় খাটে। সেখান থেকে লিওনার্ড অয়লার (Leonhard Euler) আর জোসেফ-লুই লাগ্রাঞ্জ (Joseph-Louis Lagrange) গড়ে তুললেন ক্যালকুলাস অব ভেরিয়েশনস (Calculus of Variations)। আর সাইক্লয়েডের আরেকটি চমক: যেকোনো উচ্চতা থেকে ছাড়লেও বল নিচে পৌঁছায় একই সময়ে।</p>
   <nav class="parts" aria-label="সব পর্ব"><a href="brachistochrone-1.html">পর্ব ১<small>সমস্যা ও চ্যালেঞ্জ</small></a><span aria-current="page">পর্ব ২<small>সিংহের থাবা</small></span><a href="brachistochrone-3.html">পর্ব ৩<small>নতুন শাখা</small></a></nav>
   <p style="font-size:14px;margin-top:28px">∗ লেখাটি লিখতে AI-এর সাহায্য নেওয়া হয়েছে।</p>
  </div>
@@ -312,7 +312,7 @@ function draw(){
  if(N<=24)for(let k=1;k<N;k++)el('line',{x1:0,y1:oy+k*lh,x2:w,y2:oy+k*lh,stroke:'var(--glass)','stroke-opacity':.25,'stroke-width':1});
  el('line',{x1:0,y1:oy,x2:w,y2:oy,stroke:'var(--rule)','stroke-width':2,'stroke-dasharray':'6 6'});
  const tx=(t,x,y,c,anc,wt=700)=>{const e=el('text',{x,y,fill:c,'font-size':fs,'font-weight':wt,'text-anchor':anc,'font-family':'Anek Bangla, sans-serif'});e.textContent=t};
- tx('ধীর',w-10,oy+fs+6,'var(--mute)','end',600);tx('দ্রুত',w-10,oy+Y*s-8,'var(--mute)','end',600);
+ tx('ধীর (ভারী)',w-10,oy+fs+6,'var(--mute)','end',600);tx('দ্রুত (হালকা)',w-10,oy+Y*s-8,'var(--mute)','end',600);
  const d=a=>a.map((q,i)=>{const[x,y]=m(q);return(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join('');
  if(cyb.checked)el('path',{d:d(CYC),fill:'none',stroke:'var(--ink)','stroke-width':2.5,'stroke-dasharray':'7 6'});
  el('path',{d:d(pts),fill:'none',stroke:'var(--red)','stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round'});
@@ -370,7 +370,7 @@ function sdraw(){
   v.forEach((vk,k)=>{const y=oy+(k+.5)*lh,L=(w*.55)*(vk/vm)*Math.min(1,p*1.3),x0=w*.06;if(L<4)return;
    E('line',{x1:x0,y1:y,x2:x0+L,y2:y,stroke:'var(--red)','stroke-width':Math.max(3,lh*.18),'stroke-linecap':'round'});
    E('path',{d:`M${x0+L+2} ${y}l-12 -8v16z`,fill:'var(--red)'})});
-  T('ধীর',w-12,oy+lh*.5+5,'var(--mute)','end');T('দ্রুত',w-12,oy+lh*5.5+5,'var(--mute)','end');
+  T('ধীর (ভারী)',w-12,oy+lh*.5+5,'var(--mute)','end');T('দ্রুত (হালকা)',w-12,oy+lh*5.5+5,'var(--mute)','end');
  }
  else if(cur==2){
   const by=h*.5;
