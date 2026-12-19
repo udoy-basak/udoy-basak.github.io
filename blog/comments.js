@@ -17,7 +17,7 @@
     ENTRY_COMMENT: 'entry.1969979734',
     ENTRY_POST: 'entry.483910284',
     // published CSV of the "Approved" tab of the sheet "Blog comments (Responses)"
-    SHEET_CSV: 'https://docs.google.com/spreadsheets/d/1ja504tXE9ILoCWPLwJYM0Z3yJX1ZBhKWgGQgEDwwzCM/pub?gid=1082944167&single=true&output=csv'
+    SHEET_CSV: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSSoiR-D-qtkWuhSm1lQXg2aXnSzXSxgb7mwTzurqs8nWC6qvhN1xoRIUTOCOsk2OufrzzxSe0C05PQ/pub?gid=1082944167&single=true&output=csv'
   };
 
   var box = document.getElementById('comments');
