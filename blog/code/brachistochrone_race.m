@@ -3,7 +3,7 @@
 % Brachistochrone, part 1: a race between a straight line, a circular arc
 % and a cycloid from A to B. No friction; the ball starts from rest at A.
 %
-% Basak Lab blog: https://udoy-basak.github.io/blog/brachistochrone.html
+% Basak Lab blog: https://udoy-basak.github.io/blog/brachistochrone-1.html
 % Run in MATLAB: just press Run. Change X (how far B is to the side) below.
 
 clear; close all;

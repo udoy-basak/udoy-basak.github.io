@@ -13,7 +13,7 @@
 //  image  : optional picture shown in the list, e.g. "blog/images/swarm.jpg" ("" for none)
 //  file   : the post's text file
 //  url    : optional — use instead of "file" when the post is its own web page
-//           (for example an interactive page in blog/), e.g. "blog/brachistochrone.html"
+//           (for example an interactive page in blog/), e.g. "blog/brachistochrone-1.html"
 //  more   : optional text for the button, e.g. "পড়ুন →" (default "Read more →")
 // =====================================================================
 window.BLOG = [
@@ -41,7 +41,7 @@ window.BLOG = [
     date: "2026-12-19",
     summary: "ব্র্যাকিস্টোক্রোন সমস্যা: একটি বলের দ্রুততম পথ খুঁজতে গিয়ে কীভাবে জন্ম নিল গণিতের এক নতুন শাখা। আগে অনুমান করুন, তারপর বলের দৌড় চালিয়ে মিলিয়ে নিন।",
     image: "blog/images/brachistochrone.svg",
-    url: "blog/brachistochrone.html",
+    url: "blog/brachistochrone-1.html",
     more: "বিস্তারিত পড়ুন →"
   }
 ];

@@ -4,7 +4,7 @@
 % its rim traces a cycloid:  x = r(t - sin t),  y = r(1 - cos t).
 % Turned upside down, this curve is the fastest slide from A to B.
 %
-% Basak Lab blog: https://udoy-basak.github.io/blog/brachistochrone.html
+% Basak Lab blog: https://udoy-basak.github.io/blog/brachistochrone-1.html
 % Run in MATLAB: just press Run.
 
 clear; close all;
