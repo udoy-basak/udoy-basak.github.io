@@ -31,6 +31,15 @@ window.BLOG_SERIES = {
 
 window.BLOG = [
   {
+    slug: "dido",
+    title: "এক দড়িতে সবচেয়ে বেশি জমি: রানি দিদোর সমস্যা",
+    date: "2026-12-20",
+    summary: "একই দৈর্ঘ্যের দড়ি দিয়ে কোন আকার সবচেয়ে বেশি জায়গা ঘিরে রাখে, আর কেন? রানি দিদোর (Dido) কিংবদন্তি থেকে শুরু করে তিনটি সহজ ধাপে উত্তর। নিজে চালিয়ে দেখার মতো অ্যানিমেশন আর MATLAB কোডসহ।",
+    image: "blog/images/dido.svg",
+    url: "blog/dido.html",
+    more: "বিস্তারিত পড়ুন →"
+  },
+  {
     slug: "brachistochrone-3",
     series: "brachistochrone", part: 3, short: "একটি প্রশ্ন, একটি নতুন শাখা",
     title: "সবচেয়ে ছোট পথ, নাকি সবচেয়ে দ্রুত পথ? (পর্ব ৩)",
