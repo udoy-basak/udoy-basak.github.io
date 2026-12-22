@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>মৌচাক কেন ষড়ভুজাকার? প্রকৃতির ভেতরের গণিত</title>
+<title>মৌচাকের ঘরের রহস্য: প্রকৃতির ভেতরের গণিত</title>
 <meta name="claude:search" content="A Bengali-language story-style essay for high school students on why honeycomb cells are hexagons. Readers guess in quizzes, tile a floor with triangles, squares, pentagons, hexagons and circles, compare how much wax wall each cell shape needs for the same area, and soften round cells into hexagons, to see why the hexagon is nature's best compromise.">
 <meta name="description" content="মৌমাছিরা কেন ষড়ভুজ আকারের ঘর বানায়? ফাঁক ছাড়া মেঝে ঢাকা, সবচেয়ে কম মোম, আর নরম মোমের পদার্থবিজ্ঞান। অ্যানিমেশন আর MATLAB কোডসহ।">
 <meta property="og:type" content="article">
-<meta property="og:title" content="মৌচাক কেন ষড়ভুজাকার? প্রকৃতির ভেতরের গণিত">
-<meta property="og:description" content="মৌমাছিরা কেন ষড়ভুজ আকারের ঘর বানায়? বৃত্ত নয় কেন, বর্গ নয় কেন?">
+<meta property="og:title" content="মৌচাকের ঘরের রহস্য: প্রকৃতির ভেতরের গণিত">
+<meta property="og:description" content="মৌচাকের প্রতিটা ঘর দেখতে কেমন, আর কেন? আগে আন্দাজ করুন, তারপর গণিত দিয়ে মিলিয়ে দেখুন।">
 <meta property="og:url" content="https://udoy-basak.github.io/blog/honeycomb.html">
 <link rel="canonical" href="https://udoy-basak.github.io/blog/honeycomb.html">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -89,13 +89,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
 @keyframes buzz{0%,100%{transform:translate(0,0)}25%{transform:translate(-10px,-12px)}50%{transform:translate(-18px,-2px)}75%{transform:translate(-6px,8px)}}
 @media (prefers-reduced-motion:reduce){.bee{animation:none}}
 @media (prefers-reduced-motion:reduce){.pop,.draw{animation:none;stroke-dashoffset:0}}
-/* story dialogue */
-.say{background:var(--soft);border-left:4px solid var(--sand);border-radius:0 12px 12px 0;padding:10px 16px;font-size:16.5px}
-.say b{font-family:"Anek Bangla",sans-serif;color:var(--wall);margin-inline-end:4px}
-.soft .say{background:var(--bg)}
-.deepb .say{background:rgba(255,255,255,.07);border-left-color:#f2b632;color:#f1e9d8}
-.deepb .say b{color:#f2b632}
-#tale .stg{aspect-ratio:1/1;max-height:520px}
+#tale .stg,#reveal .stg{aspect-ratio:1/1;max-height:520px}
 /* quizzes */
 .quiz h2{max-width:28ch}
 .qz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);margin:18px 0 14px;max-width:900px}
@@ -168,8 +162,8 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
 <header class="band">
  <div class="wrap">
   <div class="kick">গণিতের গল্প · প্রকৃতির জ্যামিতি</div>
-  <h1>মৌচাক কেন ষড়ভুজাকার?</h1>
-  <p class="dek">আপনি কি কখনো মৌচাক দেখেছেন? তাহলে কি খেয়াল করেছেন, এর প্রতিটা ঘর দেখতে কেমন? গোল? চারকোনা? নাকি অন্য কিছু?</p>
+  <h1>মৌচাকের ঘরের রহস্য</h1>
+  <p class="dek">আপনি কি কখনো মৌচাক দেখেছেন? তাহলে কি খেয়াল করেছেন, এর প্রতিটা ঘর দেখতে কেমন?</p>
   <p class="reads" id="reads" hidden></p>
  </div>
 </header>
@@ -180,12 +174,12 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
    <div class="kick">গল্পের শুরু</div>
    <h2>আমগাছের ডালে এক রহস্য</h2>
    <p>ধরুন, ছুটিতে আপনি গ্রামের বাড়িতে গেছেন। বাড়ির পেছনের পুরোনো আমগাছটার মোটা ডালে ঝুলছে মস্ত এক মৌচাক। মৌমাছিরা গুনগুন করে আসছে, যাচ্ছে।</p>
-   <p>একটু সাবধানে, নিরাপদ দূরত্ব রেখে, ভালো করে তাকান। হাজার হাজার ছোট ঘর, সব একই মাপের, আর সব ছয় কোনার। একটাও গোল নয়, একটাও চারকোনা নয়।</p>
-   <p>অথচ মৌমাছিদের কেউ রুলার-কম্পাস দিয়ে মাপ শেখায়নি। তাহলে সব ঘর ছয়কোনা কেন? গোল করে বানালে কী হতো? কিংবা চারকোনা করে?</p>
-   <p>উত্তরটা জানার আগে, চলুন একটু আন্দাজ করে দেখি।</p>
+   <p>একটু সাবধানে, নিরাপদ দূরত্ব রেখে, ভালো করে তাকান। মৌচাক জুড়ে হাজার হাজার ছোট ছোট ঘর, সব একই মাপের, গায়ে গায়ে লাগানো। এই ঘরগুলোতেই মৌমাছিরা মধু জমায়, আর এখানেই বড় হয় তাদের বাচ্চারা।</p>
+   <p>এখন একটা প্রশ্ন। ঘরগুলো দেখতে কেমন? গোল? তিনকোনা? চারকোনা? নাকি অন্য কিছু?</p>
+   <p>ছবির মৌচাকটা আপাতত ঢাকা আছে। উঁকি না দিয়ে আগে আন্দাজ করুন!</p>
   </div>
   <figure>
-   <svg id="hero" class="stg" role="img" aria-label="আমগাছের ডালে ঝুলন্ত মৌচাক, ষড়ভুজ ঘর আর উড়ন্ত একটি মৌমাছি"></svg>
+   <svg id="hero" class="stg" role="img" aria-label="আমগাছের ডালে ঝুলন্ত একটি মৌচাক, ঘরগুলো ঢাকা, ওপরে প্রশ্নচিহ্ন"></svg>
   </figure>
  </div>
 </section>
@@ -194,6 +188,21 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
  <div class="wrap">
   <div class="kick">আগে আপনি আন্দাজ করুন</div>
   <div class="quiz" data-q="0"></div>
+ </div>
+</section>
+
+<section class="band" id="reveal">
+ <div class="wrap two">
+  <figure>
+   <svg id="cells" class="stg" role="img" aria-label="কাছ থেকে দেখা মৌচাক: প্রতিটি ঘর ছয় কোনার ষড়ভুজ"></svg>
+  </figure>
+  <div>
+   <div class="kick">এবার কাছে গিয়ে দেখুন</div>
+   <h2>প্রতিটি ঘর ছয় কোনার</h2>
+   <p>মৌচাকের প্রতিটি ঘর ছয় বাহুর, গণিতের ভাষায় সুষম ষড়ভুজ (Regular Hexagon)। একটাও গোল নয়, একটাও চারকোনা নয়। হাজার হাজার ঘর, সব একই মাপের, একটার গায়ে আরেকটা নিখুঁতভাবে বসানো।</p>
+   <p>অথচ মৌমাছিদের কেউ রুলার-কম্পাস দিয়ে মাপ শেখায়নি। তাহলে কেন ষড়ভুজ? গোল করে বানালে কী হতো? কিংবা চারকোনা করে?</p>
+   <p>এই প্রশ্নের উত্তর খুঁজতে গিয়েই আমরা ঢুকে পড়ব গণিতের এক মজার জগতে।</p>
+  </div>
  </div>
 </section>
 
@@ -253,6 +262,13 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
  </div>
 </section>
 
+<section class="band" id="quiz-wax" style="padding-top:0">
+ <div class="wrap">
+  <div class="kick">এবার আন্দাজ করুন</div>
+  <div class="quiz" data-q="2"></div>
+ </div>
+</section>
+
 <section class="band soft" id="walls-sec">
  <div class="wrap lab">
   <figure>
@@ -307,7 +323,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
  <div class="wrap">
   <div class="kick">শেষ ধাঁধা</div>
   <p>কিন্তু একটা খটকা রয়ে গেল। মৌমাছির শরীর তো গোল, সে মোম জোড়ে নিজের শরীর ঘুরিয়ে ঘুরিয়ে। তাহলে ঘর ছয়কোনা হয় কী করে?</p>
-  <div class="quiz" data-q="2"></div>
+  <div class="quiz" data-q="3"></div>
  </div>
 </section>
 
@@ -536,20 +552,27 @@ $('melt').addEventListener('click',function(){if(stopSoft){stopSoft();stopSoft=n
  stopSoft=anim(2600,function(p){var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;gl.value=Math.round((from+(to-from)*e)*100);drawSoft()},function(){stopSoft=null})});
 new RO(function(){drawSoft()}).observe(fv);
 
-// ---------- opening picture: a comb on a mango branch, and Mouri ----------
-(function(){
- var hv=$('hero');hv.setAttribute('viewBox','0 0 400 400');
+// ---------- pictures of the comb on a mango branch: covered (before the quiz) and opened (after) ----------
+function drawComb(id,open){
+ var hv=$(id);hv.setAttribute('viewBox','0 0 400 400');
  var comb='M200 74C296 74 330 166 314 248C298 330 244 372 200 374C156 372 102 330 86 248C70 166 104 74 200 74Z';
- var s='<defs><clipPath id="combclip"><path d="'+comb+'"/></clipPath></defs>';
+ var s='<defs><clipPath id="clip-'+id+'"><path d="'+comb+'"/></clipPath></defs>';
  s+='<path d="M-10 66C70 44 150 62 214 54S340 34 410 46" stroke="#6b4423" stroke-width="20" fill="none" stroke-linecap="round"/>';
  s+=[[62,40,-20],[118,30,15],[300,26,-30],[352,62,25]].map(function(l){return '<ellipse cx="'+l[0]+'" cy="'+l[1]+'" rx="30" ry="11" fill="#4f8a3c" transform="rotate('+l[2]+' '+l[0]+' '+l[1]+')"/>'}).join('');
- s+='<path d="'+comb+'" fill="#b86f0e"/><g clip-path="url(#combclip)">';
- var R=17,k=0;
- for(var j=0;j<20;j++)for(var i=0;i<16;i++){var cx=60+i*S3*R+(j%2?S3*R/2:0),cy=64+j*1.5*R;k++;
-  var f=(k*7)%9===0?'#e39a1c':(k*5)%11===0?'#fbe3a1':'#f2b632';
-  s+='<path d="'+pathD(poly([cx,cy],R-1,6,90),true)+'" fill="'+f+'" stroke="#9a5b0a" stroke-width="2.5"/>'}
- s+='</g><path d="'+comb+'" fill="none" stroke="#8a520a" stroke-width="4"/>';
- // Mouri
+ if(open){
+  s+='<path d="'+comb+'" fill="#b86f0e"/><g clip-path="url(#clip-'+id+')">';
+  var R=17,k=0;
+  for(var j=0;j<20;j++)for(var i=0;i<16;i++){var cx=60+i*S3*R+(j%2?S3*R/2:0),cy=64+j*1.5*R;k++;
+   var f=(k*7)%9===0?'#e39a1c':(k*5)%11===0?'#fbe3a1':'#f2b632';
+   s+='<path d="'+pathD(poly([cx,cy],R-1,6,90),true)+'" fill="'+f+'" stroke="#9a5b0a" stroke-width="2.5"/>'}
+  s+='</g>';
+ }else{
+  // the comb seen from far: a smooth golden lump, its cells hidden
+  s+='<path d="'+comb+'" fill="#e9a521"/><path d="M150 110C120 150 112 220 130 290" stroke="#f6c95a" stroke-width="14" fill="none" stroke-linecap="round" opacity=".7"/>';
+  s+='<text x="206" y="275" text-anchor="middle" font-family="Anek Bangla, sans-serif" font-weight="800" font-size="170" fill="#fff" stroke="#8a520a" stroke-width="6" paint-order="stroke">?</text>';
+ }
+ s+='<path d="'+comb+'" fill="none" stroke="#8a520a" stroke-width="4"/>';
+ // a bee
  s+='<g class="bee"><g transform="translate(350 312) rotate(-12)">'+
   '<ellipse cx="-6" cy="-20" rx="16" ry="11" fill="#fff" fill-opacity=".75" stroke="#7d8aa0" stroke-width="1.5" transform="rotate(-30 -6 -20)"/>'+
   '<ellipse cx="10" cy="-21" rx="14" ry="10" fill="#fff" fill-opacity=".75" stroke="#7d8aa0" stroke-width="1.5" transform="rotate(25 10 -21)"/>'+
@@ -557,10 +580,11 @@ new RO(function(){drawSoft()}).observe(fv);
   '<path d="M-8 -16Q-12 0 -8 16M4 -17Q0 0 4 17M15 -13Q12 0 15 13" stroke="#2b1d0e" stroke-width="6" fill="none"/>'+
   '<circle cx="-30" cy="-2" r="12" fill="#2b1d0e"/><circle cx="-34" cy="-5" r="3.2" fill="#fff"/>'+
   '<path d="M-34 -12Q-40 -26 -48 -26M-28 -13Q-30 -28 -22 -32" stroke="#2b1d0e" stroke-width="2" fill="none"/>'+
-  '<path d="M26 0L35 3L26 6Z" fill="#2b1d0e"/></g>'+
-  '<text x="350" y="364" text-anchor="middle" font-family="Anek Bangla, sans-serif" font-weight="800" font-size="20" fill="var(--ink)"></text></g>';
+  '<path d="M26 0L35 3L26 6Z" fill="#2b1d0e"/></g></g>';
  hv.innerHTML=s;
-})();
+}
+drawComb('hero',false);
+drawComb('cells',true);
 
 // ---------- quizzes: tap a guess, then see the answer ----------
 function shapeSvg(k){
@@ -570,18 +594,24 @@ function shapeSvg(k){
  p=cells[k];return '<path d="'+pathD(p,true)+'" fill="var(--sand)" stroke="var(--wall)" stroke-width="4" stroke-linejoin="round"/>';
 }
 var Q=[
- {h:'কোন আকারের ঘরে সবচেয়ে কম মোম লাগবে?',sub:'চারটি ঘরেই ঠিক সমান মধু ধরে। আর মনে রাখবেন, মৌচাকে হাজার হাজার ঘর পাশাপাশি বসাতে হয়। আপনার আন্দাজের ছবিতে চাপ দিন।',
-  ans:'hex',opt:[['circ','বৃত্ত'],['tri','ত্রিভুজ'],['sq','বর্গ'],['hex','ষড়ভুজ']],
-  fb:{hex:'ঠিক ধরেছেন! ষড়ভুজ পাশাপাশি বসে কোনো ফাঁক ছাড়া, আর পাশের ঘরের সঙ্গে দেয়াল ভাগ করে নেয়। তাই ঘরপ্রতি মোম সবচেয়ে কম। কেন, সেটা নিচে ধাপে ধাপে দেখব।',
-   circ:'খুব কাছাকাছি গিয়েছেন! একটা ঘর আলাদা ধরলে বৃত্তের দেয়ালই সবচেয়ে ছোট। কিন্তু বৃত্ত পাশাপাশি বসালে মাঝে ফাঁক থাকে, আর দেয়াল ভাগ করা যায় না। সঠিক উত্তর: ষড়ভুজ।',
-   tri:'ত্রিভুজ ফাঁক ছাড়া বসে ঠিকই, কিন্তু সমান জায়গার জন্য এর দেয়াল সবচেয়ে লম্বা, ষড়ভুজের চেয়ে প্রায় ২২% বেশি। সঠিক উত্তর: ষড়ভুজ।',
-   sq:'বর্গও ফাঁক ছাড়া বসে, কিন্তু সমান জায়গার জন্য এর দেয়াল ষড়ভুজের চেয়ে প্রায় ৭% বেশি। সঠিক উত্তর: ষড়ভুজ।'}},
+ {h:'মৌচাকের প্রতিটি ঘর দেখতে কেমন?',sub:'মনে করার চেষ্টা করুন, না পারলে আন্দাজ করুন। আপনার উত্তরের ছবিতে চাপ দিন।',
+  ans:'hex',opt:[['circ','গোল'],['tri','তিনকোনা'],['sq','চারকোনা'],['hex','ছয়কোনা']],
+  fb:{hex:'একদম ঠিক! মৌচাকের প্রতিটি ঘর ছয় কোনার, গণিতের ভাষায় ষড়ভুজ। কিন্তু মৌমাছিরা ঠিক এই আকারটাই কেন বেছে নিল? সেটাই এই লেখার রহস্য।',
+   circ:'অনেকেই গোল ভাবেন, কারণ মৌমাছির শরীর গোল। কিন্তু মৌচাকের ঘর আসলে ছয় কোনার, ষড়ভুজ। গোল নয় কেন, সেটা একটু পরেই দেখব।',
+   tri:'তিনকোনা ঘর দেখতে বেশ মজার হতো! কিন্তু মৌচাকের ঘর আসলে ছয় কোনার, ষড়ভুজ। তিনকোনা নয় কেন, সেটা একটু পরেই দেখব।',
+   sq:'আমাদের ঘরের মেঝের টাইলের মতো চারকোনা? না, মৌচাকের ঘর আসলে ছয় কোনার, ষড়ভুজ। চারকোনা নয় কেন, সেটা একটু পরেই দেখব।'}},
  {h:'কোন আকার দিয়ে ফাঁক ছাড়া মেঝে ঢাকা যায় না?',sub:'চারটিই সুষম বহুভুজ, মানে সব বাহু আর সব কোণ সমান। একটা বেছে নিন।',
   ans:'pent',opt:[['tri','ত্রিভুজ'],['sq','বর্গ'],['pent','পঞ্চভুজ'],['hex','ষড়ভুজ']],
   fb:{pent:'একদম ঠিক! পঞ্চভুজের প্রতিটি কোণ ১০৮°। তিনটি বসালে হয় ৩২৪°, ৩৬° ফাঁক থেকে যায়। নিচের অ্যানিমেশনে নিজেই দেখুন।',
    tri:'ত্রিভুজ দিয়ে কিন্তু মেঝে পুরো ঢাকা যায়: এক বিন্দুতে ৬টি, ৬০° × ৬ = ৩৬০°। সঠিক উত্তর: পঞ্চভুজ। নিচে দেখুন কেন।',
    sq:'বর্গ দিয়ে তো আমাদের ঘরের মেঝেই ঢাকা থাকে: ৯০° × ৪ = ৩৬০°। সঠিক উত্তর: পঞ্চভুজ। নিচে দেখুন কেন।',
    hex:'ষড়ভুজ দিয়ে মেঝে পুরো ঢাকা যায়, মৌচাকই তার প্রমাণ: ১২০° × ৩ = ৩৬০°। সঠিক উত্তর: পঞ্চভুজ। নিচে দেখুন কেন।'}},
+ {h:'কোন আকারের ঘরে সবচেয়ে কম মোম লাগবে?',sub:'চারটি ঘরেই ঠিক সমান মধু ধরে। আর মনে রাখবেন, মৌচাকে হাজার হাজার ঘর পাশাপাশি বসাতে হয়। ফলাফল দেখার আগে আপনার আন্দাজের ছবিতে চাপ দিন।',
+  ans:'hex',opt:[['circ','বৃত্ত'],['tri','ত্রিভুজ'],['sq','বর্গ'],['hex','ষড়ভুজ']],
+  fb:{hex:'ঠিক ধরেছেন! ষড়ভুজ পাশাপাশি বসে কোনো ফাঁক ছাড়া, আর পাশের ঘরের সঙ্গে দেয়াল ভাগ করে নেয়। তাই ঘরপ্রতি মোম সবচেয়ে কম। কেন, সেটা নিচে ধাপে ধাপে দেখব।',
+   circ:'খুব কাছাকাছি গিয়েছেন! একটা ঘর আলাদা ধরলে বৃত্তের দেয়ালই সবচেয়ে ছোট। কিন্তু বৃত্ত পাশাপাশি বসালে মাঝে ফাঁক থাকে, আর দেয়াল ভাগ করা যায় না। সঠিক উত্তর: ষড়ভুজ।',
+   tri:'ত্রিভুজ ফাঁক ছাড়া বসে ঠিকই, কিন্তু সমান জায়গার জন্য এর দেয়াল সবচেয়ে লম্বা, ষড়ভুজের চেয়ে প্রায় ২২% বেশি। সঠিক উত্তর: ষড়ভুজ।',
+   sq:'বর্গও ফাঁক ছাড়া বসে, কিন্তু সমান জায়গার জন্য এর দেয়াল ষড়ভুজের চেয়ে প্রায় ৭% বেশি। সঠিক উত্তর: ষড়ভুজ।'}},
  {h:'পাশাপাশি নরম গোল ঘর একে অপরকে চাপ দিলে ঘরগুলো কেমন আকার নেবে?',sub:'ভাবুন, প্রতিটি গোল ঘরকে চারপাশ থেকে ছয়টি ঘর ঘিরে আছে।',
   ans:'hex',opt:[['circ','গোলই থাকবে'],['tri','ত্রিভুজ'],['sq','বর্গ'],['hex','ষড়ভুজ']],
   fb:{hex:'ঠিক! চারপাশে ছয়টি প্রতিবেশী, তাই ছয়টি সোজা দেয়াল: ষড়ভুজ। সাবানের বুদবুদেও ঠিক এমন হয়। নিচে নিজেই চাপ দিয়ে দেখুন।',
