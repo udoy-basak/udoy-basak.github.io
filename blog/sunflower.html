@@ -137,7 +137,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
  .lab>figure>*{order:5}
  .lab>figure>figcaption{order:20}
  .panel>*{order:6}
- .panel>h3,.panel>.q,.panel>.steph,.panel>p:not(.msg):not(.after){order:1}
+ .panel>.kick,.panel>h3,.panel>.q,.panel>.steph,.panel>p:not(.msg):not(.after){order:1}
  .panel>p.after{order:8}
  .panel>.btns,.panel>.ctl,.panel>button{order:5}
  .panel>.msg,.panel>.big,.panel>.rows{order:7}
@@ -276,9 +276,11 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
    <div class="kick">খাতা-কলমে হিসাব</div>
    <h2>φ কীভাবে বের হলো</h2>
    <p>স্লাইডার টেনে দেখলেন, বড় ভাগ প্রায় ৬.১৮ সেমি হলে দুটো ভাগফল সমান হয়। এবার একটু অঙ্ক কষে নিশ্চিত হই। হিসাব সহজ করতে ধরুন, ছোট ভাগ = ১, আর বড় ভাগ = x। তাহলে পুরো রেখা = x + ১।</p>
-   <p>শর্ত ছিল: পুরো ÷ বড় = বড় ÷ ছোট। মানে (x + ১) ÷ x = x ÷ ১। দুই দিককে x দিয়ে গুণ করলে পাই x² = x + ১। এটা একটা দ্বিঘাত সমীকরণ, স্কুলের সূত্র দিয়েই সমাধান করা যায়। ধনাত্মক উত্তরটা হলো x = (১ + √৫) ÷ ২ = ১.৬১৮…। এটাই φ!</p>
-   <p>খেয়াল করুন, x² = x + ১ মানে φ এর বর্গ φ এর চেয়ে ঠিক ১ বেশি: φ² ≈ ২.৬১৮। আর ফিবোনাচ্চির নিয়মও তো একই রকম, প্রতিটি সংখ্যা আগের দুটোর যোগফল। তাই ফিবোনাচ্চি সংখ্যার ভাগফল φ এর দিকে যায়।</p>
-   <p>এবার আসল চমক। একটা পূর্ণ ঘূর্ণন, মানে ৩৬০°, কে সোনালি অনুপাতে দুই ভাগ করুন। বড় ভাগ ৩৬০° ÷ φ ≈ ২২২.৫°, আর ছোট ভাগ ৩৬০° ÷ φ² ≈ <b>১৩৭.৫°</b>। এর নাম সোনালি কোণ (Golden Angle)। সূর্যমুখীর রহস্যের চাবি এই কোণটাই।</p>
+   <p>শর্ত ছিল: পুরো ÷ বড় = বড় ÷ ছোট। সংখ্যা বসালে হয় (x + ১) ÷ x = x ÷ ১। একটু সাজালে পাই x² = x + ১। মানে, আমরা এমন একটা সংখ্যা খুঁজছি, যার বর্গ নিজের চেয়ে ঠিক ১ বেশি।</p>
+   <p>ক্যালকুলেটরে চেষ্টা করে দেখুন: ১.৬১৮ × ১.৬১৮ ≈ ২.৬১৮। ঠিক ১ বেশি! এটাই φ। স্কুলের দ্বিঘাত সমীকরণের সূত্র দিয়ে এর নিখুঁত মানও বের করা যায়: (১ + √৫) ÷ ২।</p>
+   <p>আর ফিবোনাচ্চির নিয়মটা মনে আছে? প্রতিটি সংখ্যা আগের দুটোর যোগফল। x² = x + ১ ও প্রায় একই কথা বলে। এই মিলের কারণেই ফিবোনাচ্চি সংখ্যার ভাগফল φ এর দিকে এগিয়ে যায়।</p>
+   <p>এবার আসল চমক। রেখার বদলে এবার একটা পুরো পাককে, মানে ৩৬০° কে, ঠিক একইভাবে সোনালি অনুপাতে দুই ভাগ করুন। বড় ভাগ হয় প্রায় ২২২.৫°, আর ছোট ভাগ প্রায় <b>১৩৭.৫°</b> (মিলিয়ে দেখুন: ২২২.৫ ÷ ১৩৭.৫ ≈ ১.৬১৮)। এই ছোট ভাগটার নাম সোনালি কোণ (Golden Angle)।</p>
+   <p>সংখ্যাটা অদ্ভুত লাগছে? সহজ করে ভাবুন: ১৩৭.৫° হলো তিন ভাগের এক পাকের (১২০°) চেয়ে একটু বেশি, আর অর্ধেক পাকের (১৮০°) চেয়ে বেশ খানিকটা কম। কিন্তু এই কোণের সঙ্গে সূর্যমুখীর কী সম্পর্ক? চলুন, এক এক করে বীজ বসিয়ে দেখি।</p>
   </div>
   <div class="math">
    <svg id="circcut" viewBox="0 0 320 200" aria-label="একটি বৃত্ত সোনালি অনুপাতে দুই ভাগ: ২২২.৫° আর ১৩৭.৫°"></svg>
@@ -290,10 +292,29 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
  </div>
 </section>
 
-<section class="band soft" id="quiz3">
+<section class="band soft" id="turn">
+ <div class="wrap lab sq">
+  <figure>
+   <svg id="step" class="stg" role="img" aria-label="ঘড়ির মতো একটি গোল চাকতি; প্রতিবার একটি নতুন বীজ আগেরটার চেয়ে নির্দিষ্ট কোণ ঘুরে বসছে, বীজগুলোর গায়ে নম্বর লেখা"></svg>
+   <figcaption>সবচেয়ে নতুন বীজটা লাল। হলুদ বাঁকা দাগটা দেখাচ্ছে আগের বীজ থেকে কতটা ঘুরে সে বসল। পুরোনো বীজগুলো একটু একটু করে বাইরে সরে যায়।</figcaption>
+  </figure>
+  <div class="panel">
+   <div class="kick">কোণটা আসলে কী করে?</div>
+   <h3>এক এক করে বীজ বসাই</h3>
+   <p>ঘড়ির কাঁটার কথা ভাবুন। কাঁটা একবার পুরো ঘুরে এলে হয় এক পাক, মানে ৩৬০°। অর্ধেক পাক ১৮০°, তিন ভাগের এক পাক ১২০°, চার ভাগের এক পাক ৯০°।</p>
+   <p>সূর্যমুখীর একেবারে কেন্দ্রে একটা একটা করে নতুন বীজ জন্মায়। প্রতিটি নতুন বীজ আগের বীজ থেকে একই পরিমাণ ঘুরে জন্মায়, আর পুরোনো বীজগুলো বাইরে সরে যায়। একটা কোণ বেছে নিয়ে বারবার “পরের বীজ বসান” চাপুন। খেয়াল রাখুন, নতুন বীজ কি কখনো পুরোনো কোনো বীজের ঠিক দিকেই গিয়ে পড়ে?</p>
+   <div class="btns" id="spick"></div>
+   <div class="btns"><button type="button" id="snext" class="pri">পরের বীজ বসান</button><button type="button" id="sreset">আবার শুরু</button></div>
+   <p class="msg" id="smsg" aria-live="polite"></p>
+   <p class="after">তিনটা কোণই চেষ্টা করে দেখুন। ৯০° নিলে ৫ নম্বর বীজ আবার ১ নম্বরের দিকেই পড়ে, ১২০° নিলে ৪ নম্বর বীজ। এভাবে চলতে থাকলে বীজগুলো কয়েকটা সোজা দাগে জমে যাবে। কিন্তু ১৩৭.৫° নিলে? যত বীজই বসান, কোনোটাই আগের কোনো বীজের দিকে পড়ে না, প্রতিবার গিয়ে বসে একটা ফাঁকা জায়গায়।</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="quiz3">
  <div class="wrap">
-  <div class="kick">আসল প্রশ্ন</div>
-  <p>সূর্যমুখীর মাঝখানে নতুন বীজ তৈরি হয় একেবারে কেন্দ্রে, তারপর আস্তে আস্তে বাইরের দিকে সরে যায়। প্রতিটি নতুন বীজ আগের বীজ থেকে একটা নির্দিষ্ট কোণ ঘুরে জন্মায়।</p>
+  <div class="kick">এবার আপনার পালা</div>
+  <p>ওপরের খেলায় বসিয়েছিলাম মাত্র ২১টা বীজ। কিন্তু একটা সূর্যমুখীতে থাকে শত শত বীজ।</p>
   <div class="quiz" data-q="2"></div>
  </div>
 </section>
@@ -307,7 +328,7 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
   </figure>
   <div class="panel">
    <div class="steph"><div class="n">২</div><h3>নিজে বীজ বসিয়ে দেখুন</h3></div>
-   <p>নিচের বোতাম বা স্লাইডার দিয়ে কোণ বদলান, তারপর “বীজ বসান” চাপুন। কোন কোণে বীজগুলো ফাঁক না রেখে সবচেয়ে সুন্দরভাবে ঘন হয়ে বসে?</p>
+   <p>এবার একসঙ্গে ৬০০টা বীজ বসিয়ে দেখি। নিচের বোতাম বা স্লাইডার দিয়ে কোণ বদলান, তারপর “বীজ বসান” চাপুন। কোন কোণে বীজগুলো ফাঁক না রেখে সবচেয়ে সুন্দরভাবে ঘন হয়ে বসে?</p>
    <div class="btns" id="apick"></div>
    <div class="ctl"><label for="ang">কোণ: <b id="angv"></b></label><input type="range" id="ang" min="90" max="180" step="0.1" value="90"></div>
    <div class="btns"><button type="button" id="grow" class="pri">বীজ বসান</button></div>
@@ -320,7 +341,9 @@ a.code{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;fon
 <section class="band answer">
  <div class="wrap">
   <div class="disp">উত্তর: সোনালি কোণ, ১৩৭.৫°</div>
-  <p>৯০° নিলে প্রতি চারটি বীজ পরপর আবার একই দিকে ফিরে আসে, তৈরি হয় চারটি সোজা দাগ আর মাঝে বিশাল ফাঁক। ১৮০° নিলে দুটো দাগ, ১২০° নিলে তিনটি। আসলে যেকোনো “সহজ ভগ্নাংশের” কোণ নিলেই একসময় বীজগুলো একই দিকে ফিরে আসে। সোনালি কোণ কখনো ঠিক একই দিকে ফেরে না। কারণ φ এমন এক সংখ্যা, যার খুব কাছাকাছি কোনো সহজ ভগ্নাংশ দিয়ে পৌঁছানো যায় না। গণিতবিদরা মজা করে বলেন, φ হলো “সবচেয়ে অমূলদ” সংখ্যা। তাই প্রতিটি নতুন বীজ সবসময় সবচেয়ে ফাঁকা জায়গাটায় গিয়ে বসে।</p>
+  <p>৯০° মানে চার ভাগের এক পাক। চারবার ঘুরলেই এক পাক পূর্ণ, তাই ৫ নম্বর বীজ আবার ১ নম্বরের দিকে ফিরে আসে। এভাবে তৈরি হয় চারটি সোজা দাগ, আর দাগগুলোর মাঝে বিশাল ফাঁক। ১২০° হলে তিনটি দাগ, ১৮০° হলে দুটি। যেকোনো “সহজ ভাগের” কোণে একই সমস্যা: কয়েক পাক পরে বীজ আবার পুরোনো দিকে ফিরে আসে।</p>
+  <p>সোনালি কোণে এটা কখনো হয় না। যত পাকই ঘুরুক, কোনো নতুন বীজ কখনো ঠিক আগের কোনো বীজের দিকে পড়ে না, প্রতিবার গিয়ে বসে ফাঁকা জায়গায়। তাই বীজগুলো পুরো চাকতি জুড়ে সমানভাবে ছড়িয়ে পড়ে। কোথাও গাদাগাদি নেই, কোথাও ফাঁক নেই।</p>
+  <p style="font-size:16px">যাঁরা আরও জানতে চান: φ এমন এক সংখ্যা, যাকে কোনো সহজ ভগ্নাংশ দিয়ে কাছাকাছি লেখা যায় না। তাই গণিতবিদরা মজা করে বলেন, φ হলো “সবচেয়ে অমূলদ” সংখ্যা।</p>
  </div>
 </section>
 
@@ -507,6 +530,42 @@ new RO(function(){drawLine()}).observe(lv);
  '<text x="'+(cx-30)+'" y="'+(cy+44)+'" font-family="Anek Bangla, sans-serif" font-weight="800" font-size="20" fill="var(--ink)">২২২.৫°</text>'+
  '<text x="200" y="80" font-family="Anek Bangla, sans-serif" font-weight="700" font-size="16" fill="var(--ink)">২২২.৫ ÷ ১৩৭.৫</text>'+
  '<text x="200" y="104" font-family="Anek Bangla, sans-serif" font-weight="800" font-size="20" fill="var(--red)">≈ ১.৬১৮ = φ</text>'})();
+
+// ---------- 2c. place seeds one by one, like a clock hand ----------
+var tv=$('step'),sa=90,sn=1,SMAX=21;
+var SP=[[90,'৯০° (চার ভাগের এক পাক)'],[120,'১২০° (তিন ভাগের এক পাক)'],[137.5,'১৩৭.৫° (সোনালি কোণ)']];
+$('spick').innerHTML=SP.map(function(p){return '<button type="button" data-a="'+p[0]+'" aria-pressed="false">'+p[1]+'</button>'}).join('');
+function sAng(){return sa===137.5?GA:sa}
+function drawStep(){
+ var z=size(tv),w=z.w,h=z.h;if(!w)return;tv.setAttribute('viewBox','0 0 '+w+' '+h);tv.innerHTML='';
+ var a=sAng(),cx=w/2,cy=h/2,Rm=Math.min(w,h)/2-16,R0=Rm*0.16,dr=(Rm*0.8)/(SMAX-1),sr=Math.max(9,Math.min(15,Rm*0.06)),fs=fs0(w);
+ el(tv,'circle',{cx:cx,cy:cy,r:Rm,fill:'none',stroke:'var(--rule)','stroke-width':2});
+ [0,90,180,270].forEach(function(t){var s=Math.sin(t*D2R),c=Math.cos(t*D2R);el(tv,'line',{x1:cx+(Rm-10)*s,y1:cy-(Rm-10)*c,x2:cx+Rm*s,y2:cy-Rm*c,stroke:'var(--mute)','stroke-width':2})});
+ var P=[];for(var k=1;k<=sn;k++){var th=(k-1)*a,r=R0+(sn-k)*dr;P.push({k:k,th:th,x:cx+r*Math.sin(th*D2R),y:cy-r*Math.cos(th*D2R)})}
+ P.forEach(function(p){el(tv,'line',{x1:cx,y1:cy,x2:p.x,y2:p.y,stroke:'var(--mute)','stroke-opacity':.25,'stroke-width':1.5})});
+ if(sn>1){var t0=P[sn-2].th,t1=P[sn-1].th,ar=R0*0.75,big=a>180?1:0,
+  x0=cx+ar*Math.sin(t0*D2R),y0=cy-ar*Math.cos(t0*D2R),x1=cx+ar*Math.sin(t1*D2R),y1=cy-ar*Math.cos(t1*D2R);
+  el(tv,'path',{d:'M'+x0.toFixed(1)+' '+y0.toFixed(1)+'A'+ar+' '+ar+' 0 '+big+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1),fill:'none',stroke:'var(--sand)','stroke-width':6,'stroke-linecap':'round'})}
+ el(tv,'circle',{cx:cx,cy:cy,r:4,fill:'var(--ink)'});
+ P.forEach(function(p){var last=p.k===sn,e=el(tv,'circle',{cx:p.x,cy:p.y,r:sr,fill:last?'var(--red)':'#e9c88a',stroke:'#7a4a12','stroke-width':1.5});
+  if(last&&!reduce.matches)e.setAttribute('class','pop');
+  txt(tv,bn(p.k),p.x,p.y+sr*0.38,last?'#fff':'#3a2410','middle',Math.round(sr*1.05),800)});
+ // message
+ var msg,lastTh=((sn-1)*a)%360,rep=0;
+ for(var j=1;j<sn;j++){var d=Math.abs(((j-1)*a)%360-lastTh);if(Math.min(d,360-d)<0.6){rep=j;break}}
+ if(sn===1)msg='প্রথম বীজটা বসল ঠিক ওপরের দিকে, ঘড়ির ১২টার দিকে। এবার “পরের বীজ বসান” চাপুন।';
+ else if(rep)msg='দেখুন! '+bn(sn)+' নম্বর বীজ গিয়ে পড়ল ঠিক '+bn(rep)+' নম্বর বীজের দিকেই। এভাবে চললে বীজগুলো কয়েকটা সোজা দাগে জমবে, আর দাগের মাঝে জায়গা ফাঁকা পড়ে থাকবে।';
+ else if(sa===137.5)msg=bn(sn)+' নম্বর বীজ আগের কোনো বীজের দিকে পড়েনি, গিয়ে বসেছে একটা ফাঁকা জায়গায়।'+(sn>=8?' যত বীজই বসান, এমনই হবে!':'');
+ else msg=bn(sn)+' নম্বর বীজ বসল নতুন একটা দিকে। আরও কয়েকটা বসিয়ে দেখুন।';
+ if(sn>=SMAX)msg+=' (২১টা বীজ বসানো শেষ। অন্য কোণ বেছে আবার চেষ্টা করুন।)';
+ $('smsg').textContent=msg;$('snext').disabled=sn>=SMAX;
+}
+function setStep(a){sa=a;sn=1;[].forEach.call(document.querySelectorAll('#spick button'),function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-a')===a))});drawStep()}
+$('spick').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setStep(+b.getAttribute('data-a'))});
+$('snext').addEventListener('click',function(){if(sn<SMAX){sn++;drawStep()}});
+$('sreset').addEventListener('click',function(){sn=1;drawStep()});
+new RO(function(){drawStep()}).observe(tv);
+setStep(90);
 
 // ---------- 3. place seeds at an angle ----------
 var pv=$('seeds'),ang=$('ang'),NMAX=600,nNow=NMAX,stopGrow=null,RHO=0.62;
